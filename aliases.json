@@ -1,8 +1,44 @@
 {
   "Country": {
-    "United States|United States": "United States"
+    "United States|United States": "United States",
+    "The Netherlands": "Netherlands",
+    "the Netherlands": "Netherlands",
+    "Ivory Coast": "Côte d'Ivoire",
+    "Republic of Cameroon": "Cameroon",
+    "Republic of Benin": "Benin",
+    "Republic of the Philippines": "Philippines",
+    "Democratic Republic of Timor-Leste": "Timor-Leste",
+    "Republic of Timor-Leste": "Timor-Leste",
+    "East Timor": "Timor-Leste",
+    "Republic of Guinea-Bissau": "Guinea-Bissau",
+    "Republic of Palau": "Palau",
+    "Republic of Kiribati": "Kiribati",
+    "Republic of the Marshall Islands": "Marshall Islands",
+    "iran": "Iran",
+    "italy": "Italy",
+    "india": "India",
+    "present-day France": "France",
+    "present-day Spain": "Spain",
+    "present-day China": "China",
+    "present-day Saudi Arabia": "Saudi Arabia",
+    "present-day Uzbekistan": "Uzbekistan",
+    "Present-day Uzbekistan": "Uzbekistan",
+    "present-day Afghanistan": "Afghanistan",
+    "present-day Greece": "Greece",
+    "present-day Pakistan": "Pakistan",
+    "present-day Azerbaijan": "Azerbaijan",
+    "present-day Bangladesh": "Bangladesh",
+    "northern France": "Northern France"
   },
   "Medium": {
     "Bell metal, possibly iron": "Bell metal"
+  },
+  "Artist Nationality": {
+    "AMerican": "American",
+    "Finish": "Finnish",
+    "Uruguyan": "Uruguayan",
+    "Rumanian": "Romanian",
+    "Argentine": "Argentinian",
+    "Greenlandish": "Greenlandic"
   }
 }
