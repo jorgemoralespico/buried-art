@@ -1,15 +1,15 @@
 __pycache__/
+.ipynb_checkpoints/
+.DS_Store
+.venv/
 
+# raw and cleaned data (too large for GitHub)
 MetObjects.csv
-MetObjects_raw.csvdata/raw/*
+MetObjects_raw.csv
+data/raw/*
 !data/raw/.gitkeep
 data/clean/*
 !data/clean/.gitkeep
+
+# downloaded painting images and API records
 color/cache/
-.venv/
-__pycache__/
-.ipynb_checkpoints/
-.DS_Store
-color/cache/
-data/raw/*
-data/clean/*
