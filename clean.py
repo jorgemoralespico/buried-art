@@ -1,38 +1,34 @@
 #!/usr/bin/env python3
-import argparse
-import csv
-import json
-import sys
-from pathlib import Path
 
 """
-
 JSON config shape
 {
-    "aliases": {
     "Column Name": {
         "raw value": "canonical value"
     }
 }
 """
 
-INPUT_PATH = "metobjects_small.csv"
-OUTPUT_PATH = "metobjects_small_clean.csv"
+import argparse
+import csv
+import json
+import sys
+
+INPUT_PATH = "data/raw/MetObjects_raw.csv"
+OUTPUT_PATH = "data/clean/MetObjects_clean.csv"
 CONFIG_PATH = "aliases.json"
 
-
-def load_config(config_path=CONFIG_PATH):
-    with open(config_path, encoding="utf-8") as f:
+def load_config(path=CONFIG_PATH):
+    with open(path, encoding="utf-8") as f:
         config = json.load(f)
 
     for column, mapping in config.items():
         if not isinstance(mapping, dict):
-            raise ValueError(f"config must be an object of raw -> canonical values")
+            raise ValueError(f"'{column}' in {path} must be an object of raw -> canonical values")
         config[column] = {str(raw).strip(): str(canonical) for raw, canonical in mapping.items()}
 
-    print(f"Config loaded from {config_path}")
+    print(f"Config loaded from {path}")
     return config
-
 
 def dedupe_pipes(value):
     """'United States|United States' -> 'United States'"""

@@ -1,4 +1,15 @@
 __pycache__/
 
 MetObjects.csv
-MetObjects_raw.csv
+MetObjects_raw.csvdata/raw/*
+!data/raw/.gitkeep
+data/clean/*
+!data/clean/.gitkeep
+color/cache/
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+color/cache/
+data/raw/*
+data/clean/*
