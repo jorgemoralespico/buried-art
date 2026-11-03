@@ -21,8 +21,8 @@ OUTPUT_PATH = "metobjects_small_clean.csv"
 CONFIG_PATH = "aliases.json"
 
 
-def load_config():
-    with open(CONFIG_PATH, encoding="utf-8") as f:
+def load_config(config_path=CONFIG_PATH):
+    with open(config_path, encoding="utf-8") as f:
         config = json.load(f)
 
     for column, mapping in config.items():
@@ -30,7 +30,7 @@ def load_config():
             raise ValueError(f"config must be an object of raw -> canonical values")
         config[column] = {str(raw).strip(): str(canonical) for raw, canonical in mapping.items()}
 
-    print(f"Config loaded from {CONFIG_PATH}")
+    print(f"Config loaded from {config_path}")
     return config
 
 
