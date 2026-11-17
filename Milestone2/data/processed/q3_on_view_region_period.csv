@@ -1,0 +1,96 @@
+region,period,objects,on_view,share_on_view
+East & Southeast Asia,1000–1 BCE,1283,66,0.051
+East & Southeast Asia,1000–1300,1393,172,0.123
+East & Southeast Asia,1300–1500,1236,140,0.113
+East & Southeast Asia,1500–1700,4859,412,0.085
+East & Southeast Asia,1700–1800,15780,477,0.03
+East & Southeast Asia,1800–1900,13175,306,0.023
+East & Southeast Asia,1900–present,5444,211,0.039
+East & Southeast Asia,1–500,692,56,0.081
+East & Southeast Asia,500–1000,1880,265,0.141
+East & Southeast Asia,Before 1000 BCE,350,69,0.197
+East & Southeast Asia,Unknown,335,1,0.003
+Europe,1000–1 BCE,24058,4039,0.168
+Europe,1000–1300,2028,785,0.387
+Europe,1300–1500,5688,1218,0.214
+Europe,1500–1700,54425,2253,0.041
+Europe,1700–1800,44347,2241,0.051
+Europe,1800–1900,61084,1411,0.023
+Europe,1900–present,30020,463,0.015
+Europe,1–500,4524,1602,0.354
+Europe,500–1000,1315,334,0.254
+Europe,Before 1000 BCE,2653,637,0.24
+Europe,Unknown,307,15,0.049
+Latin America & Caribbean,1000–1 BCE,894,74,0.083
+Latin America & Caribbean,1000–1300,1131,122,0.108
+Latin America & Caribbean,1300–1500,1367,132,0.097
+Latin America & Caribbean,1500–1700,212,20,0.094
+Latin America & Caribbean,1700–1800,199,24,0.121
+Latin America & Caribbean,1800–1900,1075,20,0.019
+Latin America & Caribbean,1900–present,2831,15,0.005
+Latin America & Caribbean,1–500,902,129,0.143
+Latin America & Caribbean,500–1000,1096,185,0.169
+Latin America & Caribbean,Before 1000 BCE,31,1,0.032
+Latin America & Caribbean,Unknown,52,1,0.019
+Middle East & North Africa,1000–1 BCE,9297,4102,0.441
+Middle East & North Africa,1000–1300,3680,176,0.048
+Middle East & North Africa,1300–1500,1311,110,0.084
+Middle East & North Africa,1500–1700,1298,221,0.17
+Middle East & North Africa,1700–1800,719,39,0.054
+Middle East & North Africa,1800–1900,1713,92,0.054
+Middle East & North Africa,1900–present,1020,22,0.022
+Middle East & North Africa,1–500,4384,351,0.08
+Middle East & North Africa,500–1000,5004,345,0.069
+Middle East & North Africa,Before 1000 BCE,25430,16780,0.66
+Middle East & North Africa,Unknown,236,141,0.597
+North America,1000–1 BCE,15,1,0.067
+North America,1000–1300,105,3,0.029
+North America,1300–1500,41,0,0.0
+North America,1500–1700,148,59,0.399
+North America,1700–1800,2953,483,0.164
+North America,1800–1900,50096,1483,0.03
+North America,1900–present,70685,799,0.011
+North America,1–500,32,4,0.125
+North America,500–1000,24,1,0.042
+North America,Before 1000 BCE,7,2,0.286
+North America,Unknown,126,1,0.008
+Oceania,1000–1 BCE,1,1,1.0
+Oceania,1300–1500,4,1,0.25
+Oceania,1700–1800,12,9,0.75
+Oceania,1800–1900,246,70,0.285
+Oceania,1900–present,1219,329,0.27
+Oceania,1–500,4,2,0.5
+Oceania,Before 1000 BCE,4,0,0.0
+Oceania,Unknown,1,0,0.0
+South & Central Asia,1000–1 BCE,170,28,0.165
+South & Central Asia,1000–1300,288,54,0.188
+South & Central Asia,1300–1500,404,36,0.089
+South & Central Asia,1500–1700,842,109,0.129
+South & Central Asia,1700–1800,1033,63,0.061
+South & Central Asia,1800–1900,1616,66,0.041
+South & Central Asia,1900–present,521,32,0.061
+South & Central Asia,1–500,436,66,0.151
+South & Central Asia,500–1000,280,83,0.296
+South & Central Asia,Before 1000 BCE,274,23,0.084
+South & Central Asia,Unknown,3,0,0.0
+Sub-Saharan Africa,1000–1300,21,6,0.286
+Sub-Saharan Africa,1300–1500,42,10,0.238
+Sub-Saharan Africa,1500–1700,157,64,0.408
+Sub-Saharan Africa,1700–1800,160,32,0.2
+Sub-Saharan Africa,1800–1900,1219,291,0.239
+Sub-Saharan Africa,1900–present,2035,198,0.097
+Sub-Saharan Africa,1–500,10,5,0.5
+Sub-Saharan Africa,500–1000,5,0,0.0
+Sub-Saharan Africa,Before 1000 BCE,1,1,1.0
+Sub-Saharan Africa,Unknown,1,0,0.0
+Unassigned,1000–1 BCE,30,8,0.267
+Unassigned,1000–1300,126,4,0.032
+Unassigned,1300–1500,65,15,0.231
+Unassigned,1500–1700,551,38,0.069
+Unassigned,1700–1800,454,16,0.035
+Unassigned,1800–1900,10623,20,0.002
+Unassigned,1900–present,14763,22,0.001
+Unassigned,1–500,49,5,0.102
+Unassigned,500–1000,59,5,0.085
+Unassigned,Before 1000 BCE,10,10,1.0
+Unassigned,Unknown,184,0,0.0
