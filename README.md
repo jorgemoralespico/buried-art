@@ -8,6 +8,15 @@ Download it [here](https://drive.google.com/drive/u/1/folders/1aOx02l4NyH0qeYMKg
 
 We also utilize Our World in Data, Population, 10,000 BCE to 2023 Download it [here](https://ourworldindata.org/grapher/population>)
 
+## Building the clean dataset
+
+Put the raw CSV at `data/raw/MetObjects_raw.csv`, then run from the repo root:
+
+```
+python src/clean.py     # fixes raw values using aliases.json -> data/clean/MetObjects_clean.csv
+python src/derive.py    # adds derived columns (on_view, period, region, artist, ...) to that file
+```
+
 ## Repository layout
 
 ```

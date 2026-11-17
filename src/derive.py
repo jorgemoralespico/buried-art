@@ -123,3 +123,19 @@ def build_clean_table(path):
     for step in (add_on_view, add_dates, add_region, add_artist):
         df = step(df)
     return df
+
+
+DERIVED = ["on_view", "is_highlight", "date_mid", "date_problem", "period",
+           "region", "region_source", "artist"]
+
+# save csv with derived cols
+def save_derived(path, out=None):
+    full = pd.read_csv(path, dtype=str, keep_default_na=False, encoding="utf-8-sig")
+    derived = build_clean_table(path)[DERIVED]
+    full = full.drop(columns=DERIVED, errors="ignore").join(derived)
+    full.to_csv(out or path, index=False)
+    print(f"Wrote {len(full):,} rows with derived columns to {out or path}")
+
+if __name__ == "__main__":
+    import sys
+    save_derived(sys.argv[1] if len(sys.argv) > 1 else "data/clean/MetObjects_clean.csv")
