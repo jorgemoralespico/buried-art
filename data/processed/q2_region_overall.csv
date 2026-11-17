@@ -1,9 +1,0 @@
-region,objects,expected_objects,observed_over_expected
-North America,124106.0,11357.0,10.928
-Europe,230142.0,90706.0,2.537
-Middle East & North Africa,53856.0,31158.0,1.728
-Oceania,1490.0,1752.0,0.85
-Latin America & Caribbean,9738.0,26552.0,0.367
-East & Southeast Asia,46092.0,148590.0,0.31
-Sub-Saharan Africa,3650.0,34484.0,0.106
-South & Central Asia,5864.0,130336.0,0.045
