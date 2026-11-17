@@ -81,6 +81,16 @@ main { padding: 40px 0 56px; }
   font-style: italic;
 }
 
+.analysis {
+  max-width: 850px;
+  margin-top: 48px;
+  line-height: 1.65;
+}
+
+.analysis h2 { margin-bottom: 12px; }
+.analysis p { margin: 0 0 18px; }
+.analysis li { margin-bottom: 14px; }
+
 .chart {
   position: relative;
   overflow-x: auto;
