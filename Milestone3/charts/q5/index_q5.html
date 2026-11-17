@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Q1: Composition by Region and Period</title>
+
+  <style>
+    body {font-family: system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; margin: 40px auto; max-width: 960px; padding: 0 16px; color: #1b1b1b;}
+    .chart-title {font-size: 24px; margin-bottom: 4px;}
+    .question {font-style: italic; color: #555; margin-top: 0;}
+    .chart {position: relative;}
+    .chart svg {display: block; width: 100%; height: auto;}
+    .tooltip {
+      position: absolute; pointer-events: none; opacity: 0;
+      background: white; border: 1px solid #ccc; border-radius: 4px;
+      padding: 6px 8px; font-size: 13px; line-height: 1.4; white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+    .axis text {font-size: 11px; fill: #555;}
+    .axis path, .axis line {stroke: #ccc;}
+  </style>
+</head>
+<body>
+  <div id="q5-chart" class="chart"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <script type="module" src="chart_q5.js"></script>
+</body>
+</html>
