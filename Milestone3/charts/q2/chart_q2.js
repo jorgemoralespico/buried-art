@@ -3,7 +3,7 @@
 //
 
 // Data
-const DATA_PATH = "../../data/processed/q2_region_period_vs_population.csv";
+const DATA_PATH = "../../../Milestone2/data/processed/q2_region_period_vs_population.csv";
 
 // Chart size
 const width = 900;

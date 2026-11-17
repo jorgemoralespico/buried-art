@@ -3,7 +3,7 @@
 //
 
 // Data
-const DATA_PATH = "../../data/processed/q4_paintings_color.csv";
+const DATA_PATH = "../../../Milestone2/data/processed/q4_paintings_color.csv";
 
 // Chart size
 const width = 900;
@@ -59,7 +59,7 @@ function hideTooltip() {
 
 // Load Data
 let data = await d3.csv(DATA_PATH, d3.autoType);
-const paintings = await d3.json("../../color/paintings_color.json");
+const paintings = await d3.json("../../../Milestone2/color/paintings_color.json");
 const imgById = new Map(paintings.map(p => [p.id, p.img]));
 data.forEach(d => d.img = imgById.get(d.id));
 
