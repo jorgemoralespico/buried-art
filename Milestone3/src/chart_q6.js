@@ -70,7 +70,7 @@ const period_totals  = d3.rollups(data,
 
 // stacked bottom -> top
 const GENDER_VALUES = ["female", "non_female", "no_gender"];
-const GENDER_LABELS = {female: "Female", non_female: "Non-female", no_gender: "No gender specified"};
+const GENDER_LABELS = {female: "Female", non_female: "Non-female", no_gender: "No artist specified"};
 
 // [
 //   [[y0, y1], [y0, y1]...]  per gender group, each bar normalized to 100%

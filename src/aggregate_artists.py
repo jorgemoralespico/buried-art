@@ -5,7 +5,7 @@ COLUMN = "Artist Display Name"
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_PATH = ROOT / "data" / "clean" / "MetObjects_clean.csv"
-OUTPUT_PATH = ROOT / "data" / "processed" / "artists.csv"
+OUTPUT_PATH = ROOT / "data" / "processed" / "q5_artists.csv"
 
 ANONYMOUS_ALIASES = ["anonymous", "unknown", "unnamed", "unidentified"]
 ANONYMOUS_VALUE = "Unknown"
@@ -15,7 +15,7 @@ def main():
     
     artists = {}
     
-    for artist in df[COLUMN].dropna().unique():
+    for artist in df[COLUMN].dropna():
         if not isinstance(artist, str):
             continue
         if any(alias in artist.lower() for alias in ANONYMOUS_ALIASES):
@@ -28,7 +28,8 @@ def main():
                 artists[name] = artists.get(name, 0) + 1
             
     artists = sorted(artists.items(), key=lambda x: x[1], reverse=True)
-    
+
+    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)  # create data/processed/ if missing
     with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
         f.write("artist,count\n")
         for name, count in artists:
