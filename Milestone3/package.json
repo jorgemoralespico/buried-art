@@ -1,0 +1,27 @@
+{
+  "name": "met-buried-art-milestone-3",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "preclean:data": "node -e \"require('node:fs').mkdirSync('data/local', { recursive: true })\"",
+    "clean:data": "python3 ../src/clean.py --input ../MetObjects_raw.csv --output data/local/MetObjects_clean.csv --config ../aliases.json",
+    "prepare:q7": "node scripts/prepare-q7.js",
+    "prepare:q8": "node scripts/prepare-q8.js",
+    "data:q7": "npm run clean:data && npm run prepare:q7",
+    "data:q8": "npm run clean:data && npm run prepare:q8",
+    "data": "npm run clean:data && npm run prepare:q7 && npm run prepare:q8",
+    "predev": "npm run data",
+    "dev": "vite",
+    "prebuild": "npm run data",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "d3": "^7.9.0"
+  },
+  "devDependencies": {
+    "csv-parse": "^6.1.0",
+    "vite": "^7.2.2"
+  }
+}

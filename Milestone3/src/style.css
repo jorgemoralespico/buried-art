@@ -1,0 +1,121 @@
+:root {
+  font-family: system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  color: #1d1d1d;
+  background: #fff;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+
+.site-header,
+main,
+footer {
+  width: min(1100px, calc(100% - 32px));
+  margin: 0 auto;
+}
+
+.site-header {
+  padding: 48px 0 22px;
+  border-bottom: 1px solid #d8d8d8;
+}
+
+.site-title {
+  margin: 0;
+  font-size: clamp(3rem, 8vw, 5.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+
+.site-subtitle {
+  margin: 14px 0 0;
+  color: #555;
+  font-size: 1.15rem;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 24px;
+}
+
+a { color: #174f78; }
+nav a { text-decoration: none; }
+nav a:hover,
+nav a[aria-current="page"] { text-decoration: underline; }
+
+main { padding: 40px 0 56px; }
+
+.intro {
+  max-width: 760px;
+  font-size: 1.1rem;
+  line-height: 1.65;
+}
+
+.question-list {
+  margin: 36px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid #ddd;
+}
+
+.question-list li { border-bottom: 1px solid #ddd; }
+
+.question-list a {
+  display: block;
+  padding: 18px 4px;
+  text-decoration: none;
+  font-size: 1.05rem;
+}
+
+.question-list a:hover { background: #f7f7f7; }
+
+.chart-title {
+  margin: 0 0 6px;
+  font-size: 1.8rem;
+}
+
+.question {
+  margin-top: 0;
+  color: #555;
+  font-style: italic;
+}
+
+.chart {
+  position: relative;
+  overflow-x: auto;
+}
+
+.chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.tooltip {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+  padding: 6px 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background: #fff;
+  font-size: 13px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.axis text { font-size: 11px; fill: #555; }
+.axis path,
+.axis line { stroke: #ccc; }
+
+footer {
+  padding: 20px 0 40px;
+  border-top: 1px solid #ddd;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 650px) {
+  .site-header { padding-top: 32px; }
+}
