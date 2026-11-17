@@ -2,6 +2,11 @@ __pycache__/
 .ipynb_checkpoints/
 .DS_Store
 .venv/
+node_modules/
+dist/
+
+# Milestone 3 local full-size cleaned data
+Milestone3/data/local/
 
 # raw and cleaned data (too large for GitHub)
 MetObjects.csv
