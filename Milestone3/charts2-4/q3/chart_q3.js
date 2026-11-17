@@ -64,12 +64,12 @@ function setActive(btn) {
 }
 setActive(regionBtn); 
 // Tooltip
-const tooltip = d3.select("#chart")
+const tooltip = container
   .append("div")
   .attr("class", "tooltip");
 
 function showTooltip(event, html) {
-  const box = document.getElementById("chart").getBoundingClientRect();
+  const box = container.node().getBoundingClientRect();
   tooltip
     .html(html)
     .style("opacity", 1)
