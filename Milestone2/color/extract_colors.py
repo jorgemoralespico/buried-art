@@ -8,11 +8,11 @@ For every public-domain European painting:
   4. write one JSON file the D3 page loads
 
 Usage (from the repo root):
-    python color/extract_colors.py                    # data/clean (or data/raw) CSV -> color/paintings_color.json
-    python color/extract_colors.py --limit 50         # quick test run
-    python color/extract_colors.py --delay 1          # gentler on the API
-    python color/extract_colors.py --cached-only      # rebuild the JSON from the cache, offline
-    python color/extract_colors.py --csv path/to/MetObjects.csv --out other.json
+    python Milestone2/color/extract_colors.py                  # data/clean (or data/raw) CSV -> color/paintings_color.json
+    python Milestone2/color/extract_colors.py --limit 50         # quick test run
+    python Milestone2/color/extract_colors.py --delay 1          # gentler on the API
+    python Milestone2/color/extract_colors.py --cached-only      # rebuild the JSON from the cache, offline
+    python Milestone2/color/extract_colors.py --csv path/to/MetObjects.csv --out other.json
 
 Images and API records are cached in color/cache/ (git-ignored), so reruns are fast
 and an interrupted run picks up where it stopped.
@@ -40,14 +40,14 @@ except ImportError:
 
 API = "https://collectionapi.metmuseum.org/public/collection/v1/objects/{}"
 HERE = pathlib.Path(__file__).resolve().parent      # color/
-ROOT = HERE.parent                                  # repo root
-CACHE = HERE / "cache"
-DEFAULT_OUT = HERE / "paintings_color.json"         # color_compare.html loads this file
+ROOT = HERE.parent.parent # repo root
+CACHE = ROOT / "color" / "cache"  
+DEFAULT_OUT = HERE / "paintings_color.json"        # color_compare.html loads this file
 
 
 def default_csv():
     """Prefer the cleaned CSV from clean.py; fall back to the raw download."""
-    for p in (ROOT / "data" / "clean" / "MetObjects_clean.csv", ROOT / "data" / "raw" / "MetObjects.csv"):
+    for p in (ROOT / "data" / "clean" / "MetObjects_clean.csv", ROOT / "data" / "raw" / "MetObjects_raw.csv"):
         if p.exists():
             return p
     sys.exit("No MetObjects CSV found in data/clean/ or data/raw/. Pass one with --csv.")
