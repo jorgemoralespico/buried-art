@@ -1,45 +1,88 @@
-# met-buried-art
-Buried Art: What does the Met choose to display? Final project for NYU CS-GY 6313 (Information Visualization) Fall 2026.
+# Buried Art: What does the Met choose to display?
 
-# Dataset
-MetObjects.csv is the raw CSV with 500,000+ rows. Don't upload this to GitHub, since it is over GitHub's size limit for one push. 
+Final project for NYU CS-GY 6313 (Information Visualization), Fall 2026, by Team 4: Jorge Morales, Brandon Kim and Mariia Onokhina.
 
-Download it [here](https://drive.google.com/drive/u/1/folders/1aOx02l4NyH0qeYMKguOWbP4XZtki5pGU) from this Drive folder, we will keep clean versions of the dataset in the Drive folder too so we are all synced up.
+The Metropolitan Museum of Art holds far more objects than it can show at once. This project uses the Met's Open Access data to explore what is in the collection, what reaches the galleries, and how region, time, artist, material and subject shape what visitors see.
 
-We also utilize Our World in Data, Population, 10,000 BCE to 2023 Download it [here](https://ourworldindata.org/grapher/population>)
+## Requirements
 
-## Building the clean dataset
+- Python 3 with the packages in `requirements.txt`
+- Node.js 20.19+ or 22.12+ (for the website)
 
-Put the raw CSV at `data/raw/MetObjects_raw.csv`, then run from the repo root:
+## Data
+
+| File | Source | Where it goes |
+|---|---|---|
+| `MetObjects_raw.csv` (~325 MB, 502,913 objects) | The Met Open Access CSV, our copy downloaded November 2026: [Google Drive folder](https://drive.google.com/drive/folders/1aOx02l4NyH0qeYMKguOWbP4XZtki5pGU) | Download into `data/raw/` (too large for GitHub) |
+| `population.csv` | Our World in Data, [Population, 10,000 BCE to 2023](https://ourworldindata.org/grapher/population) (CC BY) | Already included in `data/raw/` |
+
+The Met updates its Open Access file regularly, so a newer download will give slightly different counts.
+
+## Running the website
+
+No dataset download is needed to view the site:
 
 ```
-python src/clean.py     # fixes raw values using aliases.json -> data/clean/MetObjects_clean.csv
-python src/derive.py    # adds derived columns (on_view, period, region, artist, ...) to that file
+cd Milestone4
+npm ci
+npm run dev
 ```
+
+Open the local URL printed in the terminal. The site reads the committed tables in `Milestone4/public/data/`. To rebuild those tables from the raw data first, see the next section.
+
+## Rebuilding all of the data
+
+Every table the website reads lives in `Milestone4/public/data/` and is committed, so this step is only needed to reproduce them from the raw data. From the repo root:
+
+```
+pip install -r requirements.txt
+bash run_pipeline.sh
+```
+
+`run_pipeline.sh` runs each step in order and stops at the first error:
+
+1. `src/clean.py` fixes raw values using `aliases.json` and writes `data/clean/MetObjects_clean.csv`.
+2. `src/derive.py` adds the derived columns (on view, period, region and more) to that file.
+3. `notebooks/Q1_Q4_Tables.ipynb` builds the Q1 to Q4 tables. It also checks gallery numbers against the Met API, so it needs an internet connection and takes a few minutes.
+4. `src/aggregate_artists.py` and `src/q6_count_female.py` build the Q5 and Q6 tables, and the results are copied into the website.
+5. `npm run data` (in `Milestone4/`) builds the Q7 and Q8 tables.
+
+Intermediate files go to `data/clean/` and `data/processed/`, which are not committed.
+
+| Website file (`Milestone4/public/data/`) | Made by |
+|---|---|
+| `q1_region_period.csv`, `q2_region_period_vs_population.csv`, `q3_on_view_region_period.csv`, `q4_paintings_color.csv` | `notebooks/Q1_Q4_Tables.ipynb` |
+| `q5_artists.csv` | `src/aggregate_artists.py` |
+| `q6_gender_by_period.csv` | `src/q6_count_female.py` |
+| `q7.csv`, `q8_medium.csv`, `q8_theme.csv` | `Milestone4/scripts/prepare-q7.js`, `prepare-q8.js` |
+| `paintings_color.json` | `Milestone2/color/extract_colors.py` |
+
+The Q4 color measurements are not rebuilt by `run_pipeline.sh`, because doing so downloads about 1,900 painting images from the Met API. To rebuild them, run `python Milestone2/color/extract_colors.py` from the repo root. Images are cached in `color/cache/`, so later runs are fast.
 
 ## Repository layout
 
 ```
-clean.py        cleans raw values using aliases.json
-aliases.json    values to be modified by clean.py
-metobjects_small.csv  3,000-row sample for testing
+run_pipeline.sh         rebuilds every website table from the raw data
+aliases.json            raw values that clean.py replaces
+requirements.txt        Python packages
+metobjects_small.csv    3,000-row sample for testing
 data/
-  raw/          downloaded source files (not committed)
-  clean/        output of clean.py (not committed)
-  processed/    one small CSV per domain question, written by the notebook (committed)
-notebooks/
-  Q1_Q4_Tables  
-  questions5_8.ipynb 
+  raw/                  MetObjects_raw.csv (download) and population.csv
+  clean/                cleaned CSV (not committed)
+  processed/            intermediate tables (not committed)
 src/
-  derive.py   cleaning functions
-  regions.py     region lookup and country-codes
-color/
-  extract_colors.py    downloads painting images via the Met API and measures their colors
+  clean.py              cleans raw values
+  derive.py             adds on view, period, region and other derived columns
+  regions.py            maps countries, cultures and nationalities to regions
+  aggregate_artists.py  Q5 table
+  q6_count_female.py    Q6 table
+notebooks/
+  Q1_Q4_Tables.ipynb    Q1 to Q4 tables, with the region and on-view checks
+  questions5_8.ipynb    Milestone 2 exploration of Q5 to Q8 (not part of the pipeline)
+Milestone2/             Milestone 2 submission; color/ holds the Q4 color pipeline
+Milestone3/             Milestone 3 submission (kept as submitted)
+Milestone4/             current website: pages/, src/ (one chart file per question), public/data/, scripts/
 ```
-
-## Running the Milestone 3 website
-
-Place `MetObjects_raw.csv` in the repository root, then run `cd Milestone3`, `npm install`, and `npm run dev`. The development command cleans the full dataset, prepares the Question 7 and Question 8 data, and starts the Vite website. Open the local URL printed in the terminal.
 
 ## AI use
 

@@ -17,6 +17,7 @@ data/raw/*
 !data/raw/population.csv
 data/clean/*
 !data/clean/.gitkeep
+data/processed/
 
 # downloaded painting images and API records
 color/cache/

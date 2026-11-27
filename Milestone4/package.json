@@ -11,9 +11,7 @@
     "data:q7": "npm run clean:data && npm run prepare:q7",
     "data:q8": "npm run clean:data && npm run prepare:q8",
     "data": "npm run clean:data && npm run prepare:q7 && npm run prepare:q8",
-    "predev": "npm run data",
     "dev": "vite",
-    "prebuild": "npm run data",
     "build": "vite build",
     "preview": "vite preview"
   },
