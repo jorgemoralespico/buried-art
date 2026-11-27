@@ -7,12 +7,14 @@ dist/
 
 # Milestone 3 local full-size cleaned data
 Milestone3/data/local/
+Milestone4/data/local/
 
 # raw and cleaned data (too large for GitHub)
 MetObjects.csv
 MetObjects_raw.csv
 data/raw/*
 !data/raw/.gitkeep
+!data/raw/population.csv
 data/clean/*
 !data/clean/.gitkeep
 
