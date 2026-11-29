@@ -1,11 +1,19 @@
 :root {
+  --paper: #fef9e1; 
+  --panel: #fffdf6;
+  --ink: #221d18; 
+  --ink-2: #5d554c; 
+  --rule: #cfcac0; 
   font-family: system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
-  color: #1d1d1d;
-  background: #fff;
+  color: var(--ink);
+  background: var(--paper) url("/textures/canvas-texture-recolor.jpg");
+  background-size: 400px 400px;
 }
 
 * { box-sizing: border-box; }
-body { margin: 0; }
+body {
+  margin: 0;
+}
 
 .site-header,
 main,
@@ -68,7 +76,7 @@ main { padding: 40px 0 56px; }
   font-size: 1.05rem;
 }
 
-.question-list a:hover { background: #f7f7f7; }
+.question-list a:hover { background: rgb(43 78 168 / 0.08) }
 
 .chart-title {
   margin: 0 0 6px;
@@ -77,7 +85,7 @@ main { padding: 40px 0 56px; }
 
 .question {
   margin-top: 0;
-  color: #555;
+  color: var(--ink-2);
   font-style: italic;
 }
 
@@ -107,9 +115,9 @@ main { padding: 40px 0 56px; }
   pointer-events: none;
   opacity: 0;
   padding: 6px 8px;
-  border: 1px solid #ccc;
+  border: var(--rule);
   border-radius: 4px;
-  background: #fff;
+  background: var(--panel);
   font-size: 13px;
   line-height: 1.4;
   white-space: nowrap;
@@ -121,7 +129,7 @@ main { padding: 40px 0 56px; }
 
 footer {
   padding: 20px 0 40px;
-  border-top: 1px solid #ddd;
+  border-top: 1px solid var(--rule);
   color: #666;
   font-size: 0.9rem;
 }
@@ -129,3 +137,5 @@ footer {
 @media (max-width: 650px) {
   .site-header { padding-top: 32px; }
 }
+
+.chart svg { min-width: 700px; }

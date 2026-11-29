@@ -2,6 +2,8 @@
 // Data: q3_on_view_region_period.csv
 //
 
+import {regionColor, CATEGORY_COLORS, INK, GRAPHITE, roughLine, roughCircle} from "./paint.js";
+
 // Data
 const DATA_PATH = "../data/q3_on_view_region_period.csv";
 
@@ -124,56 +126,40 @@ const y = d3.scaleLinear()
   .domain([0, 0.51])
   .range([h, 0]);
 
-const regionColor = d3.scaleOrdinal()
-  .domain(["Europe", "North America", "Middle East & North Africa", "East & Southeast Asia", "Latin America & Caribbean", "South & Central Asia", "Sub-Saharan Africa", "Oceania"])
-  .range(d3.schemeTableau10)
-  .unknown("#999");
-
 const periodOrder = ["Before 1000 BCE", "1000–1 BCE", "1–500", "500–1000", "1000–1300", "1300–1500", "1500–1700", "1700–1800", "1800–1900", "1900–present"];
 
 const periodColor = d3.scaleOrdinal()
   .domain(periodOrder)
-  .range(d3.schemeTableau10)
-  .unknown("#999");    
-// .range(d3.quantize(t => d3.interpolateBlues(0.35 + 0.65 * t), periodOrder.length))
+  .range([...CATEGORY_COLORS, "#f09da3", "#a569bf"])
+  .unknown(GRAPHITE);
+
 const color = name => regionColor
   .domain()
   .includes(name) ? regionColor(name) : periodColor(name);
 
 // Axes
-g.append("line")
-  .attr("x1", xRight) 
-  .attr("x2", xRight)
-  .attr("y1", h) 
-  .attr("y2", 0)
-  .attr("stroke", "black") 
-  .attr("stroke-width", 1); 
+roughLine(g, xRight, h, xRight, 0, { color: INK }); 
 
-  g.append("text")
+g.append("text")
   .attr("x", xLeft)
   .attr("y", -20)     
   .attr("text-anchor", "middle")
   .attr("font-size", 13)
   .attr("font-weight", 600)
-  .attr("fill", "black")
+  .attr("fill", INK)
   .text("Share of Total Collection");
 
-  g.append("text")
+g.append("text")
   .attr("x", xLeft)
   .attr("y", -8)     
   .attr("text-anchor", "middle")
   .attr("font-size", 10)
   .attr("font-weight", 300)
-  .attr("fill", "black")
+  .attr("fill", INK)
   .text("502,913 total objects");
 
-g.append("line")
-  .attr("x1", xLeft) 
-  .attr("x2", xLeft)
-  .attr("y1", h) 
-  .attr("y2", 0)
-  .attr("stroke", "black") 
-  .attr("stroke-width", 1); 
+
+roughLine(g, xLeft, h, xLeft, 0, {color: INK});
 
 g.append("text")
   .attr("x", xRight)
@@ -181,7 +167,7 @@ g.append("text")
   .attr("text-anchor", "middle")
   .attr("font-size", 13)
   .attr("font-weight", 600)
-  .attr("fill", "black")
+  .attr("fill", INK)
   .text("Share of On View");
 
 g.append("text")
@@ -190,7 +176,7 @@ g.append("text")
   .attr("text-anchor", "middle")
   .attr("font-size", 10)
   .attr("font-weight", 300)
-  .attr("fill", "black")
+  .attr("fill", INK)
   .text("44,833 total objects");
   
 
@@ -205,25 +191,25 @@ function draw(rows) {
 
   lines.selectAll("*").remove();
 
-  lines.append("line")
-    .attr("x1", xLeft)
-    .attr("y1", d => y(d.collectionShare))
-    .attr("x2", xRight)
-    .attr("y2", d => y(d.onViewShare))
-    .attr("stroke", d => color(d.name))
-    .attr("stroke-width", 2);
+  // hand-drawn slope and end dots, one set per row
+  lines.each(function (d) {
+    const group = d3.select(this);   
+    const y1 = y(d.collectionShare); 
+    const y2 = y(d.onViewShare);
 
-  lines.append("circle")
-    .attr("cx", xLeft)
-    .attr("cy", d => y(d.collectionShare))
-    .attr("r", 4)
-    .attr("fill", d => color(d.name));
+    roughLine(group, 
+      xLeft, y1, 
+      xRight, y2,
+      {color: color(d.name), width: 3, bowing: .5});
 
-  lines.append("circle")
-    .attr("cx", xRight)
-    .attr("cy", d => y(d.onViewShare))
-    .attr("r", 4)
-    .attr("fill", d => color(d.name));
+    roughCircle(group,
+      xLeft, y1, 4, 
+      {fill: color(d.name)});
+
+    roughCircle(group,
+      xRight, y2, 4,
+      {fill: color(d.name)});
+  });
   
   lines.append("line")
     .attr("x1", xLeft).attr("y1", d => y(d.collectionShare))
@@ -258,7 +244,7 @@ function draw(rows) {
       .attr("x2", xRight + 20)
       .attr("y1", p => y(p.d.onViewShare))
       .attr("y2", p => p.y)
-      .attr("stroke", "#999");
+      .attr("stroke", GRAPHITE);
 
   // left labels
   const leftLabels = dodge(rows.map(d => ({ d, y: y(d.collectionShare) })));
@@ -280,7 +266,7 @@ function draw(rows) {
       .attr("x2", xLeft - 20)
       .attr("y1", p => y(p.d.collectionShare))
       .attr("y2", p => p.y)
-      .attr("stroke", "#999");
+      .attr("stroke", GRAPHITE);
   }
 
 draw(byRegion);

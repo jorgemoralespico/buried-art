@@ -1,3 +1,5 @@
+import {PIGMENTS, roughRect, roughAxis} from "./paint.js";
+
 const DATA_PATH = "../data/q6_gender_by_period.csv";
 
 const width = 1000;
@@ -93,18 +95,19 @@ const y = d3.scaleLinear()
   .range([h, 0])
 
 const color = d3.scaleOrdinal()
-  .domain(GENDER_VALUES)
-  .range(["#ff7520", "#9eacff", "#d7d7d7"])  // female, non-female, unknwon
-  .unknown("#ccc")
+  .domain(["female", "non_female"])
+  .range([PIGMENTS.vermilion, PIGMENTS.ultramarine]);
+
+// "No artist specified" hatches
+const style = key => key === "no_gender" ? {hatch: true} : {fill: color(key)};
 
 // y axis
-g.append("g")
-  .attr("class", "axis y-axis")
-  .call(d3.axisLeft(y).ticks(5).tickFormat(d3.format(".0%")))
-  .call(g => g.select(".domain").remove())
-  .call(g => g.selectAll(".tick line").clone()   // light gridlines across the chart
-    .attr("x2", w)
-    .attr("stroke-opacity", 0.15));
+roughAxis(
+  g.append("g")
+    .attr("class", "axis y-axis"),
+  y, "left",
+  {ticks: 5, format: d3.format(".0%"), gridLength: w}
+);
 
 g.append("text")
   .attr("class", "axis-label")
@@ -116,11 +119,12 @@ g.append("text")
   .text("Share of objects");
 
 // x axis
-g.append("g")
-  .attr("class", "axis x-axis")
-  .attr("transform", `translate(0,${h})`)
-  .call(d3.axisBottom(x))
-
+roughAxis(
+  g.append("g")
+    .attr("class", "axis x-axis")
+    .attr("transform", `translate(0,${h})`),
+  x, "bottom"
+);
 g.append("text")
   .attr("class", "axis-label")
   .attr("x", w / 2)
@@ -129,26 +133,34 @@ g.append("text")
   .attr("font-size", 12)
   .text("Period");
 
-g.selectAll("g.layer")
-  .data(series)
-  // g per big bar
-  .join("g")
-    .attr("class", "layer")
-    .attr("fill", s => color(s.key))
-  .selectAll("rect.bar")
-  // rect per little stacked bar
-  .data(s => s.map(d => (d.key = s.key, d)))   // carry the gender group onto each segment
-  .join("rect")
-    .attr("class", "bar")
-    .attr("x", d => x(d.data[0]))
-    .attr("y", d => y(d[1]))
-    .attr("height", d => y(d[0]) - y(d[1]))
-    .attr("width", x.bandwidth())
-    .on("mousemove", (event, d) => showTooltip(event,
-      `<b>${GENDER_LABELS[d.key]}</b>: ${d.data[0]}<br>` +
-      `${d3.format(".1%")(d[1] - d[0])} (${d3.format(",")(d.data[1][d.key])} objects)`))
-    .on("mouseleave", hideTooltip);
+// One object per segment
+const segments = series.flatMap(s => s.map(d => ({
+  key: s.key,
+  period: d.data[0],
+  y0: d[0],
+  y1: d[1],
+  count: d.data[1][s.key],
+})));
 
+const bars = g.append("g").attr("class", "bars");
+
+for (const d of segments) {
+  const barHeight = y(d.y0) - y(d.y1);
+  if (barHeight < 1) continue;
+
+  roughRect(bars, x(d.period), y(d.y1), x.bandwidth(), barHeight, style(d.key));
+
+  bars.append("rect")
+    .attr("x", x(d.period))
+    .attr("y", y(d.y1))
+    .attr("width", x.bandwidth())
+    .attr("height", barHeight)
+    .attr("fill", "transparent")
+    .on("mousemove", event => showTooltip(event,
+      `<b>${GENDER_LABELS[d.key]}</b>: ${d.period}<br>` +
+      `${d3.format(".1%")(d.y1 - d.y0)} (${d3.format(",")(d.count)} objects)`))
+    .on("mouseleave", hideTooltip);
+}
 // Legend
 const legend_swatch = 10;
 const legend_row = 18;
@@ -169,11 +181,12 @@ const legendItem = legend.selectAll("g.legend-item")
     .attr("class", "legend-item")
     .attr("transform", (d, i) => `translate(0, ${12 + i * legend_row})`);
 
-legendItem.append("rect")
-  .attr("width", legend_swatch)
-  .attr("height", legend_swatch)
-  .attr("rx", 2)
-  .attr("fill", d => color(d));
+legendItem.each(function (key) {
+  roughRect(d3.select(this), 
+  0, 0, 
+  legend_swatch, legend_swatch, 
+  style(key));
+});
 
 legendItem.append("text")
   .attr("x", legend_swatch + 6)

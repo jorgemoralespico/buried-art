@@ -1,3 +1,5 @@
+import {regionColor, REGIONS, roughRect, roughAxis} from "./paint.js";
+
 const DATA_PATH = "../data/q1_region_period.csv";
 
 const width = 1000;
@@ -65,7 +67,7 @@ const period_totals  = d3.rollups(data,
 
 
 // same region order + colors as Q3, so a region is the same color on every chart
-const REGION_VALUES = ["Europe", "North America", "Middle East & North Africa", "East & Southeast Asia", "Latin America & Caribbean", "South & Central Asia", "Sub-Saharan Africa", "Oceania"];
+const REGION_VALUES = REGIONS;
 
 // known regions first (in that order), then anything else in the data (e.g. "Unassigned")
 const regions = [...new Set([...REGION_VALUES, ...data.map(d => d[color_field])])]
@@ -91,19 +93,15 @@ const y = d3.scaleLinear()
   .range([h, 0])
   .nice()
 
-const color = d3.scaleOrdinal()
-  .domain(REGION_VALUES)
-  .range(d3.schemeTableau10)
-  .unknown("#999")
+const color = regionColor;
 
 // y axis
-g.append("g")
-  .attr("class", "axis y-axis")
-  .call(d3.axisLeft(y).ticks(6).tickFormat(d3.format("~s")))
-  .call(g => g.select(".domain").remove())
-  .call(g => g.selectAll(".tick line").clone()   // light gridlines across the chart
-    .attr("x2", w)
-    .attr("stroke-opacity", 0.15));
+roughAxis(
+  g.append("g")
+    .attr("class", "axis y-axis"),
+  y, "left",
+  { ticks: 6, format: d3.format("~s"), gridLength: w }   // gridLength: w = gridlines across the chart
+);
 
 g.append("text")
   .attr("class", "axis-label")
@@ -115,10 +113,12 @@ g.append("text")
   .text("Objects");
 
 // x axis
-g.append("g")
-  .attr("class", "axis x-axis")
-  .attr("transform", `translate(0,${h})`)
-  .call(d3.axisBottom(x))
+roughAxis(
+  g.append("g")
+    .attr("class", "axis x-axis")
+    .attr("transform", `translate(0,${h})`),
+  x, "bottom"
+);
 
 g.append("text")
   .attr("class", "axis-label")
@@ -128,26 +128,26 @@ g.append("text")
   .attr("font-size", 12)
   .text("Period");
 
-g.selectAll("g.layer")
-  .data(series)
-  // g per big bar
-  .join("g")
-    .attr("class", "layer")
-    .attr("fill", s => color(s.key))
-  .selectAll("rect.bar")
-  // rect per little stacked bar
-  .data(s => s.map(d => (d.key = s.key, d)))   // carry the region onto each segment
-  .join("rect")
-    .attr("class", "bar")
-    .attr("x", d => x(d.data[0]))
-    .attr("y", d => y(d[1]))
-    .attr("height", d => y(d[0]) - y(d[1]))
-    .attr("width", x.bandwidth())
-    .on("mousemove", (event, d) => showTooltip(event,
-      `<b>${d.key}</b>: ${d.data[0]}<br>` +
-      `${d3.format(",")(d[1] - d[0])} objects`))
-    .on("mouseleave", hideTooltip);
+// Flatten the stack into one object per segment
+const segments = series.flatMap(s => s.map(d => ({
+  region: s.key,
+  period: d.data[0],
+  y0: d[0],
+  y1: d[1],
+})));
 
+const bars = g.append("g").attr("class", "bars");
+
+for (const d of segments) {
+  const barHeight = y(d.y0) - y(d.y1);
+  if (barHeight < 1) continue; // skip empty
+
+  roughRect(bars, x(d.period), y(d.y1), x.bandwidth(), barHeight, {fill: color(d.region)})
+    .on("mousemove", event => showTooltip(event,
+      `<b>${d.region}</b>: ${d.period}<br>` +
+      `${d3.format(",")(d.y1 - d.y0)} objects`))
+    .on("mouseleave", hideTooltip);
+}
 // Legend
 const legend_swatch = 10;
 const legend_row = 18;
@@ -168,11 +168,9 @@ const legendItem = legend.selectAll("g.legend-item")
     .attr("class", "legend-item")
     .attr("transform", (d, i) => `translate(0, ${12 + i * legend_row})`);
 
-legendItem.append("rect")
-  .attr("width", legend_swatch)
-  .attr("height", legend_swatch)
-  .attr("rx", 2)
-  .attr("fill", d => color(d));
+legendItem.each(function (region) {
+  roughRect(d3.select(this), 0, 0, legend_swatch, legend_swatch, { fill: color(region) });
+});
 
 legendItem.append("text")
   .attr("x", legend_swatch + 6)
