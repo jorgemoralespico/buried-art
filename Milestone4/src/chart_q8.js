@@ -1,8 +1,11 @@
+import {textOn, PIGMENTS, roughRect, roughAxis} from "./paint.js";
+
 const MEDIUM_DATA_PATH = "../data/q8_medium.csv";
 const THEME_DATA_PATH = "../data/q8_theme.csv";
 const CHART_ID = "q8-chart";
 const TITLE = "Q8: Materials and selected themes over time";
 const QUESTION = "How have selected themes and artistic mediums changed across historical periods?";
+const orangeRamp = d3.piecewise(d3.interpolateLab, ["#f9e2bf", "#f6c682", "#f09a42", "#da6a20", "#9a3d0e"]);
 
 const container = d3.select(`#${CHART_ID}`);
 container.append("h2")
@@ -21,6 +24,27 @@ container.append("div").attr("id", "q8-theme");
 container.append("h3").text("Tag coverage by period");
 container.append("div").attr("id", "q8-coverage");
 
+// Tooltip
+const tooltip = container
+  .append("div")
+  .attr("class", "tooltip");
+
+function showTooltip(event, html) {
+  const box = container.node().getBoundingClientRect();
+  tooltip.html(html).style("opacity", 1);
+  const tw = tooltip.node().offsetWidth, th = tooltip.node().offsetHeight;
+  let left = event.clientX - box.left + 12, top = event.clientY - box.top + 12;
+  if (left + tw > box.width) left = event.clientX - box.left - tw - 12;
+  if (top + th > box.height) top = event.clientY - box.top - th - 12;
+  tooltip
+    .style("left", `${left}px`)
+    .style("top", `${top}px`);
+}
+
+function hideTooltip() {
+  tooltip.style("opacity", 0);
+}
+
 const periods = ["BCE", "1-999", "1000-1499", "1500-1699", "1700-1799", "1800-1899", "1900+"];
 
 // Use heatmap to treat the unequal historical periods as categories 
@@ -34,7 +58,7 @@ function drawHeatmap(selector, rows) {
   const x = d3.scaleBand().domain(periods).range([margin.left, width - margin.right]).padding(0.04);
   const y = d3.scaleBand().domain(groups).range([margin.top, height - margin.bottom]).padding(0.04);
   const maxPercent = d3.max(rows, (row) => row.percent) ?? 0;
-  const color = d3.scaleSequential(d3.interpolateOranges).domain([0, maxPercent]);
+  const color = d3.scaleSequential(orangeRamp).domain([0, maxPercent]);
 
   const svg = d3.select(selector)
     .append("svg")
@@ -43,34 +67,44 @@ function drawHeatmap(selector, rows) {
 
   svg.append("g")
     .attr("transform", `translate(0, ${height - margin.bottom})`)
-    .call(d3.axisBottom(x))
+    .call(d3.axisBottom(x)
+      .tickSize(0)
+      .tickPadding(6))
+    .call((a) => a.select(".domain").remove())
     .selectAll("text")
-    .attr("transform", "rotate(-30)")
-    .attr("text-anchor", "end");
+      .attr("transform", "rotate(-30)")
+      .attr("text-anchor", "end");
 
   svg.append("g")
     .attr("transform", `translate(${margin.left}, 0)`)
-    .call(d3.axisLeft(y));
+    .call(d3.axisLeft(y).tickSize(0).tickPadding(6))
+    .call((a) => a.select(".domain").remove());
 
   const cells = svg.selectAll("g.cell")
     .data(rows)
     .join("g")
     .attr("class", "cell");
 
-  cells.append("rect")
-    .attr("x", (d) => x(d.period))
-    .attr("y", (d) => y(d.group))
-    .attr("width", x.bandwidth())
-    .attr("height", y.bandwidth())
-    .attr("fill", (d) => color(d.percent));
+  cells.each(function (d) {
+    roughRect(d3.select(this),
+    x(d.period), y(d.group),
+    x.bandwidth(), y.bandwidth(),
+    {fill: color(d.percent)});
+  });
 
   cells.append("text")
     .attr("x", (d) => x(d.period) + x.bandwidth() / 2)
     .attr("y", (d) => y(d.group) + y.bandwidth() / 2 + 4)
     .attr("text-anchor", "middle")
     .attr("font-size", 11)
-    .attr("fill", (d) => d.percent > maxPercent * 0.55 ? "white" : "#111")
+    .attr("fill", (d) => textOn(color(d.percent)))
     .text((d) => `${d.percent.toFixed(1)}%`);
+
+  cells
+    .on("mousemove", (event, d) => showTooltip(event,
+      `<b>${d.group}</b> | ${d.period}<br>` +
+      `<b>${d.percent.toFixed(1)}%</b> of the period's objects`))
+    .on("mouseleave", hideTooltip);
 }
 
 function drawCoverageChart(rows) {
@@ -94,22 +128,29 @@ function drawCoverageChart(rows) {
     .attr("viewBox", `0 0 ${width} ${height}`)
     .attr("width", width);
 
-  svg.append("g")
-    .attr("transform", `translate(0, ${height - margin.bottom})`)
-    .call(d3.axisBottom(x));
+  roughAxis(
+    svg.append("g")
+      .attr("class", "axis")
+      .attr("transform", `translate(0, ${height - margin.bottom})`),
+    x, "bottom"
+  );
 
-  svg.append("g")
-    .attr("transform", `translate(${margin.left}, 0)`)
-    .call(d3.axisLeft(y).tickFormat((value) => `${value}%`));
+  roughAxis(
+    svg.append("g")
+      .attr("class", "axis")
+      .attr("transform", `translate(${margin.left}, 0)`),
+    y, "left",
+    {ticks: 5, format: (value) => `${value}%`, gridLength: width - margin.left - margin.right}
+  );
 
-  svg.selectAll("rect")
-    .data(coverage)
-    .join("rect")
-    .attr("x", (d) => x(d.period))
-    .attr("y", (d) => y(d.percent))
-    .attr("width", x.bandwidth())
-    .attr("height", (d) => y(0) - y(d.percent))
-    .attr("fill", "#e07b39");
+    for (const d of coverage) {
+    const barHeight = y(0) - y(d.percent);
+    if (barHeight < 1) continue;
+    roughRect(svg, 
+      x(d.period), y(d.percent),
+      x.bandwidth(), barHeight,
+      {fill: "#da6a20"});
+  }
 
   svg.selectAll("text.value")
     .data(coverage)

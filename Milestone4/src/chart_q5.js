@@ -1,7 +1,7 @@
 // Q5: Composition by artist
 // Data: q5_artists.csv
-//
 
+import {CATEGORY_COLORS, GRAPHITE, INK, textOn, roughRect} from "./paint.js";
 const DATA_PATH = "../data/q5_artists.csv";
 
 // Specify the chart's dimensions.
@@ -79,11 +79,11 @@ function topArtists(view) {
 // Department color scale
 const onViewTop = topArtists(VIEWS[0]).topN;
 const collectionTop = topArtists(VIEWS[1]).topN;
-const departments = [...new Set([...onViewTop, ...collectionTop].map(d => d.department))];
-const color = d3.scaleOrdinal(departments, d3.schemeTableau10).unknown("#bbb");
-const OTHER_COLOR = "#e6e6e6";
-const fillOf = d => d.other ? OTHER_COLOR : color(d.department);
-const textColor = d => d3.lab(fillOf(d)).l > 65 ? "#222" : "#fff";
+const tileCounts = d3.rollup([...onViewTop, ...collectionTop], v => v.length, d => d.department);
+const departments = [...tileCounts.keys()].sort((a, b) => tileCounts.get(b) - tileCounts.get(a));
+const DEPT_COLORS = [...CATEGORY_COLORS, "#f09da3", "#a569bf"]; 
+const color = d3.scaleOrdinal(departments.slice(0, DEPT_COLORS.length), DEPT_COLORS).unknown(GRAPHITE);
+const textColor = d => d.other ? INK : textOn(color(d.department));
 
 // Button for On view vs In Collection
 const controls = container.append("div")
@@ -137,7 +137,7 @@ const legend = container.append("div")
     .style("margin-top", "8px");
 
 const legendItem = legend.selectAll("span.legend-item")
-  .data(departments)
+  .data([...departments.slice(0, DEPT_COLORS.length), "Other departments"])
   .join("span")
     .attr("class", "legend-item")
     .style("display", "inline-flex")
@@ -196,6 +196,13 @@ function draw(view) {
       .sum(d => d[view.field] ?? 0)
       .sort((a, b) => b.value - a.value));
 
+// Drawn tiles at absolute positions so each one gets its own wobble
+  const tileLayer = svg.append("g");
+  for (const d of root.leaves()) {
+    roughRect(tileLayer, d.x0, d.y0, d.x1 - d.x0, d.y1 - d.y0,
+      d.data.other ? { hatch: true } : { fill: color(d.data.department) });
+  }
+
   // Add a cell for each leaf of the hierarchy
   const leaf = svg.append("g")
     .selectAll("g")
@@ -205,8 +212,7 @@ function draw(view) {
 
   // Append a color rectangle + tooltip
   leaf.append("rect")
-      .attr("fill", d => fillOf(d.data))
-      .attr("rx", 2)
+      .attr("fill", "transparent")
       .attr("width", d => d.x1 - d.x0)
       .attr("height", d => d.y1 - d.y0)
       .on("mousemove", (event, d) => showTooltip(event, tooltipHtml(d.data, view, total)))

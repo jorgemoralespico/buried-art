@@ -1,6 +1,7 @@
 // Q4: Color and Light On Display
 // Data: q4_paintings_color.csv
-//
+
+import {INK, INK_2, roughLine, roughAxis} from "./paint.js";
 
 // Data
 const DATA_PATH = "../data/q4_paintings_color.csv";
@@ -46,11 +47,14 @@ const tooltip = container
 
 function showTooltip(event, html) {
   const box = container.node().getBoundingClientRect();
+  tooltip.html(html).style("opacity", 1);
+  const tw = tooltip.node().offsetWidth, th = tooltip.node().offsetHeight; 
+  let left = event.clientX - box.left + 12, top = event.clientY - box.top + 12;
+  if (left + tw > box.width) left = event.clientX - box.left - tw - 12; 
+  if (top + th > box.height) top = event.clientY - box.top - th - 12; 
   tooltip
-    .html(html)
-    .style("opacity", 1)
-    .style("left", `${event.clientX - box.left + 12}px`)
-    .style("top", `${event.clientY - box.top + 12}px`);
+    .style("left", `${left}px`)
+    .style("top", `${top}px`);
 }
 
 function hideTooltip() {
@@ -90,10 +94,13 @@ ViewStatus.forEach((group, i) => {
     .text(`${group.label} (${group.rows.length} paintings)`);
 
   // Axes
-  panel.append("g")
-    .attr("transform", `translate(0,${panelH})`)
-    .call(d3.axisBottom(x));
-
+ roughAxis(
+    panel.append("g")
+      .attr("class", "axis")
+      .attr("transform", `translate(0,${panelH})`),
+    x, "bottom",
+    {ticks: 5}
+  );
   panel.append('text')
     .attr("x", panelW/2)
     .attr("y", panelH+35)
@@ -102,9 +109,12 @@ ViewStatus.forEach((group, i) => {
     .attr("font-weight", 300)
     .text('Colorfulness');
 
-  panel.append("g")
-    .call(d3.axisLeft(y));
-
+  roughAxis(
+    panel.append("g")
+      .attr("class", "axis"),
+    y, "left",
+    {ticks: 5}
+  );
   panel.append('text')
     .attr("transform", "rotate(-90)")
     .attr("x", -(panelH/ 2))
@@ -112,7 +122,7 @@ ViewStatus.forEach((group, i) => {
     .attr("text-anchor", "middle")
     .attr("font-size", 10)
     .attr("font-weight", 300)
-    .text('Luminosity');
+    .text('Lightness');
 
   // Dots
   panel.selectAll("circle")
@@ -124,20 +134,19 @@ ViewStatus.forEach((group, i) => {
       .attr("fill", d => d.hex)
       .attr("opacity", 0.5)
       .on("mousemove", (event, d) => showTooltip(event,
-  `<img src="${d.img}" alt="" style="display:block; width:160px; margin-bottom:6px;">` + `<b>${d.title}</b><br>${d.artist ?? "Unknown artist"}<br>` +
-  `lightness ${d.lightness} · colorfulness ${d.colorfulness}`))
+   `<img src="${d.img}" alt="" width="160" height="160" style="display:block; object-fit:contain; margin-bottom:6px;">` +
+        `<b>${d.title}</b><br>${d.artist ?? "Unknown artist"}<br>` +
+        `lightness ${d.lightness} · colorfulness ${d.colorfulness}`))
       .on("mouseleave", hideTooltip);
   
   // Median lines
     const medX = d3.median(group.rows, d => d.colorfulness);
     const medY = d3.median(group.rows, d => d.lightness);
 
-    panel.append("line")
-      .attr("x1", x(medX))
-      .attr("x2", x(medX))
-      .attr("y1", 0)
-      .attr("y2", panelH)
-      .attr("stroke", "#333")
+    roughLine(panel, 
+      x(medX), 0, 
+      x(medX), panelH, 
+      {color: INK})
       .attr("stroke-dasharray", "4 3");
 
     panel.append("text")
@@ -147,12 +156,10 @@ ViewStatus.forEach((group, i) => {
       .attr("fill", "#555")
       .text(`Median colorfulness = ${d3.format(".1f")(medX)}`);
 
-    panel.append("line")
-      .attr("x1", 0)
-      .attr("x2", panelW)
-      .attr("y1", y(medY))
-      .attr("y2", y(medY))
-      .attr("stroke", "#333")
+    roughLine(panel, 
+      0, y(medY), 
+      panelW, y(medY), 
+      {color: INK})
       .attr("stroke-dasharray", "4 3");
 
     panel.append("text")
@@ -164,3 +171,4 @@ ViewStatus.forEach((group, i) => {
       .text(`Median lightness = ${d3.format(".1f")(medY)}`);
     
 });
+

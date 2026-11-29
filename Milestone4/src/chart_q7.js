@@ -1,3 +1,5 @@
+import {ramp, textOn, roughRect} from "./paint.js";
+
 const DATA_PATH = "../data/q7.csv";
 const CHART_ID = "q7-chart";
 const TITLE = "Q7: Display rate by size and material";
@@ -18,6 +20,27 @@ container.append("div").attr("id", "q7-all");
 container.append("h3").text("Without Egyptian Art");
 container.append("div").attr("id", "q7-no-egypt");
 
+// Tooltip
+const tooltip = container
+  .append("div")
+  .attr("class", "tooltip");
+
+function showTooltip(event, html) {
+  const box = container.node().getBoundingClientRect();
+  tooltip.html(html).style("opacity", 1);
+  const tw = tooltip.node().offsetWidth, th = tooltip.node().offsetHeight;
+  let left = event.clientX - box.left + 12, top = event.clientY - box.top + 12;
+  if (left + tw > box.width) left = event.clientX - box.left - tw - 12; 
+  if (top + th > box.height) top = event.clientY - box.top - th - 12; 
+  tooltip
+    .style("left", `${left}px`)
+    .style("top", `${top}px`);
+}
+
+function hideTooltip() {
+  tooltip.style("opacity", 0);
+}
+
 const sizes = ["<5 cm", "5-10", "10-25", "25-50", "50-100", "100+ cm", "No size"];
 
 // Draw a simple heatmap so size and material can be considered together.
@@ -29,7 +52,7 @@ function drawHeatmap(selector, rows, maxPercent) {
 
   const x = d3.scaleBand().domain(sizes).range([margin.left, width - margin.right]).padding(0.04);
   const y = d3.scaleBand().domain(materials).range([margin.top, height - margin.bottom]).padding(0.04);
-  const color = d3.scaleSequential(d3.interpolateBlues).domain([0, maxPercent]);
+  const color = d3.scaleSequential(ramp).domain([0, maxPercent]);
 
   const svg = d3.select(selector)
     .append("svg")
@@ -38,23 +61,26 @@ function drawHeatmap(selector, rows, maxPercent) {
 
   svg.append("g")
     .attr("transform", `translate(0, ${height - margin.bottom})`)
-    .call(d3.axisBottom(x));
+    .call(d3.axisBottom(x).tickSize(0).tickPadding(6))
+    .call((a) => a.select(".domain").remove());
 
   svg.append("g")
     .attr("transform", `translate(${margin.left}, 0)`)
-    .call(d3.axisLeft(y));
+    .call(d3.axisLeft(y).tickSize(0).tickPadding(6))
+    .call((a) => a.select(".domain").remove());
 
   const cells = svg.selectAll("g.cell")
     .data(rows)
     .join("g")
     .attr("class", "cell");
 
-  cells.append("rect")
-    .attr("x", (d) => x(d.size))
-    .attr("y", (d) => y(d.material))
-    .attr("width", x.bandwidth())
-    .attr("height", y.bandwidth())
-    .attr("fill", (d) => color(d.percent));
+   // hand-drawn cells
+  cells.each(function (d) {
+    roughRect(d3.select(this), 
+    x(d.size), y(d.material),
+    x.bandwidth(), y.bandwidth(),
+    {fill: color(d.percent)});
+  });
 
   // Data labels inside each cell
   cells.append("text")
@@ -62,13 +88,17 @@ function drawHeatmap(selector, rows, maxPercent) {
     .attr("y", (d) => y(d.material) + y.bandwidth() / 2 + 4)
     .attr("text-anchor", "middle")
     .attr("font-size", 10)
-    .attr("fill", (d) => d.percent > maxPercent * 0.55 ? "white" : "#111")
+    .attr("fill", (d) => textOn(color(d.percent)))
     .text((d) => `${d.percent.toFixed(1)}%`);
 
-  cells.append("title")
-    .text((d) => `${d.material}, ${d.size}: ${d.onView.toLocaleString()} of ${d.objects.toLocaleString()} objects on view (${d.percent.toFixed(1)}%)`);
+  // Tooltip on hover (the whole cell group: shape and label)
+  cells
+    .on("mousemove", (event, d) => showTooltip(event,
+      `<b>${d.material}</b> | ${d.size}<br>` +
+      `${d.onView.toLocaleString()} of ${d.objects.toLocaleString()} objects on view ` +
+      `(<b>${d.percent.toFixed(1)}%</b>)`))
+    .on("mouseleave", hideTooltip);
 }
-
 d3.csv(DATA_PATH, (row) => ({
   size: row.size,
   material: row.material,
