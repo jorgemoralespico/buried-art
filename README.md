@@ -65,10 +65,13 @@ The Q4 color measurements are not rebuilt by `run_pipeline.sh`, because doing so
 Styling pass
   - Defined a shared color palette for all charts
   - Incorporated the Rough.js javascript library to add a hand-drawn look to the charts
+
 Q5 Redesign
   - Changed the design of the chart from a bar chart to a treemap to be able to visualize more information and get a better understanding of the data
+    
 Running the Project locally
   - Changed sharing permissions of the data so that it is accessible to anyone with a NYU address and added a way to run the project locally without the raw data, which can't be committed due to its size. Updated README with the instructions.
+    
 Overview Edits
   - Added a clarification of what objects we consider to be “on view” in the project
 
