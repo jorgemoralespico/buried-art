@@ -194,3 +194,27 @@ legendItem.append("text")
   .attr("dy", "0.35em")
   .attr("font-size", 10)
   .text(d => GENDER_LABELS[d]);
+
+// Visible counts for easier comparison
+const countSection = container.append("div").attr("class", "q6-counts");
+countSection.append("h3").text("Object counts by period");
+
+const table = countSection.append("table");
+const headers = ["Period", "Female", "Non-female", "No artist specified"];
+
+table.append("thead")
+  .append("tr")
+  .selectAll("th")
+  .data(headers)
+  .join("th")
+  .text(d => d);
+
+const rows = table.append("tbody")
+  .selectAll("tr")
+  .data(data.filter(d => PERIOD_VALUES.includes(d.period)))
+  .join("tr");
+
+rows.selectAll("td")
+  .data(d => [d.period, d.female, d.non_female, d.no_gender])
+  .join("td")
+  .text(d => typeof d === "number" ? d3.format(",")(d) : d);

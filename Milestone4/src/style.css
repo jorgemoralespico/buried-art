@@ -112,6 +112,32 @@ main { padding: 40px 0 56px; }
   height: auto;
 }
 
+.q6-counts {
+  width: 100%;
+  margin-top: 24px;
+}
+
+.q6-counts table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.q6-counts th,
+.q6-counts td {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--rule);
+  text-align: right;
+}
+
+.q6-counts th:first-child,
+.q6-counts td:first-child {
+  text-align: left;
+}
+
+.q6-analysis {
+  max-width: none;
+}
+
 .tooltip {
   position: absolute;
   pointer-events: none;
