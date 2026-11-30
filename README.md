@@ -59,6 +59,19 @@ Intermediate files go to `data/clean/` and `data/processed/`, which are not comm
 
 The Q4 color measurements are not rebuilt by `run_pipeline.sh`, because doing so downloads about 1,900 painting images from the Met API. To rebuild them, run `python Milestone2/color/extract_colors.py` from the repo root. Images are cached in `color/cache/`, so later runs are fast.
 
+
+## Changes since Milestone #3:
+
+Styling pass
+  - Defined a shared color palette for all charts
+  - Incorporated the Rough.js javascript library to add a hand-drawn look to the charts
+Q5 Redesign
+  - Changed the design of the chart from a bar chart to a treemap to be able to visualize more information and get a better understanding of the data
+Running the Project locally
+  - Changed sharing permissions of the data so that it is accessible to anyone with a NYU address and added a way to run the project locally without the raw data, which can't be committed due to its size. Updated README with the instructions.
+Overview Edits
+  - Added a clarification of what objects we consider to be “on view” in the project
+
 ## Repository layout
 
 ```
