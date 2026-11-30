@@ -29,9 +29,11 @@ footer {
 
 .site-title {
   margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
   font-size: clamp(3rem, 8vw, 5.5rem);
-  line-height: 0.95;
-  letter-spacing: -0.04em;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.01em;
 }
 
 .site-subtitle {
@@ -139,3 +141,12 @@ footer {
 }
 
 .chart svg { min-width: 700px; }
+
+/* Headings in Playfair Display (the site title sets its own, bolder weight above) */
+.chart-title,
+.analysis h2,
+h3 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 600;
+  letter-spacing: 0;
+}
