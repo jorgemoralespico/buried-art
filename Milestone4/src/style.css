@@ -92,7 +92,7 @@ main { padding: 40px 0 56px; }
 }
 
 .analysis {
-  max-width: 850px;
+  width: 100%;
   margin-top: 48px;
   line-height: 1.65;
 }
@@ -132,10 +132,6 @@ main { padding: 40px 0 56px; }
 .q6-counts th:first-child,
 .q6-counts td:first-child {
   text-align: left;
-}
-
-.q6-analysis {
-  max-width: none;
 }
 
 .tooltip {
