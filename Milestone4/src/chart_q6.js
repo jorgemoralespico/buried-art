@@ -195,7 +195,7 @@ legendItem.append("text")
   .attr("font-size", 10)
   .text(d => GENDER_LABELS[d]);
 
-// Visible counts for easier comparison
+// Counts as a table for easier comparison
 const countSection = container.append("div").attr("class", "q6-counts");
 countSection.append("h3").text("Object counts by period");
 
