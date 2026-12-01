@@ -6,7 +6,6 @@ This is most visible with Walker Evans having 7601 objects with only 1 on view. 
 
 This pattern also accounts for high object counts that it affects other questions. In Q1, it seems like 55% of the Unassigned in 1800-1900 and 1900-present are these Burdick cards. I think the Walker Evans photographs in Q5 can be explained similarly as one huge donor. For Q6, "non-female" includes the companies like Kinney Brothers who make trading cards, so they heavily skew the distribution too.
 
-The contrast to this is the MENA/Egyptian collection from Q3, where 50% of its objects are on view, much higher than any other region. Doing some digging, many of them came from excavations done by the Met (in Excavation column). We can infer that the Met dug up their Egypt collection and built their gallery around their collection (vs. being gifted huge volumes of work without intent to curate).
 
 ## General structure of story
 
@@ -17,7 +16,7 @@ Q2 (population), Q6 (gender) are not included, I can't think of obvious places t
 - The Met holds 500k objects
   - Sourced from around the world, skewing towards Ancient Egypt, Europe post-1500, America post-1800 (**Q1** and **Q2**)
 - However, only 8.91% of it is on display for the public
-  - We see that objects from Ancient Egypt are most displayed, being 50% of everything on display (**Q3**)
+  - We see that objects from Middle East & North Africa account for about 50% of everything currently on display (**Q3**)
 - This ties into the [Met's Egyptian Expedition](https://www.metmuseum.org/essays/the-egyptian-expedition-1906-1936) that it led and funded
   - Add context, probably controversial
   - **New chart**: Show that half of Egyptian objects are tagged in the Excavation column
@@ -32,7 +31,6 @@ Q2 (population), Q6 (gender) are not included, I can't think of obvious places t
   - Through donation of collection of 38k trading cards and prints (some visualization showing pic of examples would be good)
   - Only one of his 38k cards are on display
 - Galleries are curated to tell a story. Sometimes these are acquired with intent (Egypt), and sometimes they are donated in large volumes, but that doesn't necessarily mean they fit the story told in the museum.
-
 
 ### Tangential finds
 
