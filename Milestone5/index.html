@@ -25,29 +25,59 @@
 
   <main>
     <p class="intro">
-      The Metropolitan Museum of Art holds far more objects than it can show at
-      once. This project explores what is in the collection, what reaches the
-      galleries, and how region, time, artist, material, and subject shape what
-      visitors see. 
+      The Metropolitan Museum of Art in New York City is one of the biggest and most visited art museums in the world,
+      boasting a collection of more than <a href="https://www.metmuseum.org/about-the-met" target="_blank" rel="noopener">1.5 million works of art</a>.
+      Of its vast collection, only a small part of it is actually on display in its halls, with the NYT reporting
+      <a href="https://www.nytimes.com/interactive/2019/03/10/arts/museum-art-quiz.html" target="_blank" rel="noopener">that only 4% of it is on view</a>.
+      The total collection spans over 5,000 years of human history and contains works from all over the world, but what
+      choices are being made to decide what is put on its walls? As one of the preeminent museums in the world, these
+      choices shape the general public’s understanding of culture, eras, and artistic history. Through this project, we examine the Met’s collection at large, 
+      what part of it is on display, and discover if there are certain biases or patterns emerging from these choices.
+    </p>
+    <p class="intro">
+      What we have found is that what the Met displays does not fully reflect the composition of its collection. 
+      The collection is largely shaped by what donors give, while what goes on view follows the museum's own priorities. Egyptian art
+      is the clearest case of collecting on purpose: the Met excavated much of it itself, and 73% of the department is on
+      view. Jefferson R. Burdick's gift of trading cards is the clearest case of volume that stays buried, with only 1 object out of 38,916 
+      on view. The visualizations here follow that story, from what the Met holds, to what reaches the galleries, to what
+      stays buried.
     </p>
     <p class="intro"> 
-      We count an object as "on view" if it has a gallery number in The Met's publicly available data set. To verify this, we 
+      These visualizations are based on the Met's publicly available Open Access data set, which lists 502,913 objects in its total collection.
+      We count an object as "on view" if it has a gallery number in that data set, which includes 44,833 objects, or 8.9% of the total. To verify this, we 
       compared each department's total number of objects with gallery numbers against the Met Collection API's own 'on-view' filter. 
       The totals agree within about 3% overall, with largest relative differences coming from departments that rotate works on paper and 
-      photographs, such as the "Photographs" department and the "Drawings and Prints" department.
+      photographs, such as the "Photographs" department and the "Drawings and Prints" department. 
+    </p>
+    <p class="intro"><strong>
+    Behind every gallery wall is a storeroom many times its size.<br></strong>
+    <i>Explore the questions to see which objects made it out, and which never did.</i>
     </p>
 
+    <h3>What the Met holds</h3>
     <ul class="question-list">
       <li><a href="pages/q1.html"><strong>Q1.</strong> Collection composition by region and time</a></li>
       <li><a href="pages/q2.html"><strong>Q2.</strong> Collection composition and world population</a></li>
-      <li><a href="pages/q3.html"><strong>Q3.</strong> Objects in the collection versus objects on view</a></li>
-      <li><a href="pages/q4.html"><strong>Q4.</strong> Color of displayed European paintings</a></li>
-      <li><a href="pages/q5.html"><strong>Q5.</strong> Artists represented in the collection and on view</a></li>
-      <li><a href="pages/q6.html"><strong>Q6.</strong> Artist gender representation over time</a></li>
-      <li><a href="pages/q7.html"><strong>Q7.</strong> Display rate by size and material</a></li>
       <li><a href="pages/q8.html"><strong>Q8.</strong> Materials and selected themes over time</a></li>
-      <li><a href="pages/q9.html"><strong>Q9.</strong> Donations and what reaches display</a></li>
+    </ul>
+
+    <h3>What reaches the galleries</h3>
+    <ul class="question-list">
+      <li><a href="pages/q3.html"><strong>Q3.</strong> Objects in the collection versus objects on view</a></li>
       <li><a href="pages/q10.html"><strong>Q10.</strong> Where the Egyptian collection came from</a></li>
+      <li><a href="pages/q7.html"><strong>Q7.</strong> Display rate by size and material</a></li>
+    </ul>
+
+    <h3>What stays buried</h3>
+    <ul class="question-list">
+      <li><a href="pages/q5.html"><strong>Q5.</strong> Artists represented in the collection and on view</a></li>
+      <li><a href="pages/q9.html"><strong>Q9.</strong> Donations and what reaches display</a></li>
+      <li><a href="pages/q6.html"><strong>Q6.</strong> Artist gender representation over time</a></li>
+    </ul>
+
+    <h3>Coda: does appearance matter?</h3>
+    <ul class="question-list">
+      <li><a href="pages/q4.html"><strong>Q4.</strong> Color of displayed European paintings</a></li>
     </ul>
   </main>
 

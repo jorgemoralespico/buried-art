@@ -57,7 +57,7 @@ nav a[aria-current="page"] { text-decoration: underline; }
 main { padding: 40px 0 56px; }
 
 .intro {
-  max-width: 760px;
+  max-width: none;
   font-size: 1.1rem;
   line-height: 1.65;
 }
@@ -172,3 +172,7 @@ h3 {
   font-weight: 600;
   letter-spacing: 0;
 }
+
+/* Overview: question list grouped under story headings */
+.intro + h3, .question-list + h3 { margin: 36px 0 0; }
+.question-list { margin-top: 8px; }
