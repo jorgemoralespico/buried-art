@@ -238,3 +238,48 @@ function draw(rows, kind) {
 
 draw(donors, "donor");
 setActive(donorsBtn);
+
+// Card strip: example trading cards from the Burdick collection
+// Data: q9_burdick_cards.json (made by src/burdick_cards.py, which asks the Met API for image links).
+// The images load from the Met's own site. If the file is missing, the strip is left out.
+const CARDS_PATH = "../data/q9_burdick_cards.json";
+
+const cards = await d3.json(CARDS_PATH).catch(() => []);
+
+if (cards.length > 0) {
+  const strip = container.append("section")
+    .attr("class", "card-strip");
+
+  strip.append("h3")
+    .text("From the Burdick collection, almost all in storage");
+
+  strip.append("p")
+    .attr("class", "card-note")
+    .text(`A few of Jefferson R. Burdick's ${format(38916)} cards. Click a card to see it on the Met's website.`);
+
+  const card = strip.append("div")
+    .attr("class", "card-grid")
+    .selectAll("a")
+    .data(cards)
+    .join("a")
+      .attr("class", "card")
+      .attr("href", d => d.url)
+      .attr("target", "_blank")
+      .attr("rel", "noopener");
+
+  card.append("img")
+    .attr("src", d => d.img)
+    .attr("alt", d => d.title)
+    .attr("loading", "lazy");
+
+  // Titles are long ("Elsie Pettie, from the Actresses series (N245) issued by ..."):
+  // show the part before ", from" and put the full title in the hover text
+  card.append("span")
+    .attr("class", "card-title")
+    .attr("title", d => d.title)
+    .text(d => d.title.split(", from ")[0]);
+
+  card.append("span")
+    .attr("class", "card-meta")
+    .text(d => [d.maker, d.date].filter(Boolean).join(", "));
+}

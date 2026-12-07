@@ -57,8 +57,11 @@ Intermediate files go to `data/clean/` and `data/processed/`, which are not comm
 | `q9_donors.csv`, `q9_methods.csv`, `q10_departments.csv`, `q10_egypt_origin.csv` | `src/acquisitions.py` |
 | `q7.csv`, `q8_medium.csv`, `q8_theme.csv` | `Milestone5/scripts/prepare-q7.js`, `prepare-q8.js` |
 | `paintings_color.json` | `Milestone2/color/extract_colors.py` |
+| `q9_burdick_cards.json` | `src/burdick_cards.py` |
 
 The Q4 color measurements are not rebuilt by `run_pipeline.sh`, because doing so downloads about 1,900 painting images from the Met API. To rebuild them, run `python Milestone2/color/extract_colors.py` from the repo root. Images are cached in `color/cache/`, so later runs are fast.
+
+The example cards under the Q9 chart are not rebuilt by `run_pipeline.sh` either, because `src/burdick_cards.py` asks the Met API for each card's image link. To rebuild them, run `python src/burdick_cards.py` from the repo root after cleaning the data. The page only links to the Met's images; none are stored in the repo.
 
 
 ## Changes since Milestone #3:
@@ -94,6 +97,7 @@ src/
   aggregate_artists.py  Q5 table
   q6_count_female.py    Q6 table
   acquisitions.py       Q9 and Q10 tables (donors, acquisition methods, departments, Egyptian excavations)
+  burdick_cards.py      Q9 example cards: image links from the Met API (needs internet)
 notebooks/
   Q1_Q4_Tables.ipynb    Q1 to Q4 tables, with the region and on-view checks
   questions5_8.ipynb    Milestone 2 exploration of Q5 to Q8 (not part of the pipeline)

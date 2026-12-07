@@ -207,3 +207,30 @@ nav { align-items: flex-end; gap: 10px 22px; }
   letter-spacing: 0.04em;
   color: var(--ink-2);
 }
+
+/* Q9: strip of example Burdick trading cards under the chart */
+.card-strip { margin-top: 32px; }
+.card-note { margin: 0 0 12px; color: var(--ink-2); }
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 16px;
+}
+.card {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  text-decoration: none;
+  color: var(--ink);
+}
+.card img {
+  width: 100%;
+  height: 170px;
+  object-fit: contain;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+}
+.card:hover img { border-color: var(--ink-2); }
+.card-title { font-size: 0.85rem; line-height: 1.3; }
+.card-meta { font-size: 0.75rem; color: var(--ink-2); line-height: 1.3; }
