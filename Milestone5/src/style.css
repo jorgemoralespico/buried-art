@@ -1,0 +1,174 @@
+:root {
+  --paper: #fef9e1; 
+  --panel: #fffdf6;
+  --ink: #221d18; 
+  --ink-2: #5d554c; 
+  --rule: #cfcac0; 
+  font-family: system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--paper) url("/textures/canvas-texture-recolor.jpg");
+  background-size: 400px 400px;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+}
+
+.site-header,
+main,
+footer {
+  width: min(1100px, calc(100% - 32px));
+  margin: 0 auto;
+}
+
+.site-header {
+  padding: 48px 0 22px;
+  border-bottom: 1px solid #d8d8d8;
+}
+
+.site-title {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(3rem, 8vw, 5.5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.site-subtitle {
+  margin: 14px 0 0;
+  color: #555;
+  font-size: 1.15rem;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 24px;
+}
+
+a { color: #174f78; }
+nav a { text-decoration: none; }
+nav a:hover,
+nav a[aria-current="page"] { text-decoration: underline; }
+
+main { padding: 40px 0 56px; }
+
+.intro {
+  max-width: 760px;
+  font-size: 1.1rem;
+  line-height: 1.65;
+}
+
+.question-list {
+  margin: 36px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid #ddd;
+}
+
+.question-list li { border-bottom: 1px solid #ddd; }
+
+.question-list a {
+  display: block;
+  padding: 18px 4px;
+  text-decoration: none;
+  font-size: 1.05rem;
+}
+
+.question-list a:hover { background: rgb(43 78 168 / 0.08) }
+
+.chart-title {
+  margin: 0 0 6px;
+  font-size: 1.8rem;
+}
+
+.question {
+  margin-top: 0;
+  color: var(--ink-2);
+  font-style: italic;
+}
+
+.analysis {
+  width: 100%;
+  margin-top: 48px;
+  line-height: 1.65;
+}
+
+.analysis h2 { margin-bottom: 12px; }
+.analysis p { margin: 0 0 18px; }
+.analysis li { margin-bottom: 14px; }
+
+.chart {
+  position: relative;
+  overflow-x: auto;
+}
+
+.chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.q6-counts {
+  width: 100%;
+  margin-top: 24px;
+}
+
+.q6-counts table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.q6-counts th,
+.q6-counts td {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--rule);
+  text-align: right;
+}
+
+.q6-counts th:first-child,
+.q6-counts td:first-child {
+  text-align: left;
+}
+
+.tooltip {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+  padding: 6px 8px;
+  border: var(--rule);
+  border-radius: 4px;
+  background: var(--panel);
+  font-size: 13px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.axis text { font-size: 11px; fill: #555; }
+.axis path,
+.axis line { stroke: #ccc; }
+
+footer {
+  padding: 20px 0 40px;
+  border-top: 1px solid var(--rule);
+  color: #666;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 650px) {
+  .site-header { padding-top: 32px; }
+}
+
+.chart svg { min-width: 700px; }
+
+/* Headings in Playfair Display (the site title sets its own, bolder weight above) */
+.chart-title,
+.analysis h2,
+h3 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 600;
+  letter-spacing: 0;
+}

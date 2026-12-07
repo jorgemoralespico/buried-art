@@ -23,16 +23,16 @@ The Met updates its Open Access file regularly, so a newer download will give sl
 No dataset download is needed to view the site:
 
 ```
-cd Milestone4
+cd Milestone5
 npm ci
 npm run dev
 ```
 
-Open the local URL printed in the terminal. The site reads the committed tables in `Milestone4/public/data/`. To rebuild those tables from the raw data first, see the next section.
+Open the local URL printed in the terminal. The site reads the committed tables in `Milestone5/public/data/`. To rebuild those tables from the raw data first, see the next section.
 
 ## Rebuilding all of the data
 
-Every table the website reads lives in `Milestone4/public/data/` and is committed, so this step is only needed to reproduce them from the raw data. From the repo root:
+Every table the website reads lives in `Milestone5/public/data/` and is committed, so this step is only needed to reproduce them from the raw data. From the repo root:
 
 ```
 pip install -r requirements.txt
@@ -45,16 +45,16 @@ bash run_pipeline.sh
 2. `src/derive.py` adds the derived columns (on view, period, region and more) to that file.
 3. `notebooks/Q1_Q4_Tables.ipynb` builds the Q1 to Q4 tables. It also checks gallery numbers against the Met API, so it needs an internet connection and takes a few minutes.
 4. `src/aggregate_artists.py` and `src/q6_count_female.py` build the Q5 and Q6 tables, and the results are copied into the website.
-5. `npm run data` (in `Milestone4/`) builds the Q7 and Q8 tables.
+5. `npm run data` (in `Milestone5/`) builds the Q7 and Q8 tables.
 
 Intermediate files go to `data/clean/` and `data/processed/`, which are not committed.
 
-| Website file (`Milestone4/public/data/`) | Made by |
+| Website file (`Milestone5/public/data/`) | Made by |
 |---|---|
 | `q1_region_period.csv`, `q2_region_period_vs_population.csv`, `q3_on_view_region_period.csv`, `q4_paintings_color.csv` | `notebooks/Q1_Q4_Tables.ipynb` |
 | `q5_artists.csv` | `src/aggregate_artists.py` |
 | `q6_gender_by_period.csv` | `src/q6_count_female.py` |
-| `q7.csv`, `q8_medium.csv`, `q8_theme.csv` | `Milestone4/scripts/prepare-q7.js`, `prepare-q8.js` |
+| `q7.csv`, `q8_medium.csv`, `q8_theme.csv` | `Milestone5/scripts/prepare-q7.js`, `prepare-q8.js` |
 | `paintings_color.json` | `Milestone2/color/extract_colors.py` |
 
 The Q4 color measurements are not rebuilt by `run_pipeline.sh`, because doing so downloads about 1,900 painting images from the Met API. To rebuild them, run `python Milestone2/color/extract_colors.py` from the repo root. Images are cached in `color/cache/`, so later runs are fast.
@@ -97,7 +97,8 @@ notebooks/
   questions5_8.ipynb    Milestone 2 exploration of Q5 to Q8 (not part of the pipeline)
 Milestone2/             Milestone 2 submission; color/ holds the Q4 color pipeline
 Milestone3/             Milestone 3 submission (kept as submitted)
-Milestone4/             current website: pages/, src/ (one chart file per question), public/data/, scripts/
+Milestone4/             Milestone 4 submission (kept as submitted)
+Milestone5/             current website: pages/, src/ (one chart file per question), public/data/, scripts/
 ```
 
 ## AI use

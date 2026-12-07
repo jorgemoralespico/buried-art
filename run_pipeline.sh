@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Rebuilds every table the website uses, from data/raw/ to Milestone4/public/data/.
+# Rebuilds every table the website uses, from data/raw/ to Milestone5/public/data/.
 # Run from the repo root:  bash run_pipeline.sh
 set -euo pipefail   # stop at the first error
 
-SITE=Milestone4/public/data
+SITE=Milestone5/public/data
 
 echo "1/5  Cleaning the raw CSV"
 python src/clean.py
@@ -26,6 +26,6 @@ cp data/processed/gender_by_period.csv "$SITE"/q6_gender_by_period.csv
 cp Milestone2/color/paintings_color.json "$SITE"/
 
 echo "5/5  Q7-Q8 tables"
-(cd Milestone4 && npm run data)
+(cd Milestone5 && npm run data)
 
-echo "Done. Start the site with: cd Milestone4 && npm run dev"
+echo "Done. Start the site with: cd Milestone5 && npm run dev"
