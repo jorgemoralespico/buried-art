@@ -195,3 +195,15 @@ nav { align-items: flex-end; gap: 10px 22px; }
 @media (max-width: 650px) {
   nav > a:first-child { flex-basis: 100%; }   /* Overview on its own line on phones */
 }
+
+/* Overview list: question title first, its number small right after it */
+.question-list a {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.q-id {
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-2);
+}
