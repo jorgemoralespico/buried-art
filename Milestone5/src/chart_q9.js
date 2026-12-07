@@ -2,7 +2,7 @@
 // Data: q9_donors.csv, q9_methods.csv (made by src/acquisitions.py)
 //
 
-import {PIGMENTS, INK_2, roughRect, roughAxis} from "./paint.js";
+import {PIGMENTS, INK, INK_2, roughRect, roughAxis} from "./paint.js";
 
 // Data
 const DONORS_PATH = "../data/q9_donors.csv";
@@ -188,18 +188,24 @@ function draw(rows, kind) {
       .attr("font-size", 11)
       .text(`${format(d.on_view)} of ${format(d.objects)} on view (${share(d)})`);
 
-    // Invisible hover target
+    // Invisible hover target across the whole row
     bars.append("rect")
-      .attr("x", 0)
-      .attr("y", top)
-      .attr("width", totalWidth)
-      .attr("height", barHeight)
-      .attr("fill", "transparent")
+      .attr("x", -margin.left)
+      .attr("y", top - (y.step() - barHeight) / 2)
+      .attr("width", width)
+      .attr("height", y.step())
+      .attr("fill", INK)
+      .attr("fill-opacity", 0)
+      .on("mouseenter", event => d3.select(event.currentTarget)
+        .attr("fill-opacity", 0.05))
       .on("mousemove", event => showTooltip(event,
         `<b>${d[kind]}</b><br>` +
         (kind === "donor" ? `Most of the gift is in ${d.department}<br>` : "") +
         `${format(d.objects)} objects, ${format(d.on_view)} on view (<b>${share(d)}</b>)`))
-      .on("mouseleave", hideTooltip);
+      .on("mouseleave", event => {
+        d3.select(event.currentTarget).attr("fill-opacity", 0);
+        hideTooltip();
+      });
   }
 
   // Legend
