@@ -191,7 +191,8 @@ nav { align-items: flex-end; gap: 10px 22px; }
   letter-spacing: 0.06em;
   color: var(--ink-2);
 }
-.nav-links { display: flex; gap: 12px; }
+.nav-links { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.nav-links a { white-space: nowrap; }   /* keep "Region & time" on one line */
 @media (max-width: 650px) {
   nav > a:first-child { flex-basis: 100%; }   /* Overview on its own line on phones */
 }
@@ -241,4 +242,29 @@ footer {
   justify-content: space-between;
   align-items: baseline;
   gap: 16px;
+}
+
+/* Overview: the painting floats on the right, uncropped, and the introduction wraps to its left */
+.hero-art {
+  float: right;
+  width: min(44%, 500px);
+  margin: 0.45em 0 20px 32px;   /* top lines up with the first line of text */
+}
+.hero-art + .intro { margin-top: 0; }   /* the introduction starts at the painting's top */
+.hero-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+}
+.hero-art figcaption {
+  margin-top: 8px;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+main > h3 { clear: both; }        /* the question groups start below the painting */
+
+@media (max-width: 650px) {
+  .hero-art { float: none; width: 100%; margin: 0 0 20px; }   /* full width above the text on phones */
 }
