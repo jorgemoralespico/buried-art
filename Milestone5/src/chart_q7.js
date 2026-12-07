@@ -17,8 +17,27 @@ container.append("p")
 
 container.append("h3").text("All departments");
 container.append("div").attr("id", "q7-all");
-container.append("h3").text("Without Egyptian Art");
-container.append("div").attr("id", "q7-no-egypt");
+
+// Second heatmap - buttons switch it between everything except Egyptian Art and Egyptian Art alone
+const compareTitle = container.append("h3").text("Without Egyptian Art");
+
+const controls = container.append("div")
+  .style("display", "flex")
+  .style("justify-content", "center")
+  .style("gap", "10px");
+
+const withoutBtn = controls.append("button").text("Without Egyptian Art");
+const onlyBtn = controls.append("button").text("Only Egyptian Art");
+
+function setActive(btn) {
+  controls.selectAll("button")
+    .style("font-weight", 400)
+    .style("background", null);
+  btn.style("font-weight", 700)
+    .style("background", "#ddd");
+}
+
+container.append("div").attr("id", "q7-compare");
 
 // Tooltip
 const tooltip = container
@@ -53,6 +72,9 @@ function drawHeatmap(selector, rows, maxPercent) {
   const x = d3.scaleBand().domain(sizes).range([margin.left, width - margin.right]).padding(0.04);
   const y = d3.scaleBand().domain(materials).range([margin.top, height - margin.bottom]).padding(0.04);
   const color = d3.scaleSequential(ramp).domain([0, maxPercent]);
+  const empty = (d) => d.objects === 0;   // no objects of this size and material
+
+  d3.select(selector).selectAll("*").remove();
 
   const svg = d3.select(selector)
     .append("svg")
@@ -79,7 +101,7 @@ function drawHeatmap(selector, rows, maxPercent) {
     roughRect(d3.select(this), 
     x(d.size), y(d.material),
     x.bandwidth(), y.bandwidth(),
-    {fill: color(d.percent)});
+    empty(d) ? {hatch: true} : {fill: color(d.percent)});
   });
 
   // Data labels inside each cell
@@ -88,8 +110,8 @@ function drawHeatmap(selector, rows, maxPercent) {
     .attr("y", (d) => y(d.material) + y.bandwidth() / 2 + 4)
     .attr("text-anchor", "middle")
     .attr("font-size", 10)
-    .attr("fill", (d) => textOn(color(d.percent)))
-    .text((d) => `${d.percent.toFixed(1)}%`);
+    .attr("fill", (d) => empty(d) ? "#5d554c" : textOn(color(d.percent)))
+    .text((d) => empty(d) ? "none" : `${d.percent.toFixed(1)}%`);
 
   // Tooltip on hover (the whole cell group: shape and label)
   cells
@@ -108,9 +130,19 @@ d3.csv(DATA_PATH, (row) => ({
   percent: Number(row.percent),
 }))
   .then((data) => {
-    // Use one color scale for 2 data sets
-    const maxPercent = d3.max(data, (row) => row.percent) ?? 0;
+    // Use one color scale for all 3 data sets so they can be compared
+    const maxPercent = 100;
     drawHeatmap("#q7-all", data.filter((row) => row.scope === "All departments"), maxPercent);
-    drawHeatmap("#q7-no-egypt", data.filter((row) => row.scope === "Without Egyptian Art"), maxPercent);
+
+    // Second heatmap, with a button for each comparison
+    function showCompare(scope, btn) {
+      compareTitle.text(scope);
+      setActive(btn);
+      hideTooltip();
+      drawHeatmap("#q7-compare", data.filter((row) => row.scope === scope), maxPercent);
+    }
+    withoutBtn.on("click", () => showCompare("Without Egyptian Art", withoutBtn));
+    onlyBtn.on("click", () => showCompare("Only Egyptian Art", onlyBtn));
+    showCompare("Without Egyptian Art", withoutBtn);
   })
   .catch((error) => console.error("Could not load Q7 data.", error));

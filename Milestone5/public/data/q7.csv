@@ -1,169 +1,253 @@
 size,material,scope,onView,objects,percent
 "<5 cm","Ceramic","All departments",4856,6905,70.32585083272991
 "<5 cm","Ceramic","Without Egyptian Art",155,1821,8.511806699615596
+"<5 cm","Ceramic","Only Egyptian Art",4701,5084,92.46656176239182
 "<5 cm","Drawing / paper","All departments",80,426,18.779342723004692
 "<5 cm","Drawing / paper","Without Egyptian Art",13,349,3.7249283667621778
+"<5 cm","Drawing / paper","Only Egyptian Art",67,77,87.01298701298701
 "<5 cm","Glass","All departments",970,3113,31.159653067780273
 "<5 cm","Glass","Without Egyptian Art",257,2086,12.320230105465004
+"<5 cm","Glass","Only Egyptian Art",713,1027,69.4255111976631
 "<5 cm","Metal","All departments",1733,9383,18.469572631354577
 "<5 cm","Metal","Without Egyptian Art",843,8079,10.434459710360192
+"<5 cm","Metal","Only Egyptian Art",890,1304,68.25153374233128
 "<5 cm","No medium listed","All departments",1,106,0.9433962264150944
 "<5 cm","No medium listed","Without Egyptian Art",0,105,0
+"<5 cm","No medium listed","Only Egyptian Art",1,1,100
 "<5 cm","Other","All departments",4024,9724,41.382147264500205
 "<5 cm","Other","Without Egyptian Art",682,5512,12.37300435413643
+"<5 cm","Other","Only Egyptian Art",3342,4212,79.34472934472934
 "<5 cm","Painting","All departments",0,2,0
 "<5 cm","Painting","Without Egyptian Art",0,2,0
+"<5 cm","Painting","Only Egyptian Art",0,0,0
 "<5 cm","Photograph","All departments",0,30,0
 "<5 cm","Photograph","Without Egyptian Art",0,30,0
+"<5 cm","Photograph","Only Egyptian Art",0,0,0
 "<5 cm","Print","All departments",0,895,0
 "<5 cm","Print","Without Egyptian Art",0,895,0
+"<5 cm","Print","Only Egyptian Art",0,0,0
 "<5 cm","Stone","All departments",844,2593,32.54917084458157
 "<5 cm","Stone","Without Egyptian Art",85,1512,5.621693121693121
+"<5 cm","Stone","Only Egyptian Art",759,1081,70.2127659574468
 "<5 cm","Textile","All departments",19,155,12.258064516129032
 "<5 cm","Textile","Without Egyptian Art",1,127,0.7874015748031495
+"<5 cm","Textile","Only Egyptian Art",18,28,64.28571428571429
 "<5 cm","Wood","All departments",139,553,25.135623869801083
 "<5 cm","Wood","Without Egyptian Art",3,395,0.7594936708860759
+"<5 cm","Wood","Only Egyptian Art",136,158,86.07594936708861
 "5-10","Ceramic","All departments",1767,7358,24.014677901603694
 "5-10","Ceramic","Without Egyptian Art",833,6224,13.383676092544988
+"5-10","Ceramic","Only Egyptian Art",934,1134,82.36331569664902
 "5-10","Drawing / paper","All departments",68,1614,4.2131350681536555
 "5-10","Drawing / paper","Without Egyptian Art",16,1530,1.045751633986928
+"5-10","Drawing / paper","Only Egyptian Art",52,84,61.904761904761905
 "5-10","Glass","All departments",537,2884,18.61997226074896
 "5-10","Glass","Without Egyptian Art",432,2749,15.714805383775918
+"5-10","Glass","Only Egyptian Art",105,135,77.77777777777779
 "5-10","Metal","All departments",1259,10312,12.209076803723818
 "5-10","Metal","Without Egyptian Art",963,9915,9.712556732223904
+"5-10","Metal","Only Egyptian Art",296,397,74.55919395465995
 "5-10","No medium listed","All departments",0,183,0
 "5-10","No medium listed","Without Egyptian Art",0,183,0
+"5-10","No medium listed","Only Egyptian Art",0,0,0
 "5-10","Other","All departments",622,4413,14.09472014502606
 "5-10","Other","Without Egyptian Art",192,3749,5.121365697519339
+"5-10","Other","Only Egyptian Art",430,664,64.7590361445783
 "5-10","Painting","All departments",8,36,22.22222222222222
 "5-10","Painting","Without Egyptian Art",8,36,22.22222222222222
+"5-10","Painting","Only Egyptian Art",0,0,0
 "5-10","Photograph","All departments",3,11305,0.026536930561698365
 "5-10","Photograph","Without Egyptian Art",3,11305,0.026536930561698365
+"5-10","Photograph","Only Egyptian Art",0,0,0
 "5-10","Print","All departments",12,27075,0.0443213296398892
 "5-10","Print","Without Egyptian Art",12,27075,0.0443213296398892
+"5-10","Print","Only Egyptian Art",0,0,0
 "5-10","Stone","All departments",768,2474,31.042845594179468
 "5-10","Stone","Without Egyptian Art",157,1626,9.655596555965559
+"5-10","Stone","Only Egyptian Art",611,848,72.05188679245283
 "5-10","Textile","All departments",45,1479,3.0425963488843815
 "5-10","Textile","Without Egyptian Art",2,1417,0.14114326040931546
+"5-10","Textile","Only Egyptian Art",43,62,69.35483870967742
 "5-10","Wood","All departments",139,601,23.128119800332776
 "5-10","Wood","Without Egyptian Art",8,435,1.839080459770115
+"5-10","Wood","Only Egyptian Art",131,166,78.91566265060241
 "10-25","Ceramic","All departments",3515,17022,20.649747385736106
 "10-25","Ceramic","Without Egyptian Art",2796,16047,17.423817535988036
+"10-25","Ceramic","Only Egyptian Art",719,975,73.74358974358974
 "10-25","Drawing / paper","All departments",187,13607,1.3742926434923202
 "10-25","Drawing / paper","Without Egyptian Art",89,13464,0.6610219845513963
+"10-25","Drawing / paper","Only Egyptian Art",98,143,68.53146853146853
 "10-25","Glass","All departments",930,5106,18.213866039952997
 "10-25","Glass","Without Egyptian Art",857,4991,17.170907633740732
+"10-25","Glass","Only Egyptian Art",73,115,63.47826086956522
 "10-25","Metal","All departments",2361,13491,17.500555926173003
 "10-25","Metal","Without Egyptian Art",2006,13067,15.351649192622638
+"10-25","Metal","Only Egyptian Art",355,424,83.72641509433963
 "10-25","No medium listed","All departments",24,1062,2.2598870056497176
 "10-25","No medium listed","Without Egyptian Art",24,1062,2.2598870056497176
+"10-25","No medium listed","Only Egyptian Art",0,0,0
 "10-25","Other","All departments",697,7993,8.720130113849619
 "10-25","Other","Without Egyptian Art",363,7501,4.83935475269964
+"10-25","Other","Only Egyptian Art",334,492,67.88617886178862
 "10-25","Painting","All departments",76,507,14.990138067061142
 "10-25","Painting","Without Egyptian Art",64,472,13.559322033898304
+"10-25","Painting","Only Egyptian Art",12,35,34.285714285714285
 "10-25","Photograph","All departments",34,9257,0.3672896186669547
 "10-25","Photograph","Without Egyptian Art",34,9256,0.3673292999135696
+"10-25","Photograph","Only Egyptian Art",0,1,0
 "10-25","Print","All departments",35,42271,0.08279908211303258
 "10-25","Print","Without Egyptian Art",35,42271,0.08279908211303258
+"10-25","Print","Only Egyptian Art",0,0,0
 "10-25","Stone","All departments",993,3249,30.56325023084026
 "10-25","Stone","Without Egyptian Art",491,2611,18.805055534278054
+"10-25","Stone","Only Egyptian Art",502,638,78.68338557993731
 "10-25","Textile","All departments",137,7404,1.8503511615343058
 "10-25","Textile","Without Egyptian Art",12,7232,0.16592920353982302
+"10-25","Textile","Only Egyptian Art",125,172,72.67441860465115
 "10-25","Wood","All departments",373,1683,22.162804515745695
 "10-25","Wood","Without Egyptian Art",125,1402,8.91583452211127
+"10-25","Wood","Only Egyptian Art",248,281,88.25622775800713
 "25-50","Ceramic","All departments",2001,6749,29.6488368647207
 "25-50","Ceramic","Without Egyptian Art",1752,6412,27.323767935121644
+"25-50","Ceramic","Only Egyptian Art",249,337,73.88724035608308
 "25-50","Drawing / paper","All departments",170,19753,0.860628765250848
 "25-50","Drawing / paper","Without Egyptian Art",142,19703,0.7207024311018627
+"25-50","Drawing / paper","Only Egyptian Art",28,50,56.00000000000001
 "25-50","Glass","All departments",319,1462,21.819425444596444
 "25-50","Glass","Without Egyptian Art",288,1414,20.367751060820368
+"25-50","Glass","Only Egyptian Art",31,48,64.58333333333334
 "25-50","Metal","All departments",1439,7714,18.654394607207674
 "25-50","Metal","Without Egyptian Art",1363,7618,17.89183512733001
+"25-50","Metal","Only Egyptian Art",76,96,79.16666666666666
 "25-50","No medium listed","All departments",11,1092,1.0073260073260073
 "25-50","No medium listed","Without Egyptian Art",11,1092,1.0073260073260073
+"25-50","No medium listed","Only Egyptian Art",0,0,0
 "25-50","Other","All departments",400,7822,5.113781641523907
 "25-50","Other","Without Egyptian Art",267,7626,3.5011801730920533
+"25-50","Other","Only Egyptian Art",133,196,67.85714285714286
 "25-50","Painting","All departments",366,1614,22.676579925650557
 "25-50","Painting","Without Egyptian Art",334,1496,22.32620320855615
+"25-50","Painting","Only Egyptian Art",32,118,27.11864406779661
 "25-50","Photograph","All departments",16,7172,0.2230897936419409
 "25-50","Photograph","Without Egyptian Art",16,7172,0.2230897936419409
+"25-50","Photograph","Only Egyptian Art",0,0,0
 "25-50","Print","All departments",75,55663,0.1347394139733755
 "25-50","Print","Without Egyptian Art",75,55663,0.1347394139733755
+"25-50","Print","Only Egyptian Art",0,0,0
 "25-50","Stone","All departments",1005,2510,40.0398406374502
 "25-50","Stone","Without Egyptian Art",741,2196,33.7431693989071
+"25-50","Stone","Only Egyptian Art",264,314,84.07643312101911
 "25-50","Textile","All departments",170,7377,2.304459807509828
 "25-50","Textile","Without Egyptian Art",85,7222,1.1769592910551094
+"25-50","Textile","Only Egyptian Art",85,155,54.83870967741935
 "25-50","Wood","All departments",326,1902,17.139852786540484
 "25-50","Wood","Without Egyptian Art",181,1730,10.46242774566474
+"25-50","Wood","Only Egyptian Art",145,172,84.30232558139535
 "50-100","Ceramic","All departments",370,1232,30.032467532467532
 "50-100","Ceramic","Without Egyptian Art",316,1152,27.430555555555557
+"50-100","Ceramic","Only Egyptian Art",54,80,67.5
 "50-100","Drawing / paper","All departments",87,6153,1.4139444173573867
 "50-100","Drawing / paper","Without Egyptian Art",81,6137,1.319863125305524
+"50-100","Drawing / paper","Only Egyptian Art",6,16,37.5
 "50-100","Glass","All departments",189,585,32.30769230769231
 "50-100","Glass","Without Egyptian Art",184,577,31.88908145580589
+"50-100","Glass","Only Egyptian Art",5,8,62.5
 "50-100","Metal","All departments",856,3969,21.567145376669185
 "50-100","Metal","Without Egyptian Art",827,3931,21.037903841261766
+"50-100","Metal","Only Egyptian Art",29,38,76.31578947368422
 "50-100","No medium listed","All departments",1,253,0.3952569169960474
 "50-100","No medium listed","Without Egyptian Art",1,253,0.3952569169960474
+"50-100","No medium listed","Only Egyptian Art",0,0,0
 "50-100","Other","All departments",466,4540,10.26431718061674
 "50-100","Other","Without Egyptian Art",406,4459,9.105180533751962
+"50-100","Other","Only Egyptian Art",60,81,74.07407407407408
 "50-100","Painting","All departments",771,3090,24.951456310679614
 "50-100","Painting","Without Egyptian Art",698,2917,23.92869386355845
+"50-100","Painting","Only Egyptian Art",73,173,42.19653179190752
 "50-100","Photograph","All departments",8,1946,0.41109969167523125
 "50-100","Photograph","Without Egyptian Art",8,1946,0.41109969167523125
+"50-100","Photograph","Only Egyptian Art",0,0,0
 "50-100","Print","All departments",50,15228,0.3283425269240872
 "50-100","Print","Without Egyptian Art",50,15228,0.3283425269240872
+"50-100","Print","Only Egyptian Art",0,0,0
 "50-100","Stone","All departments",717,1851,38.73581847649919
 "50-100","Stone","Without Egyptian Art",540,1651,32.707450030284676
+"50-100","Stone","Only Egyptian Art",177,200,88.5
 "50-100","Textile","All departments",175,5684,3.0788177339901477
 "50-100","Textile","Without Egyptian Art",119,5608,2.1219686162624822
+"50-100","Textile","Only Egyptian Art",56,76,73.68421052631578
 "50-100","Wood","All departments",319,1843,17.308735756918068
 "50-100","Wood","Without Egyptian Art",227,1733,13.09867282169648
+"50-100","Wood","Only Egyptian Art",92,110,83.63636363636363
 "100+ cm","Ceramic","All departments",74,180,41.11111111111111
 "100+ cm","Ceramic","Without Egyptian Art",58,161,36.024844720496894
+"100+ cm","Ceramic","Only Egyptian Art",16,19,84.21052631578947
 "100+ cm","Drawing / paper","All departments",93,3112,2.988431876606684
 "100+ cm","Drawing / paper","Without Egyptian Art",66,3079,2.1435531016563822
+"100+ cm","Drawing / paper","Only Egyptian Art",27,33,81.81818181818183
 "100+ cm","Glass","All departments",151,319,47.33542319749217
 "100+ cm","Glass","Without Egyptian Art",151,319,47.33542319749217
+"100+ cm","Glass","Only Egyptian Art",0,0,0
 "100+ cm","Metal","All departments",531,2368,22.423986486486484
 "100+ cm","Metal","Without Egyptian Art",526,2361,22.278695468022025
+"100+ cm","Metal","Only Egyptian Art",5,7,71.42857142857143
 "100+ cm","No medium listed","All departments",1,126,0.7936507936507936
 "100+ cm","No medium listed","Without Egyptian Art",1,126,0.7936507936507936
+"100+ cm","No medium listed","Only Egyptian Art",0,0,0
 "100+ cm","Other","All departments",632,2695,23.450834879406308
 "100+ cm","Other","Without Egyptian Art",593,2650,22.37735849056604
+"100+ cm","Other","Only Egyptian Art",39,45,86.66666666666667
 "100+ cm","Painting","All departments",668,2604,25.65284178187404
 "100+ cm","Painting","Without Egyptian Art",625,2529,24.713325425069197
+"100+ cm","Painting","Only Egyptian Art",43,75,57.333333333333336
 "100+ cm","Photograph","All departments",2,211,0.9478672985781991
 "100+ cm","Photograph","Without Egyptian Art",2,211,0.9478672985781991
+"100+ cm","Photograph","Only Egyptian Art",0,0,0
 "100+ cm","Print","All departments",23,1439,1.5983321751216122
 "100+ cm","Print","Without Egyptian Art",23,1439,1.5983321751216122
+"100+ cm","Print","Only Egyptian Art",0,0,0
 "100+ cm","Stone","All departments",662,1126,58.792184724689164
 "100+ cm","Stone","Without Egyptian Art",606,1055,57.44075829383887
+"100+ cm","Stone","Only Egyptian Art",56,71,78.87323943661971
 "100+ cm","Textile","All departments",354,8035,4.405724953329185
 "100+ cm","Textile","Without Egyptian Art",282,7872,3.5823170731707314
+"100+ cm","Textile","Only Egyptian Art",72,163,44.171779141104295
 "100+ cm","Wood","All departments",370,1427,25.92852137351086
 "100+ cm","Wood","Without Egyptian Art",260,1297,20.046260601387818
+"100+ cm","Wood","Only Egyptian Art",110,130,84.61538461538461
 "No size","Ceramic","All departments",1423,18966,7.502899926183697
 "No size","Ceramic","Without Egyptian Art",108,17212,0.6274692075296305
+"No size","Ceramic","Only Egyptian Art",1315,1754,74.9714937286203
 "No size","Drawing / paper","All departments",14,1642,0.8526187576126675
 "No size","Drawing / paper","Without Egyptian Art",5,1624,0.3078817733990148
+"No size","Drawing / paper","Only Egyptian Art",9,18,50
 "No size","Glass","All departments",295,1258,23.449920508744036
 "No size","Glass","Without Egyptian Art",32,847,3.778040141676505
+"No size","Glass","Only Egyptian Art",263,411,63.990267639902676
 "No size","Metal","All departments",262,5382,4.868078781122259
 "No size","Metal","Without Egyptian Art",208,5238,3.9709812905689192
+"No size","Metal","Only Egyptian Art",54,144,37.5
 "No size","No medium listed","All departments",3,6061,0.0494967827091239
 "No size","No medium listed","Without Egyptian Art",3,6060,0.04950495049504951
+"No size","No medium listed","Only Egyptian Art",0,1,0
 "No size","Other","All departments",175,8357,2.0940528897929878
 "No size","Other","Without Egyptian Art",92,7033,1.3081188681928053
+"No size","Other","Only Egyptian Art",83,1324,6.268882175226587
 "No size","Painting","All departments",3,75,4
 "No size","Painting","Without Egyptian Art",3,72,4.166666666666666
+"No size","Painting","Only Egyptian Art",0,3,0
 "No size","Photograph","All departments",0,11485,0
 "No size","Photograph","Without Egyptian Art",0,11485,0
+"No size","Photograph","Only Egyptian Art",0,0,0
 "No size","Print","All departments",5,4547,0.10996261271167802
 "No size","Print","Without Egyptian Art",5,4547,0.10996261271167802
+"No size","Print","Only Egyptian Art",0,0,0
 "No size","Stone","All departments",1303,3072,42.41536458333333
 "No size","Stone","Without Egyptian Art",52,1373,3.7873270211216314
+"No size","Stone","Only Egyptian Art",1251,1699,73.63154796939376
 "No size","Textile","All departments",150,24128,0.621684350132626
 "No size","Textile","Without Egyptian Art",138,23948,0.5762485385000835
+"No size","Textile","Only Egyptian Art",12,180,6.666666666666667
 "No size","Wood","All departments",76,823,9.234507897934387
 "No size","Wood","Without Egyptian Art",32,747,4.28380187416332
+"No size","Wood","Only Egyptian Art",44,76,57.89473684210527

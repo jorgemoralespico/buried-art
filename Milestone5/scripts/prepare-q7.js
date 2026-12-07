@@ -26,6 +26,7 @@ const materials = [
 const counts = {
   "All departments": new Map(),
   "Without Egyptian Art": new Map(),
+  "Only Egyptian Art": new Map(),
 };
 
 const materialNames = new Set();
@@ -86,12 +87,15 @@ for await (const row of parser) {
   addCount(counts["All departments"], `${size}\t${material}`, onView);
 
   // Count the object again in the comparison group when it is not Egyptian Art.
+  // Count it in exactly one of the two department groups: Egyptian Art alone, or everything else.
   if (row.Department !== "Egyptian Art") {
     addCount(counts["Without Egyptian Art"], `${size}\t${material}`, onView);
+  } else {
+    addCount(counts["Only Egyptian Art"], `${size}\t${material}`, onView);
   }
 }
 
-const scopes = ["All departments", "Without Egyptian Art"];
+const scopes = ["All departments", "Without Egyptian Art", "Only Egyptian Art"];
 const materialOrder = [...materialNames].sort();
 const lines = ["size,material,scope,onView,objects,percent"];
 
