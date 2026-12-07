@@ -13,6 +13,9 @@ to data/processed/:
     q10_egypt_origin.csv    Egyptian Art objects by whether they came from an excavation
                             origin, objects, on_view
 
+It also prints the figure in Q1's analysis: how many of the objects from 1800 on that have
+no region are Jefferson R. Burdick's gift.
+
 Rules:
 - "On view" is the on_view column from derive.py (the object has a gallery number).
 - A donor is the name after "Gift of" or "Bequest of" in the Credit Line, up to the first
@@ -81,7 +84,7 @@ def count(df, key):
 
 def main():
     df = pd.read_csv(DATA_PATH, dtype=str, low_memory=False,
-                     usecols=["Department", "Credit Line", "Excavation", "on_view"])
+                     usecols=["Department", "Credit Line", "Excavation", "on_view", "region", "period"])
     df["on_view"] = df["on_view"] == "True"
     credit = df["Credit Line"].fillna("")
 
@@ -102,6 +105,12 @@ def main():
     egypt = df[df["Department"] == "Egyptian Art"].copy()
     egypt["origin"] = egypt["Excavation"].map(origin_of)
     count(egypt, "origin").to_csv(OUT / "q10_egypt_origin.csv")
+
+    # Q1 text: how many of the objects from 1800 on with no region are Burdick's trading cards
+    recent_unassigned = df[df["region"].isna() & df["period"].isin(["1800–1900", "1900–present"])]
+    burdick = (recent_unassigned["donor"] == "Jefferson R. Burdick").sum()
+    print(f"Q1: {burdick:,} of {len(recent_unassigned):,} objects from 1800 on with no region "
+          f"are Burdick's gift ({burdick / len(recent_unassigned):.1%})\n")
 
     print(donors, "\n")
     print(pd.read_csv(OUT / "q9_methods.csv"), "\n")

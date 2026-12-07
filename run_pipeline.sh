@@ -14,10 +14,11 @@ python src/derive.py
 echo "3/5  Q1-Q4 tables"
 (cd notebooks && jupyter nbconvert --to notebook --execute --stdout Q1_Q4_Tables.ipynb > /dev/null)
 
-echo "4/5  Q5, Q6, Q9 and Q10 tables, copied into the site"
+echo "4/5  Q5, Q6, Q9, Q10 and Highlights tables, copied into the site"
 python src/aggregate_artists.py
 python src/q6_count_female.py
 python src/acquisitions.py
+python src/highlights.py
 cp data/processed/q1_region_period.csv \
    data/processed/q2_region_period_vs_population.csv \
    data/processed/q3_on_view_region_period.csv \
@@ -26,7 +27,8 @@ cp data/processed/q1_region_period.csv \
    data/processed/q9_donors.csv \
    data/processed/q9_methods.csv \
    data/processed/q10_departments.csv \
-   data/processed/q10_egypt_origin.csv "$SITE"/
+   data/processed/q10_egypt_origin.csv \
+   data/processed/highlights.csv "$SITE"/
 cp data/processed/gender_by_period.csv "$SITE"/q6_gender_by_period.csv
 cp Milestone2/color/paintings_color.json "$SITE"/
 

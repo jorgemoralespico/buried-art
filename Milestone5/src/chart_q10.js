@@ -22,7 +22,7 @@ const TITLE = "Q10: Where did the Egyptian collection come from?";
 const QUESTION = "Why is so much of the Egyptian collection on view, and how did the Met acquire it?";
 
 // On view is painted, in storage is hatched
-const ON_VIEW_COLOR = PIGMENTS.ultramarine;
+const ON_VIEW_COLOR = PIGMENTS.verdigris;   // the Middle East & North Africa color in Q1 and Q3
 
 const container = d3.select(`#${CHART_ID}`);
 container.append("h2")

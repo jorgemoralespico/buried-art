@@ -22,7 +22,7 @@ const TITLE = "Q9: Donations and display";
 const QUESTION = "Do the largest donations to the Met end up on display?";
 
 // On view is painted, in storage is hatched
-const ON_VIEW_COLOR = PIGMENTS.ultramarine;
+const ON_VIEW_COLOR = PIGMENTS.madder;      // each new bar chart has its own pigment
 
 const container = d3.select(`#${CHART_ID}`);
 container.append("h2")

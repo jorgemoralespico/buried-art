@@ -44,7 +44,7 @@ bash run_pipeline.sh
 1. `src/clean.py` fixes raw values using `aliases.json` and writes `data/clean/MetObjects_clean.csv`.
 2. `src/derive.py` adds the derived columns (on view, period, region and more) to that file.
 3. `notebooks/Q1_Q4_Tables.ipynb` builds the Q1 to Q4 tables. It also checks gallery numbers against the Met API, so it needs an internet connection and takes a few minutes.
-4. `src/aggregate_artists.py`, `src/q6_count_female.py` and `src/acquisitions.py` build the Q5, Q6, Q9 and Q10 tables, and the results are copied into the website.
+4. `src/aggregate_artists.py`, `src/q6_count_female.py`, `src/acquisitions.py` and `src/highlights.py` build the Q5, Q6, Q9, Q10 and Highlights tables, and the results are copied into the website. `src/acquisitions.py` also prints the share of Q1's Unassigned objects that are Burdick's trading cards, which the Q1 analysis quotes.
 5. `npm run data` (in `Milestone5/`) builds the Q7 and Q8 tables.
 
 Intermediate files go to `data/clean/` and `data/processed/`, which are not committed.
@@ -55,6 +55,7 @@ Intermediate files go to `data/clean/` and `data/processed/`, which are not comm
 | `q5_artists.csv` | `src/aggregate_artists.py` |
 | `q6_gender_by_period.csv` | `src/q6_count_female.py` |
 | `q9_donors.csv`, `q9_methods.csv`, `q10_departments.csv`, `q10_egypt_origin.csv` | `src/acquisitions.py` |
+| `highlights.csv` | `src/highlights.py` |
 | `q7.csv`, `q8_medium.csv`, `q8_theme.csv` | `Milestone5/scripts/prepare-q7.js`, `prepare-q8.js` |
 | `paintings_color.json` | `Milestone2/color/extract_colors.py` |
 | `q9_burdick_cards.json` | `src/burdick_cards.py` |
@@ -98,6 +99,7 @@ src/
   q6_count_female.py    Q6 table
   acquisitions.py       Q9 and Q10 tables (donors, acquisition methods, departments, Egyptian excavations)
   burdick_cards.py      Q9 example cards: image links from the Met API (needs internet)
+  highlights.py         Highlights table: highlight objects by department
 notebooks/
   Q1_Q4_Tables.ipynb    Q1 to Q4 tables, with the region and on-view checks
   questions5_8.ipynb    Milestone 2 exploration of Q5 to Q8 (not part of the pipeline)
