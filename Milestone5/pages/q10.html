@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <title>Question 10 | Buried Art</title><link rel="stylesheet" href="../src/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1 class="site-title">Buried Art</h1><p class="site-subtitle">Question 10</p>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Overview</a>
+      <span class="nav-group"><span class="nav-label">What the Met holds</span><span class="nav-links"><a href="q1.html" title="Question 1">Region &amp; time</a><a href="q2.html" title="Question 2">Population</a><a href="q6.html" title="Question 6">Gender</a><a href="q8.html" title="Question 8">Materials</a></span></span>
+      <span class="nav-group"><span class="nav-label">What reaches the galleries</span><span class="nav-links"><a href="q3.html" title="Question 3">On view</a><a href="q10.html" aria-current="page" title="Question 10">Egypt</a><a href="q7.html" title="Question 7">Size &amp; material</a></span></span>
+      <span class="nav-group"><span class="nav-label">What stays buried</span><span class="nav-links"><a href="q5.html" title="Question 5">Artists</a><a href="q9.html" title="Question 9">Donors</a></span></span>
+      <span class="nav-group"><span class="nav-label">Coda</span><span class="nav-links"><a href="q4.html" title="Question 4">Color</a><a href="highlights.html" title="Are the Met's highlights on view?">Highlights</a></span></span>
+    </nav>
+  </header>
+  <main>
+    <div id="q10-chart" class="chart"></div>
+    <section class="analysis">
+      <h2>Analysis</h2>
+      <p>The first view shows every department's size and how much of it is on view, with the same painted (on view) and hatched (in storage) bars as Q9. The second view splits the Egyptian Art department by its Excavation field: objects from the Met's own excavations ("MMA excavations"), objects from other excavators' digs, and objects with no excavation record.</p>
+      <p>Egyptian Art has the highest share on view of any department: 20,689 of its 28,159 objects (73.5%), against 8.9% for the museum as a whole. It is only the seventh-largest department, yet it supplies 46% of everything on view, which is why Middle East &amp; North Africa dominates the on-view side of Q3. The two largest departments are the opposite: Drawings and Prints has 185,113 objects with 136 in galleries, and Photographs has 39,581 with 77. Works on paper rotate in and out of galleries, so a single snapshot undercounts them (see the overview).</p>
+      <p>45% of the Egyptian collection (12,801 objects) comes from the Met's own excavations, and 75.7% of those are on view. They come from <a href="https://www.metmuseum.org/essays/the-egyptian-expedition-1906-1936" target="_blank" rel="noopener">the Met's Egyptian Expedition</a>, which dug at sites such as Lisht and Western Thebes from 1906 to 1936 and brought back the Met's share of the finds. 97% of them list the Rogers Fund in their credit line, so in Q9's acquisition methods they count as purchases, not gifts. Objects from other excavators (3,835, 73.9% on view) and objects with no excavation record (11,523, 70.9% on view) are displayed at almost the same rate.</p>
+      <p>Our research shows that the Met built this collection on purpose, and went to great lengths to secure these objects. In 1906, the trustees created a <a href="https://www.metmuseum.org/essays/history-of-the-department" target="_blank" rel="noopener">Department of Egyptian Art</a> and approved curator Albert M. Lythgoe's plan for "building a comprehensive, world-class collection of ancient Egyptian art through excavation." The plan relied on a system called <a href="https://www.metmuseum.org/en/essays/past-excavations" target="_blank" rel="noopener">'partage'</a>, under which Egypt granted foreign expeditions permission to dig and divided the finds at the end of each season, with the Egyptian Antiquities Service making the final choice.</p>
+      <p>This system of 'partage' carries a colonial history which didn't always suit the local country, and at times was stacked against it. The Antiquities Service that divided the finds was <a href="https://egyptartefactsstatic.griffith.ox.ac.uk/excavations/sponsors/index.html" target="_blank" rel="noopener">run by French officials</a>, and historians of Egyptology describe it as <a href="https://www.college-de-france.fr/en/news/writing-the-history-of-egyptology" target="_blank" rel="noopener">a site of confrontation between colonial powers</a>. Egypt reformed this system in the 1920s and <a href="https://egyptartefactsstatic.griffith.ox.ac.uk/resources/egypt-exploration-society-ees-1919%E2%80%93present" target="_blank" rel="noopener">ended it with a 1983 law</a>. The Met has since returned Egyptian objects that should not have left Egypt. In 2010, it recognized <a href="https://www.metmuseum.org/press-releases/metropolitan-museum-and-egyptian-government-announce-initiative-to-recognize-egypts-title-to-19-objects-originally-from-tutankhamuns-tomb-2010-news" target="_blank" rel="noopener">Egypt's title to 19 objects from Tutankhamun's tomb</a>, and in 2019 it returned <a href="https://www.metmuseum.org/press-releases/metropolitan-museum-of-art-returns-coffin-to-egypt-2019-news" target="_blank" rel="noopener">the gilded coffin of Nedjemankh</a>, which it had bought in 2017 and then learned had been looted in 2011.</p>
+      <p>The second view shows that The Met does not display its own excavation finds more than the rest of the department. 75.7% of the objects from its digs are on view, close to the 71% to 74% for everything else. However, most of the Egyptian collection is on view, wherever it came from. What really sets Egyptian art apart is that the Met built the collection and the galleries together. It went actively looking for these objects, and most of them are on view. That is the opposite of the bulk donations in Q9, which arrived by the tens of thousands and stayed in storage.</p>
+    </section>
+  </main>
+  <footer><span class="footer-left"><a href="../index.html">Back to overview</a></span><a class="footer-ai" href="ai-usage.html">AI Usage</a></footer>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
+  <script type="module" src="../src/chart_q10.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <title>Question 6 | Buried Art</title><link rel="stylesheet" href="../src/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1 class="site-title">Buried Art</h1><p class="site-subtitle">Question 6</p>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Overview</a>
+      <span class="nav-group"><span class="nav-label">What the Met holds</span><span class="nav-links"><a href="q1.html" title="Question 1">Region &amp; time</a><a href="q2.html" title="Question 2">Population</a><a href="q6.html" aria-current="page" title="Question 6">Gender</a><a href="q8.html" title="Question 8">Materials</a></span></span>
+      <span class="nav-group"><span class="nav-label">What reaches the galleries</span><span class="nav-links"><a href="q3.html" title="Question 3">On view</a><a href="q10.html" title="Question 10">Egypt</a><a href="q7.html" title="Question 7">Size &amp; material</a></span></span>
+      <span class="nav-group"><span class="nav-label">What stays buried</span><span class="nav-links"><a href="q5.html" title="Question 5">Artists</a><a href="q9.html" title="Question 9">Donors</a></span></span>
+      <span class="nav-group"><span class="nav-label">Coda</span><span class="nav-links"><a href="q4.html" title="Question 4">Color</a><a href="highlights.html" title="Are the Met's highlights on view?">Highlights</a></span></span>
+    </nav>
+  </header>
+  <main>
+    <div id="q6-chart" class="chart"></div>
+    <section class="analysis">
+      <h2>Analysis</h2>
+      <p>This is a stacked bar chart showing gender distribution as a ratio within each period. It is important to note that many of the works have no artist specified, so there is no gender data. In every period before 1300, this was over 90% of works. More and more works have artists specified in more recent periods, but even 1900-present has 13% of works with no artist.</p>
+      <p>The dataset also only specifies female or non-female. Companies, like Kinney Brothers Tobacco Company, are marked non-female, but they are not male either, since they are a corporation. Women may have made the work, but if it's published and attributed to a company or entity it is difficult to trace back. The dataset has no field that separates companies from people, so companies fall into the non-female group. Filtering by artist role and company-style names ("Publisher", "Company", "&amp; Co.") could remove most of them, such as the tobacco and gum companies behind the Burdick trading cards (see Q9). This is planned as future work.</p>
+      <p>We see a majority of work is not attributed to female artists. 156 objects are marked female-made before 1000 BCE. These are all replicas of ancient tomb tempera paintings, 155 of them made by Nina de Garis Davies in the 1900s. These are not made by actual prehistoric women.</p>
+      <p>Female-marked works start appearing noticeably around 1500, making up 0.3% of works from 1500-1700. This grows to 0.8% in the 1700s, 1.2% in the 1800s, and 10.1% in the 1900s. The 1900s by far have the most attributed to women. However, 10.1% is still considerably low in comparison to the 76.8% of non-female works.</p>
+      <p>It is worth digging more into the methodology of how these gender fields are filled in. As we go further back, it makes sense we would see less women when it’s already difficult to find attribution in general. However, the proportion of female works even in the 1800s and 1900s, when most of the works are attributed, points to a larger pattern.</p>
+    </section>
+  </main>
+  <footer><span class="footer-left"><a href="../index.html">Back to overview</a></span><a class="footer-ai" href="ai-usage.html">AI Usage</a></footer>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
+  <script type="module" src="../src/chart_q6.js"></script>
+</body>
+</html>

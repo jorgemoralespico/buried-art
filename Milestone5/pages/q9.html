@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <title>Question 9 | Buried Art</title><link rel="stylesheet" href="../src/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1 class="site-title">Buried Art</h1><p class="site-subtitle">Question 9</p>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Overview</a>
+      <span class="nav-group"><span class="nav-label">What the Met holds</span><span class="nav-links"><a href="q1.html" title="Question 1">Region &amp; time</a><a href="q2.html" title="Question 2">Population</a><a href="q6.html" title="Question 6">Gender</a><a href="q8.html" title="Question 8">Materials</a></span></span>
+      <span class="nav-group"><span class="nav-label">What reaches the galleries</span><span class="nav-links"><a href="q3.html" title="Question 3">On view</a><a href="q10.html" title="Question 10">Egypt</a><a href="q7.html" title="Question 7">Size &amp; material</a></span></span>
+      <span class="nav-group"><span class="nav-label">What stays buried</span><span class="nav-links"><a href="q5.html" title="Question 5">Artists</a><a href="q9.html" aria-current="page" title="Question 9">Donors</a></span></span>
+      <span class="nav-group"><span class="nav-label">Coda</span><span class="nav-links"><a href="q4.html" title="Question 4">Color</a><a href="highlights.html" title="Are the Met's highlights on view?">Highlights</a></span></span>
+    </nav>
+  </header>
+  <main>
+    <div id="q9-chart" class="chart"></div>
+    <section class="analysis">
+      <h2>Analysis</h2>
+      <p>This chart shows how many objects each of the Met's 15 largest donors gave, and how many of those objects are on view. The painted part of each bar is on view and the hatched part is in storage. We took each donor's name from the "Gift of" or "Bequest of" part of the object's credit line. The second view groups every object in the collection by how the Met acquired it: as a gift, a bequest, a purchase with museum funds, or another or unstated way.</p>
+      <p>The largest gift is also the most buried. Jefferson R. Burdick gave 38,916 objects, 7.7% of the entire collection, almost all of them trading cards and other printed ephemera in Drawings and Prints. Exactly 1 of them is on view. The next two donors follow the same pattern: Dietrich von Bothmer gave 16,435 objects, all in Greek and Roman Art, with 112 on view (0.7%), and the Brooklyn Museum's costume collection added 8,139 objects, with 14 on view.</p>
+      <p>The donors whose gifts are on view gave smaller collections that match a gallery's story. Theodore M. Davis (74.0% on view) and Helen Miller Gould (66.8%) both gave Egyptian art, which connects to the Egyptian galleries in Q3. J. Pierpont Morgan's gift of 6,531 objects is 25.7% on view.</p>
+      <p>Across the whole collection, gifts are the least displayed: 5.9% of the 254,293 gifts are on view, compared with 12.9% of objects bought with museum funds and 9.0% of bequests. Part of the purchase rate is the Egyptian galleries again, since 97% of the objects from the Met's own Egyptian excavations carry a Rogers Fund credit line (see Q10). Together with Q5, this suggests that a donor's volume fills storage, while the galleries show what fits the museum's story.</p>
+    </section>
+  </main>
+  <footer><span class="footer-left"><a href="../index.html">Back to overview</a></span><a class="footer-ai" href="ai-usage.html">AI Usage</a></footer>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
+  <script type="module" src="../src/chart_q9.js"></script>
+</body>
+</html>

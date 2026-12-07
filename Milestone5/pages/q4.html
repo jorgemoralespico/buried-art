@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <title>Question 4 | Buried Art</title><link rel="stylesheet" href="../src/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1 class="site-title">Buried Art</h1><p class="site-subtitle">Question 4</p>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Overview</a>
+      <span class="nav-group"><span class="nav-label">What the Met holds</span><span class="nav-links"><a href="q1.html" title="Question 1">Region &amp; time</a><a href="q2.html" title="Question 2">Population</a><a href="q6.html" title="Question 6">Gender</a><a href="q8.html" title="Question 8">Materials</a></span></span>
+      <span class="nav-group"><span class="nav-label">What reaches the galleries</span><span class="nav-links"><a href="q3.html" title="Question 3">On view</a><a href="q10.html" title="Question 10">Egypt</a><a href="q7.html" title="Question 7">Size &amp; material</a></span></span>
+      <span class="nav-group"><span class="nav-label">What stays buried</span><span class="nav-links"><a href="q5.html" title="Question 5">Artists</a><a href="q9.html" title="Question 9">Donors</a></span></span>
+      <span class="nav-group"><span class="nav-label">Coda</span><span class="nav-links"><a href="q4.html" aria-current="page" title="Question 4">Color</a><a href="highlights.html" title="Are the Met's highlights on view?">Highlights</a></span></span>
+    </nav>
+  </header>
+  <main>
+    <div id="q4-chart" class="chart"></div>
+    <section class="analysis">
+      <h2>Analysis</h2>
+      <p>These scatter plots show the lightness and colorfulness of European paintings that are not on view vs on view. We narrowed the scope of this question to only include European paintings in public domain since these objects offered us access to their images through the Met’s API for analysis. Although not a comprehensive examination of the entire collection, we’re taking a look here to see if we uncover any patterns that might be guiding selection decisions. For each public-domain European painting, we downloaded the Met’s web image, removed the photo backdrop or cropped to the central 80% to drop the frame, and converted the pixels to CIELAB color space. Lightness is the average L* (0 = black, 100 = white), colorfulness is Hasler &amp; Süsstrunk’s (2003) metric combining how saturated and how varied a painting’s colors are, and each dot’s color is the painting’s dominant color from k-means clustering. We also plotted the median lightness and colorfulness for each group to assist in analysis.</p>
+      <p>This visualization shows that there isn’t a meaningful difference between these two groups. The median colorfulness is only 1.5 points higher for the On view group and lightness is actually 1.7 points lower. This suggests that color doesn’t drive which European paintings get hung.</p>
+    </section>
+  </main>
+  <footer><span class="footer-left"><a href="../index.html">Back to overview</a></span><a class="footer-ai" href="ai-usage.html">AI Usage</a></footer>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
+  <script type="module" src="../src/chart_q4.js"></script>
+</body>
+</html>

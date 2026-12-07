@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buried Art</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1 class="site-title">Buried Art</h1>
+    <p class="site-subtitle">What does the Met choose to display?</p>
+    <nav aria-label="Main navigation">
+      <a href="index.html" aria-current="page">Overview</a>
+      <span class="nav-group"><span class="nav-label">What the Met holds</span><span class="nav-links"><a href="pages/q1.html" title="Question 1">Region &amp; time</a><a href="pages/q2.html" title="Question 2">Population</a><a href="pages/q6.html" title="Question 6">Gender</a><a href="pages/q8.html" title="Question 8">Materials</a></span></span>
+      <span class="nav-group"><span class="nav-label">What reaches the galleries</span><span class="nav-links"><a href="pages/q3.html" title="Question 3">On view</a><a href="pages/q10.html" title="Question 10">Egypt</a><a href="pages/q7.html" title="Question 7">Size &amp; material</a></span></span>
+      <span class="nav-group"><span class="nav-label">What stays buried</span><span class="nav-links"><a href="pages/q5.html" title="Question 5">Artists</a><a href="pages/q9.html" title="Question 9">Donors</a></span></span>
+      <span class="nav-group"><span class="nav-label">Coda</span><span class="nav-links"><a href="pages/q4.html" title="Question 4">Color</a><a href="pages/highlights.html" title="Are the Met's highlights on view?">Highlights</a></span></span>
+    </nav>
+  </header>
+
+  <main>
+    <figure class="hero-art">
+      <a href="https://www.metmuseum.org/art/collection/search/437245" target="_blank" rel="noopener">
+        <img src="/images/panini-modern-rome.jpg"
+             alt="Giovanni Paolo Panini's painting Modern Rome: a grand gallery whose walls are covered floor to ceiling with paintings of Rome, with visitors and sculptures below.">
+      </a>
+      <figcaption>
+        Giovanni Paolo Panini, <i>Modern Rome</i>, 1757. Oil on canvas. The Metropolitan Museum of Art,
+        Gwynne Andrews Fund, 1952 (public domain). A gallery that shows everything, which no real museum can.
+      </figcaption>
+    </figure>
+    <p class="intro">
+      The Metropolitan Museum of Art in New York City is one of the biggest and most visited art museums in the world,
+      boasting a collection of more than <a href="https://www.metmuseum.org/about-the-met" target="_blank" rel="noopener">1.5 million works of art</a>.
+      Of its vast collection, only a small part of it is actually on display in its halls, with the NYT reporting
+      <a href="https://www.nytimes.com/interactive/2019/03/10/arts/museum-art-quiz.html" target="_blank" rel="noopener">that only 4% of it is on view</a>.
+      The total collection spans over 5,000 years of human history and contains works from all over the world, but what
+      choices are being made to decide what is put on its walls? As one of the preeminent museums in the world, these
+      choices shape the general public’s understanding of culture, eras, and artistic history. Through this project, we examine the Met’s collection at large, 
+      what part of it is on display, and discover if there are certain biases or patterns emerging from these choices.
+    </p>
+    <p class="intro">
+      What we have found is that what the Met displays does not fully reflect the composition of its collection. 
+      The collection is largely shaped by what donors give, while what goes on view follows the museum's own priorities. Egyptian art
+      is the clearest case of collecting on purpose: the Met excavated much of it itself, and 73% of the department is on
+      view. Jefferson R. Burdick's gift of trading cards is the clearest case of volume that stays buried, with only 1 object out of 38,916 
+      on view. The visualizations here follow that story, from what the Met holds, to what reaches the galleries, to what
+      stays buried.
+    </p>
+    <p class="intro"> 
+      These visualizations are based on the Met's publicly available Open Access data set, which lists 502,913 objects of its total collection, about a third.
+      We count an object as "on view" if it has a gallery number in that data set, which includes 44,833 objects, or 8.9% of the data set. To verify this, we 
+      compared each department's total number of objects with gallery numbers against the Met Collection API's own 'on-view' filter. 
+      The totals agree within about 3% overall, with largest relative differences coming from departments that rotate works on paper and 
+      photographs, such as the "Photographs" department and the "Drawings and Prints" department. 
+    </p>
+    <p class="intro"><strong>
+    Behind every gallery wall is a storeroom many times its size.<br></strong>
+    <i>Explore the questions to see which objects made it out, and which never did.</i>
+    </p>
+
+    <h3>What the Met holds</h3>
+    <ul class="question-list">
+      <li><a href="pages/q1.html"><span class="q-title">Collection composition by region and time</span><span class="q-id">Q1</span></a></li>
+      <li><a href="pages/q2.html"><span class="q-title">Collection composition and world population</span><span class="q-id">Q2</span></a></li>
+      <li><a href="pages/q6.html"><span class="q-title">Artist gender representation over time</span><span class="q-id">Q6</span></a></li>
+      <li><a href="pages/q8.html"><span class="q-title">Materials and selected themes over time</span><span class="q-id">Q8</span></a></li>
+    </ul>
+
+    <h3>What reaches the galleries</h3>
+    <ul class="question-list">
+      <li><a href="pages/q3.html"><span class="q-title">Objects in the collection versus objects on view</span><span class="q-id">Q3</span></a></li>
+      <li><a href="pages/q10.html"><span class="q-title">Where the Egyptian collection came from</span><span class="q-id">Q10</span></a></li>
+      <li><a href="pages/q7.html"><span class="q-title">Display rate by size and material</span><span class="q-id">Q7</span></a></li>
+    </ul>
+
+    <h3>What stays buried</h3>
+    <ul class="question-list">
+      <li><a href="pages/q5.html"><span class="q-title">Artists represented in the collection and on view</span><span class="q-id">Q5</span></a></li>
+      <li><a href="pages/q9.html"><span class="q-title">Donations and what reaches display</span><span class="q-id">Q9</span></a></li>
+    </ul>
+
+    <h3>Coda</h3>
+    <ul class="question-list">
+      <li><a href="pages/q4.html"><span class="q-title">Color of displayed European paintings</span><span class="q-id">Q4</span></a></li>
+      <li><a href="pages/highlights.html"><span class="q-title">Highlights: important objects in storage</span></a></li>
+    </ul>
+  </main>
+
+  <footer><span class="footer-left">NYU CS-GY 6313 Information Visualization</span><a class="footer-ai" href="pages/ai-usage.html">AI Usage</a></footer>
+</body>
+</html>

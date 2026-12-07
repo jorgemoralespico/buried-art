@@ -5,9 +5,10 @@ __pycache__/
 node_modules/
 dist/
 
-# Milestone 3 local full-size cleaned data
+# Milestones local full-size cleaned data
 Milestone3/data/local/
 Milestone4/data/local/
+Milestone5/data/local/
 
 # raw and cleaned data (too large for GitHub)
 MetObjects.csv

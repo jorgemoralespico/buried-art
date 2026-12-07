@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <title>Question 7 | Buried Art</title><link rel="stylesheet" href="../src/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1 class="site-title">Buried Art</h1><p class="site-subtitle">Question 7</p>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Overview</a>
+      <span class="nav-group"><span class="nav-label">What the Met holds</span><span class="nav-links"><a href="q1.html" title="Question 1">Region &amp; time</a><a href="q2.html" title="Question 2">Population</a><a href="q6.html" title="Question 6">Gender</a><a href="q8.html" title="Question 8">Materials</a></span></span>
+      <span class="nav-group"><span class="nav-label">What reaches the galleries</span><span class="nav-links"><a href="q3.html" title="Question 3">On view</a><a href="q10.html" title="Question 10">Egypt</a><a href="q7.html" aria-current="page" title="Question 7">Size &amp; material</a></span></span>
+      <span class="nav-group"><span class="nav-label">What stays buried</span><span class="nav-links"><a href="q5.html" title="Question 5">Artists</a><a href="q9.html" title="Question 9">Donors</a></span></span>
+      <span class="nav-group"><span class="nav-label">Coda</span><span class="nav-links"><a href="q4.html" title="Question 4">Color</a><a href="highlights.html" title="Are the Met's highlights on view?">Highlights</a></span></span>
+    </nav>
+  </header>
+  <main>
+    <div id="q7-chart" class="chart"></div>
+    <section class="analysis">
+      <h2>Analysis</h2>
+      <p>As seen from the first heatmap, in the full collection, small ceramic objects under 5 cm have the highest display rate at 70.3% (!). However, looking at the second heatmap, the display rate of ceramic objects under 5 cm falls to only 8.5% after removing Egyptian Art.  A similar pattern appears for small wooden objects (the display rate drops from 25.1% to 0.8%). Small textiles also fall from 12.3% to 0.8%, showing that Egyptian Art affects the results for smaller objects.</p>
+      <p>The very large stone objects remain displayed at high rates and only change from 58.8% to 57.4% without  Egyptian art. Glass objects over 100 cm also remain at 47.3% in both charts. Painting have display rates between about 22% and 26% for most size groups. The photographs and prints are usually below 2%. Overall, larger stone and glass objects are displayed more often. The unusually high rates for some small objects can be explained by the presence of the Egyptian Art.</p>
+      <p>The second heatmap's "Only Egyptian Art" button shows Egyptian Art on its own. Small objects are where the department is on view most: 92.5% of its 5,084 ceramic objects under 5 cm are in the galleries, along with 79.3% of the 4,212 small objects in other materials. The most common object on view in Egyptian Art is the scarab, a small amulet usually made of faience, which this chart counts as ceramic. Of the size and material groups with at least 200 objects, all but one have at least 64% on view, far above any other department (Q10); the exception is objects with no size and an unlisted material (6.3%). Cells marked "none" have no objects, and cells with only a handful of objects can show 0% or 100% by chance, so hover a cell to see its count.</p>
+    </section>
+  </main>
+  <footer><span class="footer-left"><a href="../index.html">Back to overview</a></span><a class="footer-ai" href="ai-usage.html">AI Usage</a></footer>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
+  <script type="module" src="../src/chart_q7.js"></script>
+</body>
+</html>
