@@ -11,7 +11,6 @@ The Metropolitan Museum of Art holds far more objects than it can show at once. 
 
 ## Data
 
-| File | Source | Where it goes |
 | Data | Source | Access | Where it goes |
 |---|---|---|---|
 | `MetObjects_raw.csv` (~325 MB, 502,913 objects) | The Met's [Open Access CSV](https://github.com/metmuseum/openaccess). Our copy, downloaded November 2026, is in this [Google Drive folder](https://drive.google.com/drive/folders/1aOx02l4NyH0qeYMKguOWbP4XZtki5pGU). | The data is public domain (CC0). Our Drive copy is shared with NYU accounts only. The file is too large for GitHub, so it is not committed. | Download into `data/raw/` |
@@ -76,7 +75,7 @@ Each milestone's folder is kept as it was submitted. The commit links open the r
 | Milestone 2 | Nov 2 | [`b6079c5`](https://github.com/mariiaonokhina/met-buried-art/tree/b6079c5) | `Milestone2/` | [Milestone 2 Report](reports/Info%20Visualization%20Milestone%202%20Report%20-%20Google%20Docs.pdf) |
 | Milestone 3 | Nov 16 | [`b881512`](https://github.com/mariiaonokhina/met-buried-art/tree/b881512) | `Milestone3/` | [Milestone 3 Write-Up](reports/Milestone%203%20Info%20Visualization%20Write%20Up.pdf) |
 | Milestone 4 | Nov 30 | [`d00ae75`](https://github.com/mariiaonokhina/met-buried-art/tree/d00ae75) | `Milestone4/` | [Milestone 4 Report](reports/Buried%20Art_%20Milestone%20%234.pdf) |
-| Final | Dec 7 | `main` | `Milestone5/` | [Summary](reports/final-summary.pdf) |
+| Final | Dec 7 | `main` | `Milestone5/` | [Final Write-Up](reports/Buried_Art_Final_Write_Up.pdf) |
 
 ## Changes in the final milestone
 
@@ -124,7 +123,8 @@ notebooks/
 Milestone2/             Milestone 2 submission; color/ holds the Q4 color pipeline
 Milestone3/             Milestone 3 submission (kept as submitted)
 Milestone4/             Milestone 4 submission (kept as submitted)
-Milestone5/             current website: pages/, src/ (one chart file per question), public/data/, scripts/
+Milestone5/             current website: pages/, src/ (one chart file per question), public/data/, scripts/, notes/ (story outline)
+reports/                project proposal and milestone reports (PDF)
 ```
 
 ## AI use
