@@ -176,3 +176,22 @@ h3 {
 /* Overview: question list grouped under story headings */
 .intro + h3, .question-list + h3 { margin: 36px 0 0; }
 .question-list { margin-top: 8px; }
+
+/* Top navigation grouped by the story: a small label over each group's links */
+nav { align-items: flex-end; gap: 10px 22px; }
+.nav-group {
+  display: grid;
+  gap: 2px;
+  padding-left: 14px;
+  border-left: 1px solid var(--rule);
+}
+.nav-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-2);
+}
+.nav-links { display: flex; gap: 12px; }
+@media (max-width: 650px) {
+  nav > a:first-child { flex-basis: 100%; }   /* Overview on its own line on phones */
+}

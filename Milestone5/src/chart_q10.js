@@ -18,7 +18,7 @@ const w = width - margin.left - margin.right;
 
 // Page text
 const CHART_ID = "q10-chart";
-const TITLE = "Q10: Where ded the Egyptian collection come from?";
+const TITLE = "Q10: Where did the Egyptian collection come from?";
 const QUESTION = "Why is so much of the Egyptian collection on view, and how did the Met acquire it?";
 
 // On view is painted, in storage is hatched
