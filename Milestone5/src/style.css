@@ -286,3 +286,12 @@ nav { justify-content: space-between; }
 @media (max-width: 1080px) {
   nav { justify-content: flex-start; }       /* below this width the bar wraps: keep the groups packed to the left */
 }
+
+/* Charts only scroll sideways on narrow screens. On wider screens a chart is not a scroll box,
+   so the mouse wheel always scrolls the page (the hidden tooltip used to make each chart a few px
+   taller than its box, which turned it into a vertical scroll area). */
+.chart { overflow: visible; }
+.tooltip { top: 0; left: 0; }
+@media (max-width: 760px) {
+  .chart { overflow-x: auto; overflow-y: hidden; }
+}
