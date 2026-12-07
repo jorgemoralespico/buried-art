@@ -268,3 +268,21 @@ main > h3 { clear: both; }        /* the question groups start below the paintin
 @media (max-width: 650px) {
   .hero-art { float: none; width: 100%; margin: 0 0 20px; }   /* full width above the text on phones */
 }
+
+/* More room between the charts and the text around them */
+.question { margin-bottom: 28px; }          /* question to buttons / chart */
+.chart svg { margin: 20px 0; }               /* buttons and legend to chart, chart to whatever follows */
+.analysis { margin-top: 72px; }              /* chart to analysis */
+.analysis p { margin-bottom: 22px; }
+.card-strip { margin-top: 56px; }
+
+/* Smaller navigation */
+nav { font-size: 0.9rem; }
+.nav-label { font-size: 0.65rem; }
+
+/* Spread the navigation across the full width of the page */
+nav { justify-content: space-between; }
+.nav-links { gap: 4px 20px; }               /* more space between the topic names */
+@media (max-width: 1080px) {
+  nav { justify-content: flex-start; }       /* below this width the bar wraps: keep the groups packed to the left */
+}
