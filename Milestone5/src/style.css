@@ -279,6 +279,16 @@ footer {
 }
 .hero-art img { box-shadow: 0 6px 14px rgb(34 29 24 / 0.25); }
 .hero-art + .intro { margin-top: 0; }   /* the introduction starts at the painting's top */
+.hero-art + .intro::first-letter {
+  float: left;
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 700;
+  font-size: 3.6em;
+  line-height: 0.85;
+  margin-top: -6px;
+  padding: 0 10px 0 0;
+  color: var(--ink);
+}
 .hero-art img {
   display: block;
   width: 100%;
