@@ -90,7 +90,24 @@ export function roughCircle(group, cx, cy, r, {fill = GRAPHITE} = {}) {
   }));
 }
 
-// axis drawing 
+// Pie slice drawing
+// Angles follow d3.pie (0 = 12 o'clock, clockwise). hatch = lines in the slice's own color
+export function roughArc(group, cx, cy, r, startAngle, endAngle, {fill = GRAPHITE, hatch = false} = {}) {
+  return draw(group, rc => rc.arc(cx, cy, r * 2, r * 2,
+    startAngle - Math.PI / 2, endAngle - Math.PI / 2, true, {
+    fill,
+    fillStyle: hatch ? "hachure" : "solid",
+    hachureAngle: -45,
+    hachureGap: 6,
+    fillWeight: 0.8,
+    stroke: fill,
+    strokeWidth: 0.8,
+    roughness: 0.9,
+    seed: seedFrom(startAngle * 100, endAngle * 100),
+  }));
+}
+
+// axis drawing
 // orient = "left" or "bottom"
 // gridLength = how far gridlines reach across the chart
 export function roughAxis(group, scale, orient, {ticks = 5, format = null, gridLength = 0} = {}) {

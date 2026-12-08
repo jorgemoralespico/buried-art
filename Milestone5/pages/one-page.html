@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <title>One Page | Buried Art</title><link rel="stylesheet" href="../src/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1 class="site-title">Buried Art</h1><p class="site-subtitle">One Page</p>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Overview</a>
+      <a href="one-page.html" aria-current="page">One Page Version</a>
+      <span class="nav-group"><span class="nav-label">What the Met holds</span><span class="nav-links"><a href="q1.html" title="Question 1">Region &amp; time</a><a href="q2.html" title="Question 2">Population</a><a href="q6.html" title="Question 6">Gender</a><a href="q8.html" title="Question 8">Materials</a></span></span>
+      <span class="nav-group"><span class="nav-label">What reaches the galleries</span><span class="nav-links"><a href="q3.html" title="Question 3">On view</a><a href="q10.html" title="Question 10">Egypt</a><a href="q7.html" title="Question 7">Size &amp; material</a></span></span>
+      <span class="nav-group"><span class="nav-label">What stays buried</span><span class="nav-links"><a href="q5.html" title="Question 5">Artists</a><a href="q9.html" title="Question 9">Donors</a></span></span>
+      <span class="nav-group"><span class="nav-label">Other findings</span><span class="nav-links"><a href="q4.html" title="Question 4">Color</a><a href="highlights.html" title="Are the Met's highlights on view?">Highlights</a></span></span>
+    </nav>
+  </header>
+  <main class="story">
+    <!-- Outline from notes/story.md, with each chart placed after the bullet that mentions it -->
+    <p class="intro"><strong>Thesis: The Met has a lot of items, driven by what collectors donate. The galleries are curated to tell a story, largely irrespective of donation volume.</strong></p>
+
+    <ul class="analysis story-list">
+      <li>The Met holds 500k objects
+        <ul>
+          <li>Sourced from around the world, skewing towards Ancient Egypt, Europe post-1500, America post-1800 (<strong>Q1</strong> and <strong>Q2</strong>)</li>
+        </ul>
+      </li>
+    </ul>
+    <div id="q1-chart" class="chart story-chart"></div>
+    <div id="q2-chart" class="chart story-chart"></div>
+
+    <ul class="analysis story-list">
+      <li>However, only 8.91% of it is on display for the public
+        <ul>
+          <li>We see that objects from Middle East &amp; North Africa account for about 50% of everything currently on display (<strong>Q3</strong>)</li>
+        </ul>
+      </li>
+    </ul>
+    <div id="q3-chart" class="chart story-chart"></div>
+
+    <ul class="analysis story-list">
+      <li>This ties into the <a href="https://www.metmuseum.org/essays/the-egyptian-expedition-1906-1936">Met's Egyptian Expedition</a> that it led and funded
+        <ul>
+          <li>Add context, probably controversial</li>
+          <li><strong>New chart</strong>: Show that half of Egyptian objects are tagged in the Excavation column</li>
+        </ul>
+      </li>
+    </ul>
+    <div id="q11-chart" class="chart story-chart"></div>
+
+    <ul class="analysis story-list">
+      <li class="cont">
+        <ul>
+          <li>This collection includes lots of scarabs which are mostly ceramic &lt;5 cm (<strong>Q7</strong>, maybe modify just for Egyptian art?)</li>
+        </ul>
+      </li>
+    </ul>
+    <div id="q7-chart" class="chart story-chart"></div>
+
+    <ul class="analysis story-list">
+      <li>The Egyptian Collection is an example of the Met having a vision for curation and acquiring specifically for that vision
+        <ul>
+          <li>Do more research into motivations behind why the Met has such a connection with Egypt</li>
+        </ul>
+      </li>
+      <li>On the flip side, if we look at the collection by artists, we see some artists with massive collections but none on display (<strong>Q5</strong>)
+        <ul>
+          <li>If we break down by medium, most of these artists worked in paper formats (<strong>modified Q5</strong>)
+            <ul>
+              <li>Ties into paper being more fragile and rotated out</li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+    </ul>
+    <div id="q5-chart" class="chart story-chart"></div>
+
+    <ul class="analysis story-list">
+      <li class="cont">
+        <ul>
+          <li><strong>New chart</strong>: Show that by acquisition, most of them are acquired through Burdick</li>
+        </ul>
+      </li>
+    </ul>
+    <div id="q12-chart" class="chart story-chart"></div>
+
+    <ul class="analysis story-list">
+      <li>Burdick accounts for 7.7% of the whole museum's collection (!)
+        <ul>
+          <li>Through donation of collection of 38k trading cards and prints (some visualization showing pic of examples would be good)</li>
+          <li>Only one of his 38k cards are on display</li>
+        </ul>
+      </li>
+      <li>Galleries are curated to tell a story. Sometimes these are acquired with intent (Egypt), and sometimes they are donated in large volumes, but that doesn't necessarily mean they fit the story told in the museum.</li>
+    </ul>
+
+    <section class="analysis">
+      <h2>Tangential finds</h2>
+      <p>We can make a point that importance != displayed, because of all of the "Is Highlight" which have an article mentioning them, only 47% are on display. Most of the non-displayed ones are drawings, photographs, and costumes. Paper and fabric are light-sensitive and more fragile, so they get rotated out often, every few months. <a href="https://harvardartmuseums.org/article/museum-speak-what-is-a-rotation">Link</a></p>
+      <div class="q6-counts">
+        <table>
+          <thead><tr><th>Department</th><th>Highlights on view</th></tr></thead>
+          <tbody>
+            <tr><td>Greek and Roman</td><td>96%</td></tr>
+            <tr><td>European Paintings</td><td>94%</td></tr>
+            <tr><td>Egyptian</td><td>90%</td></tr>
+            <tr><td>American Wing</td><td>78%</td></tr>
+            <tr><td>Drawings and Prints</td><td>2%</td></tr>
+            <tr><td>Photographs</td><td>3%</td></tr>
+            <tr><td>Costume</td><td>3%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <footer><span class="footer-left"><a href="../index.html">Back to overview</a></span><a class="footer-ai" href="ai-usage.html">AI Usage</a></footer>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
+  <script type="module" src="../src/chart_q1.js"></script>
+  <script type="module" src="../src/chart_q2.js"></script>
+  <script type="module" src="../src/chart_q3.js"></script>
+  <script type="module" src="../src/chart_q11.js"></script>
+  <script type="module" src="../src/chart_q7.js"></script>
+  <script type="module" src="../src/chart_q5.js"></script>
+  <script type="module" src="../src/chart_q12.js"></script>
+</body>
+</html>

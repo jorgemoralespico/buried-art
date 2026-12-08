@@ -295,3 +295,30 @@ nav { justify-content: space-between; }
 @media (max-width: 760px) {
   .chart { overflow-x: auto; overflow-y: hidden; }
 }
+
+/* Q12: example cards for the hovered maker, shown in the tooltip */
+.tooltip { z-index: 10; }   /* above positioned chart layers, e.g. the Q12 dot grid overlay */
+.tooltip-examples {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+.tooltip-examples img {
+  height: 160px;
+  width: auto;
+  border-radius: 2px;
+}
+.tooltip-note {
+  margin-top: 4px;
+  max-width: 260px;
+  white-space: normal;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+/* One page version: outline bullets split around full-width charts */
+.story-list { margin: 32px 0 24px; padding-left: 24px; }
+.story-list li { margin-bottom: 8px; }
+.story-list ul { margin-top: 8px; }
+.story-list li.cont { list-style: none; }
+.story-chart { margin: 24px 0 40px; }
