@@ -25,7 +25,7 @@ footer {
 
 .site-header {
   padding: 48px 0 22px;
-  border-bottom: 1px solid #d8d8d8;
+  border-bottom: 1px solid #c8951e;
   animation: fade-in 1.2s ease-out both;
 }
 
@@ -89,10 +89,10 @@ main { padding: 40px 0 56px; }
   margin: 36px 0 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid #ddd;
+  border-top: 1px solid #c8951e;
 }
 
-.question-list li { border-bottom: 1px solid #ddd; }
+.question-list li { border-bottom: 1px solid #c8951e; }
 
 .question-list a {
   display: block;
