@@ -124,7 +124,11 @@ main { padding: 40px 0 56px; }
   line-height: 1.65;
 }
 
-.analysis h2 { margin-bottom: 12px; }
+.analysis h2 {
+  margin-bottom: 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #c8951e;
+}
 .analysis p { margin: 0 0 18px; }
 .analysis li { margin-bottom: 14px; }
 
