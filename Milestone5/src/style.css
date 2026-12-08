@@ -322,10 +322,10 @@ nav { font-size: 0.9rem; }
 .nav-label { font-size: 0.65rem; }
 
 /* Spread the navigation across the full width of the page */
-nav { justify-content: space-between; }
-.nav-links { gap: 4px 20px; }               /* more space between the topic names */
+nav { justify-content: space-between; gap: 10px 14px; }
+.nav-links { gap: 4px 16px; }               /* more space between the topic names */
 @media (max-width: 1080px) {
-  nav { justify-content: flex-start; }       /* below this width the bar wraps: keep the groups packed to the left */
+  nav { flex-direction: column; align-items: flex-start; gap: 14px; }   /* below this width: a stacked list, one group per line */
 }
 
 /* Charts only scroll sideways on narrow screens. On wider screens a chart is not a scroll box,
