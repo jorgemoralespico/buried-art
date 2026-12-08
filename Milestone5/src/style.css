@@ -287,6 +287,19 @@ main > h3 { clear: both; }        /* the question groups start below the paintin
 }
 
 /* More room between the charts and the text around them */
+button {
+  font: inherit;
+  font-size: 0.9rem;
+  padding: 6px 16px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+button:hover { border-color: var(--ink-2); background: #f3ead0; }
+
 .question { margin-bottom: 28px; }          /* question to buttons / chart */
 .chart svg { margin: 20px 0; }               /* buttons and legend to chart, chart to whatever follows */
 .analysis { margin-top: 72px; }              /* chart to analysis */
