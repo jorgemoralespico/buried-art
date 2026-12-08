@@ -18,6 +18,8 @@ export default defineConfig({
         q10: resolve(import.meta.dirname, "pages/q10.html"),
         q11: resolve(import.meta.dirname, "pages/q11.html"),
         q12: resolve(import.meta.dirname, "pages/q12.html"),
+        q13: resolve(import.meta.dirname, "pages/q13.html"),
+        q14: resolve(import.meta.dirname, "pages/q14.html"),
         onePage: resolve(import.meta.dirname, "pages/one-page.html"),
         highlights: resolve(import.meta.dirname, "pages/highlights.html"),
         aiUsage: resolve(import.meta.dirname, "pages/ai-usage.html"),

@@ -26,10 +26,10 @@ const container = d3.select(`#${CHART_ID}`);
 
 container.append("h2")
     .attr("class", "chart-title")
-    .text(TITLE);
+    .text(container.attr("data-title") ?? TITLE);
 container.append("p")
     .attr("class", "question")
-    .text(QUESTION);
+    .text(container.attr("data-question") ?? QUESTION);
 
 // Load data
 const data = await d3.csv(DATA_PATH, d3.autoType);

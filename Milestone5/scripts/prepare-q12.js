@@ -12,19 +12,73 @@ const artistsPath = new URL("q12_top_artists.csv", outputDirectory);
 const makersPath = new URL("q12_burdick_makers.csv", outputDirectory);
 const onViewPath = new URL("q12_burdick_on_view.csv", outputDirectory);
 
+const donorsPath = new URL("q12_top_donors.csv", outputDirectory);
+const donorStatsPath = new URL("q12_donor_stats.json", outputDirectory);
+
 const TOP_ARTISTS = 20;   // bars in panel 1
-const TOP_MAKERS = 7;     // makers with their own color in the dot grid, the rest are "Other makers"
+const TOP_DONORS = 15;    // bars in panel 2
+const TOP_MAKERS = 7;     // makers with their own color in the dot grid (Q13), the rest are "Other makers"
 
 // Any credit line naming Jefferson R. Burdick: his gift, his 1981 bequest,
 // and 2017 purchases paid for by the bequest
 const isBurdick = creditLine => /burdick/i.test(creditLine);
+const BURDICK = "Jefferson R. Burdick";
 
 // "Unknown", "Anonymous, French, 19th century", "Unidentified artist" are not artists
 const isNamed = artist => artist && !/^(unknown|anonymous|unidentified)/i.test(artist);
 
-const csvLine = values => values.map(v => (typeof v === "string" ? JSON.stringify(v) : v)).join(",");
+// Donor = the name after "Gift of" or "Bequest of", up to the first comma, semicolon or year
+// (same rule as src/acquisitions.py). Burdick's purchases count as his, like everywhere in Q12.
+const DONOR_PATTERN = /(?:Gift|Bequest) of (.+?)(?:,|;|\s\d{4}|$)/;
+const DONOR_ALIASES = {
+  "Mrs. H. O. Havemeyer": "H. O. Havemeyer family",
+  "Mr. and Mrs. H. O. Havemeyer": "H. O. Havemeyer family",
+  "H. O. Havemeyer": "H. O. Havemeyer family",
+  "the Brooklyn Museum": "Brooklyn Museum",
+};
+const NOT_A_DONOR = new Set(["the artist", "the artists", "various donors", "anonymous"]);
+function donorOf(creditLine, burdick) {
+  if (burdick) return BURDICK;
+  const match = creditLine.match(DONOR_PATTERN);
+  if (!match) return null;
+  const name = DONOR_ALIASES[match[1].trim()] ?? match[1].trim();
+  return NOT_A_DONOR.has(name.toLowerCase()) ? null : name;
+}
 
-const artists = new Map();   // artist -> {objects, burdick, onView}
+// How a non-Burdick object was acquired: the first of these words in the credit line
+// (same rule as src/acquisitions.py), so "Rogers Fund and Edward S. Harkness Gift" is a purchase
+const METHODS = [["gift", /\bgift\b/], ["bequest", /\bbequest\b/], ["purchase", /\bpurchase|\bfund\b/]];
+function methodOf(creditLine) {
+  const text = creditLine.toLowerCase();
+  let best = "other", bestAt = Infinity;
+  for (const [method, pattern] of METHODS) {
+    const at = text.search(pattern);
+    if (at >= 0 && at < bestAt) { best = method; bestAt = at; }
+  }
+  return best;
+}
+
+// Panel 1 sources: the few donors behind large blocks of the top artists get their own column,
+// every other gift or bequest goes into otherDonors, the rest by method (purchase / other)
+const NAMED_DONORS = {
+  [BURDICK]: "burdick",
+  "William Brewster": "brewster",
+  "Edwin De T. Bechtel": "bechtel",
+  "Mrs. Edwin De T. Bechtel": "bechtel",
+  "Felicia Meyer Marsh": "marsh",
+};
+const SOURCES = ["burdick", "brewster", "bechtel", "marsh", "otherDonors", "purchase", "other"];
+function sourceOf(creditLine, donor) {
+  if (donor && NAMED_DONORS[donor]) return NAMED_DONORS[donor];
+  const method = methodOf(creditLine);
+  return method === "gift" || method === "bequest" ? "otherDonors" : method;
+}
+
+// CSV quoting: wrap text in quotes and double any quotes inside it
+const csvLine = values => values.map(v => (typeof v === "string" ? `"${v.replaceAll('"', '""')}"` : v)).join(",");
+
+const artists = new Map();   // artist -> {objects, onView, <one count per SOURCES>, otherDonorNames: Set}
+const donors = new Map();    // donor -> {objects, onView}
 const makers = new Map();    // Burdick maker -> {objects, onView}
 const burdickOnView = [];
 let total = 0;
@@ -42,10 +96,21 @@ for await (const row of parser) {
   const burdick = isBurdick(row["Credit Line"] ?? "");
   const artist = (row.artist ?? "").trim();
 
-  if (isNamed(artist)) {
-    const count = artists.get(artist) ?? { objects: 0, burdick: 0, onView: 0 };
+  const donor = donorOf(row["Credit Line"] ?? "", burdick);
+  if (donor) {
+    const count = donors.get(donor) ?? { objects: 0, onView: 0 };
     count.objects += 1;
-    if (burdick) count.burdick += 1;
+    if (onView) count.onView += 1;
+    donors.set(donor, count);
+  }
+
+  if (isNamed(artist)) {
+    const count = artists.get(artist)
+      ?? { objects: 0, onView: 0, ...Object.fromEntries(SOURCES.map(k => [k, 0])), otherDonorNames: new Set() };
+    count.objects += 1;
+    const source = sourceOf(row["Credit Line"] ?? "", donor);
+    count[source] += 1;
+    if (source === "otherDonors" && donor) count.otherDonorNames.add(donor);
     if (onView) count.onView += 1;
     artists.set(artist, count);
   }
@@ -64,11 +129,14 @@ for await (const row of parser) {
 }
 
 // Panel 1: the named artists with the most objects at the Met
-const artistLines = ["artist,objects,burdick,onView"];
-[...artists]
+// the SOURCES columns add up to objects
+const artistLines = [["artist", "objects", ...SOURCES, "onView"].join(",")];
+const topArtists = [...artists]
   .sort((a, b) => b[1].objects - a[1].objects)
-  .slice(0, TOP_ARTISTS)
-  .forEach(([artist, c]) => artistLines.push(csvLine([artist, c.objects, c.burdick, c.onView])));
+  .slice(0, TOP_ARTISTS);
+topArtists.forEach(([artist, c]) => artistLines.push(csvLine([artist, c.objects, ...SOURCES.map(k => c[k]), c.onView])));
+// how many different donors are folded into otherDonors across these artists (for the legend)
+const otherDonorCount = new Set(topArtists.flatMap(([, c]) => [...c.otherDonorNames])).size;
 
 // Panel 2: Burdick objects by maker, largest makers first, the rest folded into "Other makers"
 const sortedMakers = [...makers]
@@ -86,11 +154,30 @@ makerLines.push(csvLine(["No maker recorded", noMaker.objects, noMaker.onView]))
 
 const onViewLines = ["objectId,title,date,gallery,maker", ...burdickOnView.map(csvLine)];
 
+// Panel 2: the largest donors, as a share of the whole collection
+const sortedDonors = [...donors].sort((a, b) => b[1].objects - a[1].objects);
+const donorLines = ["donor,objects,onView,share"];
+sortedDonors.slice(0, TOP_DONORS)
+  .forEach(([donor, c]) => donorLines.push(csvLine([donor, c.objects, c.onView, c.objects / total])));
+
+// Context for the caption: how big a typical gift is
+const giftSizes = sortedDonors.map(([, c]) => c.objects).sort((a, b) => a - b);
+const donorStats = {
+  topArtistsOtherDonors: otherDonorCount,
+  totalObjects: total,
+  donors: giftSizes.length,
+  medianObjects: giftSizes[Math.floor(giftSizes.length / 2)],
+  singleObjectDonors: giftSizes.filter(n => n === 1).length,
+};
+
 await mkdir(outputDirectory, { recursive: true });
 await writeFile(artistsPath, `${artistLines.join("\n")}\n`, "utf8");
 await writeFile(makersPath, `${makerLines.join("\n")}\n`, "utf8");
 await writeFile(onViewPath, `${onViewLines.join("\n")}\n`, "utf8");
+await writeFile(donorsPath, `${donorLines.join("\n")}\n`, "utf8");
+await writeFile(donorStatsPath, `${JSON.stringify(donorStats, null, 2)}\n`, "utf8");
 
 console.log(`Read ${total.toLocaleString()} objects, ${totalOnView.toLocaleString()} on view.`);
 console.log(`Burdick: ${burdickTotal.toLocaleString()} objects, ${burdickOnView.length} on view.`);
-console.log(`Wrote ${artistsPath.pathname}, ${makersPath.pathname} and ${onViewPath.pathname}.`);
+console.log(`Wrote ${artistsPath.pathname}, ${makersPath.pathname}, ${onViewPath.pathname}, ` +
+            `${donorsPath.pathname} and ${donorStatsPath.pathname}.`);

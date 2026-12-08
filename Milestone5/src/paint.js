@@ -42,10 +42,34 @@ export const textOn = fill => d3.lab(fill).l > 60 ? INK : "#fff";
 
 // Shape drawing with Rough.js
 //
+// Set to false for clean, straight shapes (same colors, fills and hatching, no wobble)
+// Hand-drawn everywhere except the one-page article, which stays clean
+export const HAND_DRAWN = !/\/one-page(\.html)?$/.test(location.pathname);
+
+const FLAT = {roughness: 0, bowing: 0, disableMultiStroke: true};
+const SHAPES = new Set(["line", "rectangle", "ellipse", "circle", "linearPath", "polygon", "arc", "curve", "path"]);
+
+// rough.svg(node), but when HAND_DRAWN is false every shape's options get FLAT applied last
+export function roughSvg(node) {
+  const rc = rough.svg(node);
+  if (HAND_DRAWN) return rc;
+  return new Proxy(rc, {
+    get(target, prop) {
+      const value = target[prop];
+      if (!SHAPES.has(prop)) return typeof value === "function" ? value.bind(target) : value;
+      return (...args) => {
+        const last = args.at(-1);
+        if (last && typeof last === "object" && !Array.isArray(last)) args[args.length - 1] = {...last, ...FLAT};
+        return value.apply(target, args);
+      };
+    },
+  });
+}
+
 // Each function draws one shape into a D3 group and returns it as a D3 selection, so hovers works as usual
 function draw(group, makeShape) {
   const node = group.node();
-  const rc = rough.svg(node.ownerSVGElement ?? node);   // a <g> inside an svg, or the <svg> itself
+  const rc = roughSvg(node.ownerSVGElement ?? node);   // a <g> inside an svg, or the <svg> itself
   return group.append(() => makeShape(rc));
 }
 
@@ -68,33 +92,50 @@ export function roughLine(group, x1, y1, x2, y2, {color = GRAPHITE, width = 1, b
 
 // Rectangle drawing
 // filled with a color, or hatched for "not on view" or "everyone else"
-export function roughRect(group, x, y, w, h, {fill = GRAPHITE, hatch = false} = {}) {
+// stroke / strokeWidth: optional border override (e.g. a hatched tile outlined in its category color)
+export function roughRect(group, x, y, w, h, {fill = GRAPHITE, hatch = false, stroke = null, strokeWidth = 0.8} = {}) {
   return draw(group, rc => rc.rectangle(x, y, w, h, {
     fill: hatch ? "#a39b90" : fill,
     fillStyle: hatch ? "hachure" : "solid",
     hachureAngle: -45,
     hachureGap: 6,
     fillWeight: 0.6,
-    stroke: hatch ? GRAPHITE : fill,
-    strokeWidth: 0.8,
+    stroke: stroke ?? (hatch ? GRAPHITE : fill),
+    strokeWidth,
     roughness: 0.9,
     seed: seedFrom(x, y),
   }));
 }
 
+// Exact SVG paths for curved shapes. Rough.js's own circle/arc builders still wobble a little at
+// roughness 0 (an arc starts from a point at 0.9 × the radius), so when HAND_DRAWN is false the
+// curved shapes are drawn with rc.path() on these true curves instead.
+const circlePath = (cx, cy, r) =>
+  `M${cx - r},${cy} A${r},${r} 0 1 0 ${cx + r},${cy} A${r},${r} 0 1 0 ${cx - r},${cy} Z`;
+
+// d3.pie angles: 0 = 12 o'clock, clockwise
+function slicePath(cx, cy, r, startAngle, endAngle) {
+  if (endAngle - startAngle >= 2 * Math.PI - 1e-6) return circlePath(cx, cy, r);
+  const point = a => `${cx + r * Math.sin(a)},${cy - r * Math.cos(a)}`;
+  const large = endAngle - startAngle > Math.PI ? 1 : 0;
+  return `M${cx},${cy} L${point(startAngle)} A${r},${r} 0 ${large} 1 ${point(endAngle)} Z`;
+}
+
 // Circle drawing
 export function roughCircle(group, cx, cy, r, {fill = GRAPHITE} = {}) {
-  return draw(group, rc => rc.circle(cx, cy, r * 2, {
-    fill, fillStyle: "solid", stroke: fill, strokeWidth: 0.6, roughness: 0.8, 
+  const options = {
+    fill, fillStyle: "solid", stroke: fill, strokeWidth: 0.6, roughness: 0.8,
     seed: seedFrom(cx, cy),
-  }));
+  };
+  return draw(group, rc => HAND_DRAWN
+    ? rc.circle(cx, cy, r * 2, options)
+    : rc.path(circlePath(cx, cy, r), options));
 }
 
 // Pie slice drawing
 // Angles follow d3.pie (0 = 12 o'clock, clockwise). hatch = lines in the slice's own color
 export function roughArc(group, cx, cy, r, startAngle, endAngle, {fill = GRAPHITE, hatch = false} = {}) {
-  return draw(group, rc => rc.arc(cx, cy, r * 2, r * 2,
-    startAngle - Math.PI / 2, endAngle - Math.PI / 2, true, {
+  const options = {
     fill,
     fillStyle: hatch ? "hachure" : "solid",
     hachureAngle: -45,
@@ -104,7 +145,10 @@ export function roughArc(group, cx, cy, r, startAngle, endAngle, {fill = GRAPHIT
     strokeWidth: 0.8,
     roughness: 0.9,
     seed: seedFrom(startAngle * 100, endAngle * 100),
-  }));
+  };
+  return draw(group, rc => HAND_DRAWN
+    ? rc.arc(cx, cy, r * 2, r * 2, startAngle - Math.PI / 2, endAngle - Math.PI / 2, true, options)
+    : rc.path(slicePath(cx, cy, r, startAngle, endAngle), options));
 }
 
 // axis drawing

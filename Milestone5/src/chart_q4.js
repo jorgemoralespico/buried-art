@@ -23,10 +23,10 @@ const QUESTION = "Do the European paintings on view look different from those no
 const container = d3.select(`#${CHART_ID}`);
 container.append("h2")
   .attr("class", "chart-title")
-  .text(TITLE);
+  .text(container.attr("data-title") ?? TITLE);
 container.append("p")
   .attr("class", "question")
-  .text(QUESTION);
+  .text(container.attr("data-question") ?? QUESTION);
 
 // SVG
 const svg = container

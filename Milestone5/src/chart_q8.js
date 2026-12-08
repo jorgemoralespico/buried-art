@@ -10,10 +10,10 @@ const orangeRamp = d3.piecewise(d3.interpolateLab, ["#f9e2bf", "#f6c682", "#f09a
 const container = d3.select(`#${CHART_ID}`);
 container.append("h2")
   .attr("class", "chart-title")
-  .text(TITLE);
+  .text(container.attr("data-title") ?? TITLE);
 container.append("p")
   .attr("class", "question")
-  .text(QUESTION);
+  .text(container.attr("data-question") ?? QUESTION);
 container.append("p")
   .text("Periods are categorical because their lengths are not equal. Theme percentages use tagged objects.");
 

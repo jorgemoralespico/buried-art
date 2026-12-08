@@ -25,10 +25,10 @@ const QUESTION = "Does the collection's composition track with world population 
 const container = d3.select(`#${CHART_ID}`);
 container.append("h2")
   .attr("class", "chart-title")
-  .text(TITLE);
+  .text(container.attr("data-title") ?? TITLE);
 container.append("p")
   .attr("class", "question")
-  .text(QUESTION);
+  .text(container.attr("data-question") ?? QUESTION);
 
 // SVG
 const svg = container

@@ -8,10 +8,10 @@ const QUESTION = "How do object size and material relate to the likelihood that 
 const container = d3.select(`#${CHART_ID}`);
 container.append("h2")
   .attr("class", "chart-title")
-  .text(TITLE);
+  .text(container.attr("data-title") ?? TITLE);
 container.append("p")
   .attr("class", "question")
-  .text(QUESTION);
+  .text(container.attr("data-question") ?? QUESTION);
 container.append("p")
   .text("A non-empty gallery number is used as a proxy for being on display.");
 

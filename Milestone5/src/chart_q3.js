@@ -1,7 +1,7 @@
 // Q3: In Collection vs On View
 // Data: q3_on_view_region_period.csv
 
-import {regionColor, REGIONS, CATEGORY_COLORS, INK, INK_2, GRAPHITE} from "./paint.js";
+import {regionColor, REGIONS, CATEGORY_COLORS, INK, INK_2, GRAPHITE, roughSvg} from "./paint.js";
 
 // Data
 const DATA_PATH = "../data/q3_on_view_region_period.csv";
@@ -24,17 +24,17 @@ const QUESTION = "Does the Met disproportionately display certain regions or per
 const container = d3.select(`#${CHART_ID}`);
 container.append("h2")
   .attr("class", "chart-title")
-  .text(TITLE);
+  .text(container.attr("data-title") ?? TITLE);
 
 container.append("p")
   .attr("class", "question")
-  .text(QUESTION);
+  .text(container.attr("data-question") ?? QUESTION);
 
 // SVG
 const svg = container
   .append("svg")
   .attr("viewBox", `0 0 ${width} ${height}`);
-const rc = rough.svg(svg.node());
+const rc = roughSvg(svg.node());
 
 // Buttons
 const controls = container.insert("div", "svg")

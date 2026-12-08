@@ -25,14 +25,11 @@ const QUESTION = "How did the Egyptian objects on view come to the Met: its own 
 const container = d3.select(`#${CHART_ID}`);
 container.append("h2")
   .attr("class", "chart-title")
-  .text(TITLE);
+  .text(container.attr("data-title") ?? TITLE);
 
 container.append("p")
   .attr("class", "question")
-  .text(QUESTION);
-
-container.append("p")
-  .text("Objects with an Excavation record are grouped by who dug them up (\"MMA excavations\" is the Met's own Egyptian Expedition). The rest are grouped by their credit line: purchased (a fund or purchase), donated (a gift or bequest), or other (exchanges and accessions with no recorded source). A non-empty gallery number is used as a proxy for being on display.");
+  .text(container.attr("data-question") ?? QUESTION);
 
 // Group colors: verdigris matches Middle East & North Africa in the other charts
 const groupColor = d3.scaleOrdinal()
@@ -197,7 +194,8 @@ sg.append("text")
   .attr("text-anchor", "middle")
   .attr("font-size", 11)
   .attr("fill", INK_2)
-  .text("Start year of field season (e.g. the 1920–21 season counts as 1920)");
+  // .text("Start year of field season (e.g. the 1920–21 season counts as 1920)");
+  .text("Start year of field season");
 
 const seasonBars = sg.selectAll("g.season")
   .data(seasons.filter(d => d.objects > 0))
@@ -247,6 +245,6 @@ sg.append("text")
 
 const dated = d3.sum(seasons, d => d.objects);
 const mma = groups.find(d => d.group === "MMA excavations").objects;
-container.append("p")
-  .attr("class", "question")
-  .text(`${fmt(mma - dated)} MMA-excavated objects list no season year and are not shown.`);
+// container.append("p")
+//   .attr("class", "question")
+//   .text(`${fmt(mma - dated)} MMA-excavated objects list no season year and are not shown.`);

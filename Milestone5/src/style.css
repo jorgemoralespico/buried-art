@@ -62,6 +62,12 @@ main { padding: 40px 0 56px; }
   line-height: 1.65;
 }
 
+p {
+  font-size: 1.1rem;
+  line-height: 1.65;
+}
+
+
 .question-list {
   margin: 36px 0 0;
   padding: 0;
@@ -271,7 +277,7 @@ main > h3 { clear: both; }        /* the question groups start below the paintin
 
 /* More room between the charts and the text around them */
 .question { margin-bottom: 28px; }          /* question to buttons / chart */
-.chart svg { margin: 20px 0; }               /* buttons and legend to chart, chart to whatever follows */
+/* .chart svg { margin: 20px 0; }               buttons and legend to chart, chart to whatever follows */
 .analysis { margin-top: 72px; }              /* chart to analysis */
 .analysis p { margin-bottom: 22px; }
 .card-strip { margin-top: 56px; }
@@ -322,3 +328,68 @@ nav { justify-content: space-between; }
 .story-list ul { margin-top: 8px; }
 .story-list li.cont { list-style: none; }
 .story-chart { margin: 24px 0 40px; }
+
+/* gold frame, just for one page version */
+.story-chart {
+  border: 12px solid transparent;
+  border-image: url("/textures/frame.png") 32 / 16px round;
+  padding: 1.5rem;
+  background-color: rgba(255, 225, 209, 0.2);
+  background-clip: padding-box;
+  box-shadow: 0 8px 10px rgba(0, 0, 0, .3);
+}
+/* The chart scripts place tooltips relative to the container's outer (border) edge, but absolute
+   children are positioned from inside the border, so pull them back by the frame width. */
+.story-chart > .tooltip { margin: -48px 0 0 -48px; }
+@media (max-width: 760px) {
+  .story-chart { border-width: 24px; border-image-width: 24px; padding: 8px; }
+  .story-chart > .tooltip { margin: -24px 0 0 -24px; }
+}
+
+/* One page version: an empty title="" / question="" override hides that line */
+.chart-title:empty, .question:empty { display: none; }
+
+/* One page version: chapter list fixed to the left side (built by src/chapters.js) */
+html:has(.chapters) { scroll-behavior: smooth; }
+main.story h1 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 600;
+  scroll-margin-top: 32px;     /* a little room above a heading you jump to */
+}
+.chapters {
+  position: fixed;
+  top: 50%;
+  left: 24px;
+  transform: translateY(-50%);
+  width: 180px;
+  display: block;              /* undo the top navigation's flex layout */
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.35;
+  z-index: 5;
+}
+.chapters ol { margin: 0; padding: 0; list-style: none; border-left: 1px solid var(--rule); }
+.chapters li { margin: 0; }
+.chapters a {
+  display: block;
+  padding: 6px 0 6px 14px;
+  margin-left: -1px;           /* the active bar sits on top of the grey line */
+  border-left: 3px solid transparent;
+  color: var(--ink-2);
+}
+.chapters a:hover { color: var(--ink); }
+.chapters a.active {
+  border-left-color: #174f78;
+  color: #174f78;
+  font-weight: 600;
+  text-decoration: none;
+}
+/* Where the centered page would run under the chapter list, move the page right of it */
+@media (max-width: 1560px) {
+  main.story { width: auto; max-width: 1100px; margin-left: 228px; margin-right: 16px; }
+}
+/* No room on small screens: hide the chapter list */
+@media (max-width: 900px) {
+  .chapters { display: none; }
+  main.story { margin: 0 auto; width: min(1100px, calc(100% - 32px)); }
+}

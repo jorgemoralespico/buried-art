@@ -27,11 +27,11 @@ const ON_VIEW_COLOR = PIGMENTS.madder;      // each new bar chart has its own pi
 const container = d3.select(`#${CHART_ID}`);
 container.append("h2")
   .attr("class", "chart-title")
-  .text(TITLE);
+  .text(container.attr("data-title") ?? TITLE);
 
 container.append("p")
   .attr("class", "question")
-  .text(QUESTION);
+  .text(container.attr("data-question") ?? QUESTION);
 
 // Buttons
 const controls = container.append("div")
