@@ -3,7 +3,8 @@
   --panel: #fffdf6;
   --ink: #221d18; 
   --ink-2: #5d554c; 
-  --rule: #cfcac0; 
+  --rule: #cfcac0;
+  --brush: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 60' preserveAspectRatio='none'><filter id='r'><feTurbulence type='fractalNoise' baseFrequency='0.02 0.5' numOctaves='3' seed='4'/><feDisplacementMap in='SourceGraphic' scale='12'/></filter><path filter='url(%23r)' fill='%23ff2e4d' d='M10 36C70 14 170 8 260 12S376 18 392 26C380 40 300 50 200 48S60 54 10 36Z'/></svg>");
   font-family: system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
   color: var(--ink);
   background: var(--paper) url("/textures/canvas-texture-recolor.jpg");
@@ -24,8 +25,16 @@ footer {
 
 .site-header {
   padding: 48px 0 22px;
-  border-bottom: 1px solid #d8d8d8;
+  border-bottom: 1px solid #c8951e;
+  animation: fade-in 1.2s ease-out both;
 }
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.hero-art { animation: fade-in 1.2s ease-out 0.3s both; }
 
 .site-title {
   margin: 0;
@@ -34,6 +43,20 @@ footer {
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.01em;
+  text-shadow: 1px 0 #fff, -1px 0 #fff, 0 1px #fff, 0 -1px #fff, 1px 1px #fff, -1px -1px #fff, 1px -1px #fff, -1px 1px #fff;
+  display: inline-block;
+  position: relative;
+  z-index: 0;
+}
+.site-title::after {
+  content: "";
+  position: absolute;
+  left: -4%;
+  bottom: -0.08em;
+  width: 108%;
+  height: 0.5em;
+  background: var(--brush) no-repeat center / 100% 100%;
+  z-index: -1;
 }
 
 .site-subtitle {
@@ -51,8 +74,8 @@ nav {
 
 a { color: #174f78; }
 nav a { text-decoration: none; }
-nav a:hover,
-nav a[aria-current="page"] { text-decoration: underline; }
+nav a:hover { text-decoration: underline; }
+nav a[aria-current="page"] { padding-bottom: 7px; margin-bottom: -7px; background: var(--brush) no-repeat center bottom / 110% 0.6em; }
 
 main { padding: 40px 0 56px; }
 
@@ -72,10 +95,10 @@ p {
   margin: 36px 0 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid #ddd;
+  border-top: 1px solid #c8951e;
 }
 
-.question-list li { border-bottom: 1px solid #ddd; }
+.question-list li { border-bottom: 1px solid #c8951e; }
 
 .question-list a {
   display: block;
@@ -84,7 +107,8 @@ p {
   font-size: 1.05rem;
 }
 
-.question-list a:hover { background: rgb(43 78 168 / 0.08) }
+.question-list a { transition: padding-left 0.2s, background-color 0.2s; }
+.question-list a:hover { background: rgb(200 149 30 / 0.15); padding-left: 14px; }
 
 .chart-title {
   margin: 0 0 6px;
@@ -100,10 +124,17 @@ p {
 .analysis {
   width: 100%;
   margin-top: 48px;
+  padding: 28px 32px;
+  border-radius: 14px;
+  background: #fffbe9;
   line-height: 1.65;
 }
 
-.analysis h2 { margin-bottom: 12px; }
+.analysis h2 {
+  margin-bottom: 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #c8951e;
+}
 .analysis p { margin: 0 0 18px; }
 .analysis li { margin-bottom: 14px; }
 
@@ -172,7 +203,7 @@ footer {
 
 /* Headings in Playfair Display (the site title sets its own, bolder weight above) */
 .chart-title,
-.analysis h2,
+h2,
 h3 {
   font-family: "Playfair Display", Georgia, serif;
   font-weight: 600;
@@ -256,7 +287,18 @@ footer {
   width: min(44%, 500px);
   margin: 0.45em 0 20px 32px;   /* top lines up with the first line of text */
 }
+.hero-art img { box-shadow: 0 6px 14px rgb(34 29 24 / 0.25); }
 .hero-art + .intro { margin-top: 0; }   /* the introduction starts at the painting's top */
+.hero-art + .intro::first-letter {
+  float: left;
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 700;
+  font-size: 3.6em;
+  line-height: 0.85;
+  margin-top: -6px;
+  padding: 0 10px 0 0;
+  color: var(--ink);
+}
 .hero-art img {
   display: block;
   width: 100%;
@@ -276,9 +318,22 @@ main > h3 { clear: both; }        /* the question groups start below the paintin
 }
 
 /* More room between the charts and the text around them */
+button {
+  font: inherit;
+  font-size: 0.9rem;
+  padding: 6px 16px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+button:hover { border-color: var(--ink-2); background: #f3ead0; }
+
 .question { margin-bottom: 28px; }          /* question to buttons / chart */
-/* .chart svg { margin: 20px 0; }               buttons and legend to chart, chart to whatever follows */
-.analysis { margin-top: 72px; }              /* chart to analysis */
+.chart svg { margin: 20px 0; }               /* buttons and legend to chart, chart to whatever follows */
+.analysis { margin-top: 28px; }              /* chart to analysis */
 .analysis p { margin-bottom: 22px; }
 .card-strip { margin-top: 56px; }
 
@@ -287,10 +342,10 @@ nav { font-size: 0.9rem; }
 .nav-label { font-size: 0.65rem; }
 
 /* Spread the navigation across the full width of the page */
-nav { justify-content: space-between; }
-.nav-links { gap: 4px 20px; }               /* more space between the topic names */
+nav { justify-content: space-between; gap: 10px 14px; }
+.nav-links { gap: 4px 16px; }               /* more space between the topic names */
 @media (max-width: 1080px) {
-  nav { justify-content: flex-start; }       /* below this width the bar wraps: keep the groups packed to the left */
+  nav { flex-direction: column; align-items: flex-start; gap: 14px; }   /* below this width: a stacked list, one group per line */
 }
 
 /* Charts only scroll sideways on narrow screens. On wider screens a chart is not a scroll box,
@@ -340,11 +395,7 @@ nav { justify-content: space-between; }
 }
 /* The chart scripts place tooltips relative to the container's outer (border) edge, but absolute
    children are positioned from inside the border, so pull them back by the frame width. */
-.story-chart > .tooltip { margin: -48px 0 0 -48px; }
-@media (max-width: 760px) {
-  .story-chart { border-width: 24px; border-image-width: 24px; padding: 8px; }
-  .story-chart > .tooltip { margin: -24px 0 0 -24px; }
-}
+.story-chart > .tooltip { margin: -12px 0 0 -12px; }
 
 /* One page version: an empty title="" / question="" override hides that line */
 .chart-title:empty, .question:empty { display: none; }
@@ -393,3 +444,4 @@ main.story h1 {
   .chapters { display: none; }
   main.story { margin: 0 auto; width: min(1100px, calc(100% - 32px)); }
 }
+::selection { background: #e8c46a; color: var(--ink); }
