@@ -118,6 +118,9 @@ main { padding: 40px 0 56px; }
 .analysis {
   width: 100%;
   margin-top: 48px;
+  padding: 28px 32px;
+  border-radius: 14px;
+  background: #fffbe9;
   line-height: 1.65;
 }
 
@@ -310,7 +313,7 @@ button:hover { border-color: var(--ink-2); background: #f3ead0; }
 
 .question { margin-bottom: 28px; }          /* question to buttons / chart */
 .chart svg { margin: 20px 0; }               /* buttons and legend to chart, chart to whatever follows */
-.analysis { margin-top: 72px; }              /* chart to analysis */
+.analysis { margin-top: 28px; }              /* chart to analysis */
 .analysis p { margin-bottom: 22px; }
 .card-strip { margin-top: 56px; }
 
