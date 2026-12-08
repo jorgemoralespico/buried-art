@@ -363,3 +363,5 @@ nav { justify-content: space-between; gap: 10px 14px; }
 .story-list ul { margin-top: 8px; }
 .story-list li.cont { list-style: none; }
 .story-chart { margin: 24px 0 40px; }
+
+::selection { background: #e8c46a; color: var(--ink); }
