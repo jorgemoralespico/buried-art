@@ -181,7 +181,7 @@ footer {
 
 /* Headings in Playfair Display (the site title sets its own, bolder weight above) */
 .chart-title,
-.analysis h2,
+h2,
 h3 {
   font-family: "Playfair Display", Georgia, serif;
   font-weight: 600;
