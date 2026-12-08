@@ -265,6 +265,7 @@ footer {
   width: min(44%, 500px);
   margin: 0.45em 0 20px 32px;   /* top lines up with the first line of text */
 }
+.hero-art img { box-shadow: 0 6px 14px rgb(34 29 24 / 0.25); }
 .hero-art + .intro { margin-top: 0; }   /* the introduction starts at the painting's top */
 .hero-art img {
   display: block;
