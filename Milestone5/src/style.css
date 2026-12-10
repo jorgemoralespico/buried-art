@@ -4,7 +4,7 @@
   --ink: #221d18; 
   --ink-2: #5d554c; 
   --rule: #cfcac0;
-  --brush: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 60' preserveAspectRatio='none'><filter id='r'><feTurbulence type='fractalNoise' baseFrequency='0.02 0.5' numOctaves='3' seed='4'/><feDisplacementMap in='SourceGraphic' scale='12'/></filter><path filter='url(%23r)' fill='%23ff2e4d' d='M10 36C70 14 170 8 260 12S376 18 392 26C380 40 300 50 200 48S60 54 10 36Z'/></svg>");
+  --brush: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 60' preserveAspectRatio='none'><filter id='r'><feTurbulence type='fractalNoise' baseFrequency='0.02 0.5' numOctaves='3' seed='4'/><feDisplacementMap in='SourceGraphic' scale='12'/></filter><path filter='url(%23r)' fill='%23d0482c' d='M10 36C70 14 170 8 260 12S376 18 392 26C380 40 300 50 200 48S60 54 10 36Z'/></svg>");
   font-family: system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
   color: var(--ink);
   background: var(--paper) url("/textures/canvas-texture-recolor.jpg");
