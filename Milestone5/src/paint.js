@@ -46,20 +46,37 @@ export const textOn = fill => d3.lab(fill).l > 60 ? INK : "#fff";
 // Hand-drawn everywhere except the one-page article, which stays clean
 export const HAND_DRAWN = !/\/one-page(\.html)?$/.test(location.pathname);
 
+// How strong the hand-drawn wobble is: 1 = the original sketchy look, 0 = straight lines.
+// Scales every shape's roughness and bowing, and draws single strokes when it is below 1.
+export const ROUGHNESS = 0.4;
+
 const FLAT = {roughness: 0, bowing: 0, disableMultiStroke: true};
 const SHAPES = new Set(["line", "rectangle", "ellipse", "circle", "linearPath", "polygon", "arc", "curve", "path"]);
 
-// rough.svg(node), but when HAND_DRAWN is false every shape's options get FLAT applied last
+// Options applied last to every shape: flat when HAND_DRAWN is false, otherwise scaled by ROUGHNESS
+function adjust(options) {
+  if (!HAND_DRAWN) return {...options, ...FLAT};
+  if (ROUGHNESS >= 1) return options;
+  return {
+    ...options,
+    roughness: (options.roughness ?? 1) * ROUGHNESS,
+    bowing: (options.bowing ?? 1) * ROUGHNESS,
+    disableMultiStroke: true,
+    disableMultiStrokeFill: true,
+  };
+}
+
+// rough.svg(node), with adjust() applied to every shape's options
 export function roughSvg(node) {
   const rc = rough.svg(node);
-  if (HAND_DRAWN) return rc;
   return new Proxy(rc, {
     get(target, prop) {
       const value = target[prop];
       if (!SHAPES.has(prop)) return typeof value === "function" ? value.bind(target) : value;
       return (...args) => {
         const last = args.at(-1);
-        if (last && typeof last === "object" && !Array.isArray(last)) args[args.length - 1] = {...last, ...FLAT};
+        if (last && typeof last === "object" && !Array.isArray(last)) args[args.length - 1] = adjust(last);
+        else args.push(adjust({}));
         return value.apply(target, args);
       };
     },
