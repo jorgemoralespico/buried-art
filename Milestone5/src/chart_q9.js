@@ -255,7 +255,7 @@ if (cards.length > 0) {
 
   strip.append("p")
     .attr("class", "card-note")
-    .text(`A few of Jefferson R. Burdick's ${format(38916)} cards. Click a card to see it on the Met's website.`);
+    .text(`A few of Jefferson R. Burdick's ${format(39213)} cards. Click a card to see it on the Met's website.`);
 
   const card = strip.append("div")
     .attr("class", "card-grid")

@@ -14,12 +14,15 @@ to data/processed/:
                             origin, objects, on_view
 
 It also prints the figure in Q1's analysis: how many of the objects from 1800 on that have
-no region are Jefferson R. Burdick's gift.
+no region are from Jefferson R. Burdick's collection.
 
 Rules:
 - "On view" is the on_view column from derive.py (the object has a gallery number).
 - A donor is the name after "Gift of" or "Bequest of" in the Credit Line, up to the first
   comma, semicolon or year. Credit lines without either phrase have no donor.
+- Exception: every credit line naming Jefferson R. Burdick counts as his: his gift, his bequest,
+  and the cards the Met later bought with his bequest (39,213 objects). This is the same rule as
+  Milestone5/scripts/prepare-q12.js, so the Donors charts all show the same Burdick total.
 - The acquisition method is the first of these words to appear in the Credit Line:
   gift, bequest, purchase/purchased, fund. A line with none of them is "Other or not stated".
   So "Rogers Fund and Edward S. Harkness Gift" counts as a purchase, because "Fund" comes first.
@@ -45,6 +48,7 @@ DONOR_ALIASES = {
     "H. O. Havemeyer": "H. O. Havemeyer family",
     "the Brooklyn Museum": "Brooklyn Museum",
 }
+BURDICK = "Jefferson R. Burdick"
 NOT_A_DONOR = {"the artist", "the artists", "various donors", "anonymous"}
 
 DONOR_PATTERN = re.compile(r"(?:Gift|Bequest) of (.+?)(?:,|;|\s\d{4}|$)")
@@ -53,6 +57,8 @@ METHOD_WORDS = [("Gift", r"\bgift\b"), ("Bequest", r"\bbequest\b"),
 
 
 def donor_of(credit_line):
+    if "burdick" in credit_line.lower():
+        return BURDICK
     match = DONOR_PATTERN.search(credit_line)
     if not match:
         return None
@@ -110,7 +116,7 @@ def main():
     recent_unassigned = df[df["region"].isna() & df["period"].isin(["1800–1900", "1900–present"])]
     burdick = (recent_unassigned["donor"] == "Jefferson R. Burdick").sum()
     print(f"Q1: {burdick:,} of {len(recent_unassigned):,} objects from 1800 on with no region "
-          f"are Burdick's gift ({burdick / len(recent_unassigned):.1%})\n")
+          f"are from Burdick's collection ({burdick / len(recent_unassigned):.1%})\n")
 
     print(donors, "\n")
     print(pd.read_csv(OUT / "q9_methods.csv"), "\n")

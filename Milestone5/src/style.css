@@ -445,3 +445,36 @@ main.story h1 {
   main.story { margin: 0 auto; width: min(1100px, calc(100% - 32px)); }
 }
 ::selection { background: #e8c46a; color: var(--ink); }
+
+/* Page tabs (src/tabs.js): one tab per chart on the page, underlined like a book's index tabs */
+main { position: relative; }
+.view-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 36px;
+  margin: 0 0 32px;
+  border-bottom: 1px solid #c8951e;
+}
+.view-tabs button {
+  margin-bottom: -1px;
+  padding: 10px 2px 12px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  background: none;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.view-tabs button:hover { background: none; color: var(--ink); border-color: #e8c46a; }
+.view-tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: #d0482c; }
+/* inactive panels stay laid out (so charts can measure text) but take no space and can't be seen */
+.tab-panel.inactive {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
