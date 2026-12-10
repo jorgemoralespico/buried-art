@@ -18,7 +18,7 @@ const NOUN = "objects in the collection";
 
 // Page text
 const CHART_ID = "q5_modified-chart";
-const TITLE = "Q5: Composition by artist";
+const TITLE = "Composition by artist";
 const QUESTION = "Do certain artists dominate the Met's collection, and are they the same artists that dominate what is on display?";
 
 const container = d3.select(`#${CHART_ID}`);

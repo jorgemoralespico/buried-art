@@ -13,7 +13,7 @@ const ROW = 24;
 
 // Page text
 const CHART_ID = "q14-chart";
-const TITLE = "Q14: The largest donors";
+const TITLE = "The largest donors";
 const QUESTION = "How big is Burdick's gift next to the Met's other donors?";
 
 const container = d3.select(`#${CHART_ID}`);

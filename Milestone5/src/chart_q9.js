@@ -18,7 +18,7 @@ const w = width - margin.left - margin.right;
 
 // Page text
 const CHART_ID = "q9-chart";
-const TITLE = "Q9: Donations and display";
+const TITLE = "Donations and display";
 const QUESTION = "Do the largest donations to the Met end up on display?";
 
 // On view is painted, in storage is hatched

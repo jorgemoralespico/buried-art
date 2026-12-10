@@ -19,7 +19,7 @@ const h = height - margin.top - margin.bottom;
 
 // Page text
 const CHART_ID = "q2-chart";
-const TITLE = "Q2: Collection vs World Population";
+const TITLE = "Collection vs World Population";
 const QUESTION = "Does the collection's composition track with world population through time?";
 
 const container = d3.select(`#${CHART_ID}`);

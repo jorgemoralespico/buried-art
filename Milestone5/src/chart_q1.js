@@ -10,7 +10,7 @@ const h = height - margin.top - margin.bottom;
 
 // Page text
 const CHART_ID = "q1-chart";
-const TITLE = "Q1: Composition by region and time";
+const TITLE = "Composition by region and time";
 const QUESTION = "What is the overall composition of the Met's collection by region and time period?";
 
 const container = d3.select(`#${CHART_ID}`);

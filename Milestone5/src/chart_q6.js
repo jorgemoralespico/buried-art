@@ -10,7 +10,7 @@ const h = height - margin.top - margin.bottom;
 
 // Page text
 const CHART_ID = "q6-chart";
-const TITLE = "Q6: Gender representation over time";
+const TITLE = "Gender representation over time";
 const QUESTION = "How does the representation of artists vary by gender across the collection? Has the representation of artists of different genders changed across different periods?";
 
 const container = d3.select(`#${CHART_ID}`);

@@ -15,7 +15,7 @@ const width = 900;
 
 // Page text
 const CHART_ID = "q13-chart";
-const TITLE = "Q13: Inside the Burdick collection";
+const TITLE = "Inside the Burdick collection";
 const QUESTION = "How much of Burdick's collection actually reaches the galleries?";
 
 const container = d3.select(`#${CHART_ID}`);
