@@ -84,35 +84,6 @@ const dotColor = maker => maker === "No maker recorded" ? NO_MAKER : makerColor(
 
 const burdickTotal = d3.sum(makers, d => d.objects);
 
-// Example cards: one per maker, underlined in that maker's dot color, so the grid below
-// reads as "this many cards like these". Click a card to open it on the Met's website.
-const exampleCards = makers
-  .map(d => ({maker: d.maker, objects: d.objects, card: (examples[d.maker] ?? [])[0]}))
-  .filter(d => d.card);
-
-if (exampleCards.length) {
-  const cardRow = container.append("div").attr("class", "maker-cards");
-  const cardLink = cardRow.selectAll("a")
-    .data(exampleCards)
-    .join("a")
-      .attr("class", "maker-card")
-      .attr("href", d => `https://www.metmuseum.org/art/collection/search/${d.card.id}`)
-      .attr("target", "_blank")
-      .attr("rel", "noopener")
-      .attr("title", d => d.card.title)
-      .style("--maker-color", d => dotColor(d.maker));
-  cardLink.append("img")
-    .attr("src", d => IMAGES_DIR + d.card.file)
-    .attr("alt", d => d.card.title)
-    .attr("loading", "lazy");
-  cardLink.append("span")
-    .attr("class", "maker-card-label")
-    .text(d => d.maker);
-  cardLink.append("span")
-    .attr("class", "maker-card-meta")
-    .text(d => `${d.card.date} · ${fmt(d.objects)} objects`);
-}
-
 container.append("h3").text(`All ${fmt(burdickTotal)} objects from the Burdick collection`);
 
 // Legend
@@ -193,6 +164,9 @@ const overlay = gridWrap.append("svg")
   .attr("viewBox", `0 0 ${width} ${gridHeight}`)
   .style("position", "absolute")
   .style("inset", "0")
+  .style("margin", "0")        // the global `.chart svg` margin would shift this off the canvas
+  .style("min-width", "0")
+  .style("height", "100%")
   .style("pointer-events", "none");
 
 const {cx: hx, cy: hy} = position(highlightIndex);
