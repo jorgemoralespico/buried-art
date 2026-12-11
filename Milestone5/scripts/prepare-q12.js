@@ -78,7 +78,7 @@ function sourceOf(creditLine, donor) {
 const csvLine = values => values.map(v => (typeof v === "string" ? `"${v.replaceAll('"', '""')}"` : v)).join(",");
 
 const artists = new Map();   // artist -> {objects, onView, <one count per SOURCES>, otherDonorNames: Set}
-const donors = new Map();    // donor -> {objects, onView}
+const donors = new Map();    // donor -> {objects, onView, departments: Map(department -> count)}
 const makers = new Map();    // Burdick maker -> {objects, onView}
 const burdickOnView = [];
 let total = 0;
@@ -98,9 +98,11 @@ for await (const row of parser) {
 
   const donor = donorOf(row["Credit Line"] ?? "", burdick);
   if (donor) {
-    const count = donors.get(donor) ?? { objects: 0, onView: 0 };
+    const count = donors.get(donor) ?? { objects: 0, onView: 0, departments: new Map() };
     count.objects += 1;
     if (onView) count.onView += 1;
+    const department = row.Department ?? "";
+    count.departments.set(department, (count.departments.get(department) ?? 0) + 1);
     donors.set(donor, count);
   }
 
@@ -156,9 +158,11 @@ const onViewLines = ["objectId,title,date,gallery,maker", ...burdickOnView.map(c
 
 // Panel 2: the largest donors, as a share of the whole collection
 const sortedDonors = [...donors].sort((a, b) => b[1].objects - a[1].objects);
-const donorLines = ["donor,objects,onView,share"];
+// department = the department holding most of the donor's objects (shown under the name, like Q9)
+const mainDepartment = c => [...c.departments].sort((a, b) => b[1] - a[1])[0][0];
+const donorLines = ["donor,department,objects,onView,share"];
 sortedDonors.slice(0, TOP_DONORS)
-  .forEach(([donor, c]) => donorLines.push(csvLine([donor, c.objects, c.onView, c.objects / total])));
+  .forEach(([donor, c]) => donorLines.push(csvLine([donor, mainDepartment(c), c.objects, c.onView, c.objects / total])));
 
 // Context for the caption: how big a typical gift is
 const giftSizes = sortedDonors.map(([, c]) => c.objects).sort((a, b) => a - b);

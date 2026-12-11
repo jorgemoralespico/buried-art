@@ -44,7 +44,7 @@ export const textOn = fill => d3.lab(fill).l > 60 ? INK : "#fff";
 //
 // Set to false for clean, straight shapes (same colors, fills and hatching, no wobble)
 // Hand-drawn everywhere except the one-page article, which stays clean
-export const HAND_DRAWN = !/\/one-page(\.html)?$/.test(location.pathname);
+export const HAND_DRAWN = !/\/(one-page|poster)(\.html)?$/.test(location.pathname);
 
 const FLAT = {roughness: 0, bowing: 0, disableMultiStroke: true};
 const SHAPES = new Set(["line", "rectangle", "ellipse", "circle", "linearPath", "polygon", "arc", "curve", "path"]);

@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,600&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <title>Poster | Buried Art</title>
+  <link rel="stylesheet" href="../src/style.css">
+  <style>
+    /* 36 x 24 in landscape poster. 1in = 96 CSS px, so the sheet is 3456 x 2304 px.
+       On screen it is zoomed to fit the window (src/poster.js); printing uses the true size.
+       Text sizes: 1pt = 1.333px. Body 32px = 24pt, chart labels >= 20pt. */
+    @page { size: 36in 24in; margin: 0; }
+
+    html, body { background: #3a3530; }
+    body { padding: 24px 0; }
+
+    .sheet {
+      width: 36in;
+      height: 24in;
+      margin: 0 auto;
+      padding: 0.55in 0.7in 0.5in;
+      overflow: hidden;
+      background: var(--paper) url("/textures/canvas-texture-recolor.jpg");
+      background-size: 400px 400px;
+      box-shadow: 0 10px 40px rgba(0,0,0,.5);
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      gap: 0.3in;
+      font-family: "DM Sans", system-ui, sans-serif;
+      font-size: 32px;
+      line-height: 1.32;
+      color: var(--ink);
+    }
+    :where(.sheet) p { font-size: inherit; margin: 0; }
+    .sheet h2, .sheet h3 { margin: 0; }
+
+    /* ---------- Header ---------- */
+    .poster-head {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.7in;
+      align-items: center;
+    }
+    .poster-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 900;
+      font-size: 190px;
+      line-height: .95;
+      margin: 0 0 0 0.1in;
+      position: relative; display: inline-block; z-index: 0;
+    }
+    .poster-title::after {               /* red brush stroke, same as the site title */
+      content: ""; position: absolute; left: -4%; bottom: -0.02em;
+      width: 108%; height: .5em; z-index: -1;
+      background: var(--brush) no-repeat center / 100% 100%;
+    }
+    .byline { font-style: italic; color: var(--ink-2); margin-bottom: 12px !important; }
+    .poster-intro { font-size: 40px; line-height: 1.25; max-width: 24in; }
+    .poster-intro small { display: block; font-size: 30px; color: var(--ink-2); margin-top: 10px; }
+
+    /* ---------- Body: two columns with a rule between ---------- */
+    .columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.8in;
+      min-height: 0;
+      position: relative;
+    }
+    .columns::before {
+      content: ""; position: absolute; left: 50%; top: 0; bottom: 0;
+      border-left: 4px solid var(--ink);
+    }
+    .col {
+      display: flex; flex-direction: column;
+      gap: 0.2in;
+      min-height: 0;
+    }
+    .col > h2 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 700;
+      font-size: 84px; line-height: 1;
+    }
+    .intro-row { display: grid; grid-template-columns: 1fr 5.6in; gap: 0.35in; align-items: center; }
+
+    .callout { border-left: 8px solid #d0482c; padding: 4px 0 4px 26px; font-size: 30px; line-height: 1.25; }
+    .callout b {
+      display: block; white-space: nowrap;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 80px; line-height: 1; color: #1f9a78; margin-bottom: 8px;
+    }
+    .callout b .arrow { color: var(--ink-2); font-size: .7em; }
+
+    /* ---------- Chart frames (the site's gold .story-chart frame) ---------- */
+    .sheet .story-chart {
+      margin: 0; padding: 0.16in 0.2in; min-width: 0; min-height: 0;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .grow { flex: 1 1 0; }
+    .fig-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 40px; font-weight: 700; line-height: 1.1;
+    }
+    .fig-title span { font-family: "DM Sans", sans-serif; font-size: 28px; font-weight: 400; color: var(--ink-2); }
+    .sheet .chart { flex: 1 1 0; min-height: 0; overflow: visible; }
+    .sheet .chart svg { min-width: 0; margin: 0; width: 100%; height: auto; }
+    .sheet .chart svg text { font-family: "DM Sans", sans-serif; }
+    .sheet .chart-title, .sheet .question, .sheet .chart button, .sheet .tooltip { display: none; }
+    /* Q11: only the field-season bars */
+    #q11-chart h3, #q11-chart svg:first-of-type { display: none; }
+    /* Q11, Q14: every label at the charts' 11-unit size (= 20.5pt here) */
+    #q11-chart svg text, #q14-chart svg text { font-size: 11px; }
+
+    /* ---------- Field seasons + photos ---------- */
+    #season-block { position: relative; }
+    .photos { display: flex; justify-content: space-around; gap: 0.3in; padding: 0.25in 0.2in 0; }
+    .photo { margin: 0; width: 3.3in; display: flex; flex-direction: column; gap: 8px; }
+    .photo img, .photo .ph { width: 100%; height: 1.7in; object-fit: cover; display: block; }
+    .photo .ph {
+      display: grid; place-items: center; text-align: center; padding: 10px;
+      border: 3px dashed var(--ink-2); color: var(--ink-2); font-size: 24px; background: var(--panel);
+    }
+    .photo figcaption { font-size: 28px; line-height: 1.2; }
+    svg.leaders { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+
+    /* ---------- Burdick ---------- */
+    .burdick-top { display: grid; grid-template-columns: 6.5in 1fr; gap: 0.3in; flex: 1.1 1 0; min-height: 0; }
+    .burdick-text { display: flex; flex-direction: column; gap: 0.2in; }
+    .highlights { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.15in; border-top: 3px solid var(--ink); padding-top: 0.12in; }
+    .highlights > p { grid-column: 1 / -1; font-size: 28px; line-height: 1.2; }
+    .highlights div { font-size: 26px; line-height: 1.15; color: var(--ink-2); }
+    .highlights b { display: block; font-family: "Playfair Display", Georgia, serif; font-size: 64px; line-height: 1; color: var(--ink); }
+
+    #burdick-grid { flex: 1 1 0; }
+    #grid-key { position: relative; height: 3.1in; flex: none; margin-top: 0.1in; }
+    #grid-wrap { position: relative; flex: 1 1 0; min-height: 0; }
+    #grid-wrap canvas { position: absolute; inset: 0; display: block; }
+    .grid-overlay { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+    .band-label { font-size: 28px; fill: var(--ink); paint-order: stroke; stroke: #fdf8e8; stroke-width: 8px; stroke-linejoin: round; }
+    .key-card {
+      position: absolute; bottom: 0; margin: 0;
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      border-bottom: 12px solid var(--band); padding-bottom: 8px;
+    }
+    .key-card img { height: 1.6in; width: auto; display: block; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+    .key-card figcaption { font-size: 27px; line-height: 1.1; text-align: center; min-width: 1.25in; width: var(--cap); }
+    .key-card figcaption b { display: block; font-weight: 600; }
+    #on-view-card {
+      position: absolute; bottom: 0; margin: 0;
+      display: flex; align-items: flex-end; gap: 0.25in;
+    }
+    #on-view-card img { height: 2.75in; width: auto; display: block; border: 3px solid var(--ink); }
+    .one-of { text-align: right; width: 5.3in; padding-bottom: 0.05in; }
+    .one-of b {
+      display: block; font-family: "Playfair Display", Georgia, serif;
+      font-size: 100px; line-height: .95; color: #d0482c;
+    }
+    .one-of span { font-size: 27px; line-height: 1.2; display: block; margin-top: 8px; }
+
+    /* ---------- Footer: takeaway, methods, QR ---------- */
+    .sheet .poster-foot {               /* undo style.css footer width */
+      width: auto; margin: 0; padding: 0.22in 0 0;
+      color: var(--ink); font-size: inherit;
+      display: grid;
+      grid-template-columns: 1fr 9.5in 2.1in;
+      gap: 0.5in;
+      align-items: center;
+      border-top: 6px solid var(--ink);
+    }
+    .takeaway {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 60px; font-weight: 700; line-height: 1.12;
+    }
+    .takeaway em { font-style: normal; background: var(--brush) no-repeat center bottom / 100% .4em; }
+    .gift-stat { display: flex; gap: 0.4in; align-items: center; margin-top: 14px !important; font-size: 30px; }
+    .gift-stat b { font-family: "Playfair Display", Georgia, serif; font-size: 66px; line-height: 1; }
+    .method { font-size: 24px; line-height: 1.3; color: var(--ink-2); }
+    .method p + p { margin-top: 8px; }
+    .qr {
+      width: 2.1in; height: 2.1in;
+      display: grid; place-items: center; text-align: center;
+      font-size: 26px; color: var(--ink-2); padding: 12px;
+      background: #c8ced6;
+    }
+
+    @media print {
+      html, body { background: none; padding: 0; }
+      .sheet { box-shadow: none; zoom: 1 !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sheet" id="sheet">
+
+    <!-- HEADER -->
+    <header class="poster-head">
+      <h1 class="poster-title">Buried Art</h1>
+      <div>
+        <p class="byline">Brandon Kim, Jorge Morales, Mariia Onokhina · CS-GY 6313 Information Visualization</p>
+        <p class="poster-intro">The Metropolitan Museum of Art holds 1.5 million works of art, but only 4% is on display. What does the Met choose to show, and what stays buried?
+          <small>Our data, the Met's Open Access release, covers 502,913 of those works. Of these, 44,833 (8.9%) are on view; every chart here uses that set.</small></p>
+      </div>
+    </header>
+
+    <div class="columns">
+      <!-- LEFT: Egypt -->
+      <section class="col">
+        <h2>The Met's Egyptian Expeditions</h2>
+        <div class="intro-row">
+          <p>Egyptian Art makes up 46% of all objects on view. From 1906 to 1936, the Met directly led excavations for artifacts in Egypt under the colonial <i>partage</i> system, bringing home 47.1% of the Egyptian art on view today (45% of the department overall).</p>
+          <div class="callout"><b>10.8% <span class="arrow">→</span> 49.9%</b>Middle East &amp; North Africa: a tenth of the collection, half of what's on view.</div>
+        </div>
+
+        <figure class="story-chart grow">
+          <h3 class="fig-title">Where objects come from <span>· hatched: whole collection, solid: on view</span></h3>
+          <div id="q3-chart" class="chart" data-title="" data-question=""></div>
+        </figure>
+
+        <figure class="story-chart grow" id="season-block" style="flex-grow: 1.3">
+          <h3 class="fig-title">Objects from the Met's own excavations, by field season <span>· solid: on view, hatched: in storage</span></h3>
+          <div id="q11-chart" class="chart" data-title="" data-question=""></div>
+          <div class="photos">
+            <figure class="photo" data-year="1910">
+              <img src="../images/egypt/1910.jpg" alt="Jar from Malqata" onerror="this.outerHTML='&lt;div class=ph&gt;[image]&lt;br&gt;public/images/egypt/1910.jpg&lt;/div&gt;'">
+              <figcaption><b>1910:</b> Excavation in Malqata begins</figcaption>
+            </figure>
+            <figure class="photo" data-year="1920">
+              <img src="../images/egypt/1920.jpg" alt="Meketre granary model" onerror="this.outerHTML='&lt;div class=ph&gt;[image]&lt;br&gt;public/images/egypt/1920.jpg&lt;/div&gt;'">
+              <figcaption><b>1920:</b> Hidden room in Thebes discovered</figcaption>
+            </figure>
+            <figure class="photo" data-year="1926">
+              <img src="../images/egypt/1926.jpg" alt="Sphinx of Hatshepsut" onerror="this.outerHTML='&lt;div class=ph&gt;[image]&lt;br&gt;public/images/egypt/1926.jpg&lt;/div&gt;'">
+              <figcaption><b>1926:</b> Finds from tombs in Deir el-Bahri</figcaption>
+            </figure>
+          </div>
+          <svg class="leaders"></svg>
+        </figure>
+      </section>
+
+      <!-- RIGHT: Burdick -->
+      <section class="col">
+        <h2>Large collections hidden away</h2>
+        <div class="burdick-top">
+          <div class="burdick-text">
+            <p>Large collections were acquired through donations, often from single private collectors. The largest donated collection came from Jefferson R. Burdick in 1947: his trading cards are 7.8% of all works the Met owns, but only one card is on display.</p>
+            <p>Paper fades under light, so works on paper are rotated through the galleries for a few months at a time and spend most of their life in storage.</p>
+            <div class="highlights">
+              <p>Even the objects the Met flags as highlights rarely reach the walls:</p>
+              <div><b>2.4%</b>Drawings &amp; Prints</div>
+              <div><b>2.7%</b>Photographs</div>
+              <div><b>2.9%</b>Costume Institute</div>
+            </div>
+          </div>
+          <figure class="story-chart">
+            <h3 class="fig-title">The 10 largest donors <span>· share of all objects</span></h3>
+            <div id="q14-chart" class="chart" data-title="" data-question=""></div>
+          </figure>
+        </div>
+
+        <figure class="story-chart" id="burdick-grid">
+          <h3 class="fig-title">All 39,213 objects in Burdick's collection, one dot each, by card maker</h3>
+          <div id="grid-key">
+            <figure id="on-view-card">
+              <div class="one-of"><b>1 of 39,213</b><span id="tm-caption"></span></div>
+              <img src="../images/burdick/785972.jpg" alt="Tatooed Man from Stars Exhibit Cards series">
+            </figure>
+          </div>
+          <div id="grid-wrap"></div>
+        </figure>
+      </section>
+    </div>
+
+    <!-- CONCLUSION -->
+    <footer class="poster-foot">
+      <div>
+        <p class="takeaway">The galleries tell a curated story. <em>Donation volume doesn't buy wall space.</em></p>
+        <p class="gift-stat"><span><b>5.9%</b> of gifts are on view</span><span><b>12.9%</b> of purchases are on view</span></p>
+      </div>
+      <div class="method">
+        <p><b>Data &amp; method.</b> The Met Open Access data, 502,913 objects. "On view" means the object has a gallery number. Regions grouped from culture and country fields.</p>
+        <p><b>Sources.</b> metmuseum.org · NYT (2019) · Met essay "The Egyptian Expedition, 1906–1936".</p>
+      </div>
+      <div class="qr">[QR code]<br>to Buried Art website</div>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
+  <script type="module" src="../src/poster.js"></script>
+</body>
+</html>

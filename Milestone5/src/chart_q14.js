@@ -9,7 +9,7 @@ const DONOR_STATS_PATH = "../data/q12_donor_stats.json";
 
 // Chart size
 const width = 900;
-const ROW = 24;
+const ROW = 32;   // two-line labels: donor name and department
 
 // Page text
 const CHART_ID = "q14-chart";
@@ -55,13 +55,14 @@ const [donors, donorStats] = await Promise.all([
   d3.json(DONOR_STATS_PATH),
 ]);
 
-// The largest donors, as a share of the whole collection. Every bar is the same blue.
+// The largest donors, as a share of the whole collection.
+// On view is painted, in storage is hatched (same encoding as Q9 and Q10).
 const BURDICK = "Jefferson R. Burdick";
-const DONOR_COLOR = PIGMENTS.ultramarine;
+const ON_VIEW_COLOR = PIGMENTS.ultramarine;
 const burdick = donors.find(d => d.donor === BURDICK);
 
 
-const donorMargin = {top: 16, right: 110, bottom: 40, left: 220};
+const donorMargin = {top: 40, right: 110, bottom: 40, left: 240};
 const plotWidth = width - donorMargin.left - donorMargin.right;
 const donorHeight = donorMargin.top + donorMargin.bottom + donors.length * ROW;
 
@@ -110,25 +111,67 @@ dg.append("text")
   .attr("fill", INK_2)
   .text("On view");
 
+// Legend
+const legendSwatch = 10;
+const legendItem = dg.append("g")
+  .attr("transform", `translate(0,${-donorMargin.top + 8})`)
+  .selectAll("g")
+  .data([
+    {label: "On view", style: {fill: ON_VIEW_COLOR}},
+    {label: "In storage", style: {hatch: true}},
+  ])
+  .join("g")
+    .attr("transform", (d, i) => `translate(${i * 100},0)`);
+
+legendItem.each(function (d) {
+  roughRect(d3.select(this), 0, 0, legendSwatch * 1.6, legendSwatch, d.style);
+});
+
+legendItem.append("text")
+  .attr("x", legendSwatch * 1.6 + 6)
+  .attr("y", legendSwatch / 2)
+  .attr("dy", "0.35em")
+  .attr("font-size", 10)
+  .text(d => d.label);
+
 const donorRows = dg.selectAll("g.donor")
   .data(donors)
   .join("g")
     .attr("class", "donor")
     .attr("transform", d => `translate(0,${dy(d.donor)})`);
 
+// Bars: the on-view part painted, the rest hatched
 donorRows.each(function (d) {
-  roughRect(d3.select(this), 0, 0, dx(d.share), dy.bandwidth(), {fill: DONOR_COLOR});
+  const row = d3.select(this);
+  const totalWidth = dx(d.share);
+  const onViewWidth = totalWidth * d.onView / d.objects;
+  if (totalWidth - onViewWidth >= 1) {
+    roughRect(row, onViewWidth, 0, totalWidth - onViewWidth, dy.bandwidth(), {hatch: true});
+  }
+  if (onViewWidth >= 1) {
+    roughRect(row, 0, 0, onViewWidth, dy.bandwidth(), {fill: ON_VIEW_COLOR});
+  }
 });
 
-donorRows.append("text")
+// Row labels: the donor's name, and the department holding most of their gift
+const donorLabels = donorRows.append("text")
   .attr("x", -8)
   .attr("y", dy.bandwidth() / 2)
-  .attr("dy", "0.35em")
   .attr("text-anchor", "end")
   .attr("font-size", 11)
-  .attr("font-weight", d => d.donor === BURDICK ? 700 : 400)
-  .attr("fill", INK)
+  .attr("fill", INK);
+
+donorLabels.append("tspan")
+  .attr("dy", "-0.15em")
+  .attr("font-weight", d => d.donor === BURDICK ? 700 : 600)
   .text(d => d.donor);
+
+donorLabels.append("tspan")
+  .attr("x", -8)
+  .attr("dy", "1.1em")
+  .attr("font-size", 9)
+  .attr("fill", INK_2)
+  .text(d => d.department);
 
 // Share at the end of each bar
 donorRows.append("text")
@@ -156,6 +199,7 @@ donorRows.append("rect")
   .attr("fill", "transparent")
   .on("mousemove", (event, d) => showTooltip(event,
     `<b>${d.donor}</b><br>` +
+    `Most of the gift is in ${d.department}<br>` +
     `${fmt(d.objects)} objects (${pct1(d.share)} of the collection)<br>` +
     `${fmt(d.onView)} on view (${pct1(d.onView / d.objects)})`))
   .on("mouseleave", hideTooltip);

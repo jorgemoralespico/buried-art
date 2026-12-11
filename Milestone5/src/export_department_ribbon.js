@@ -1,0 +1,147 @@
+// Poster-only chart, used by the export page (pages/export.html), not by any site page.
+// Ribbon chart by department: each department's share of the whole collection (left) joined to its
+// share of what's on view (right). Egyptian Art is green, every other department gray, so its
+// ribbon widening from ~6% of the collection to ~46% of what's on view is the one thing that stands out.
+// Data: q10_departments.csv (department, objects, on_view)
+
+import {INK, INK_2, GRAPHITE} from "./paint.js";
+
+// The export page replaces width and height to fit the printed size
+const width = 1000;
+const height = 560;
+const top = 70;                    // room for the column titles
+const colH = height - 100;         // height of each column
+const colW = 36;
+const xLeft = 290;                 // left column (department names + shares sit to its left)
+const xRight = width - 310;        // right column (shares + names to its right)
+const GAP = 2;                     // gap between stacked slices
+const OTHER_BELOW = 0.03;          // departments under 3% on both sides are grouped as "Other"
+
+const DATA_PATH = "../data/q10_departments.csv";
+const CHART_ID = "department-ribbon-chart";
+const FOCUS = "Egyptian Art";
+const FOCUS_COLOR = "#1f9a78";   // highlighted department (set on the export page)
+const REST_COLOR = "#a39b90";    // every other department (set on the export page)
+
+// Shorter names so the labels fit beside the columns
+const SHORT = {
+  "Drawings and Prints": "Drawings & Prints",
+  "European Sculpture and Decorative Arts": "European Sculpture & Dec. Arts",
+  "Arts of Africa, Oceania, and the Americas": "Africa, Oceania & the Americas",
+  "Modern and Contemporary Art": "Modern & Contemporary Art",
+};
+
+const container = d3.select(`#${CHART_ID}`);
+const fmtPct = d3.format(".1%");
+const fmtNum = d3.format(",");
+
+const raw = await d3.csv(DATA_PATH, d3.autoType);
+const totalObjects = d3.sum(raw, d => d.objects);
+const totalOnView = d3.sum(raw, d => d.on_view);
+
+// Shares, with the small departments folded into one "Other departments" slice at the bottom
+let rows = raw.map(d => ({
+  name: d.department,
+  objects: d.objects,
+  onView: d.on_view,
+  collectionShare: d.objects / totalObjects,
+  onViewShare: d.on_view / totalOnView,
+}));
+const small = rows.filter(d => d.collectionShare < OTHER_BELOW && d.onViewShare < OTHER_BELOW && d.name !== FOCUS);
+rows = rows.filter(d => !small.includes(d)).sort((a, b) => b.collectionShare - a.collectionShare);
+if (small.length) {
+  const objects = d3.sum(small, d => d.objects), onView = d3.sum(small, d => d.onView);
+  rows.push({name: `Other departments (${small.length})`, objects, onView,
+    collectionShare: objects / totalObjects, onViewShare: onView / totalOnView, other: true});
+}
+
+const svg = container.append("svg").attr("viewBox", `0 0 ${width} ${height}`);
+
+// Hatch for the left (whole collection) column, one pattern per color
+const defs = svg.append("defs");
+function hatch(color) {
+  const id = `dept-hatch-${color.replace("#", "")}`;
+  if (!defs.select(`#${id}`).empty()) return `url(#${id})`;
+  const p = defs.append("pattern").attr("id", id).attr("patternUnits", "userSpaceOnUse")
+    .attr("width", 5).attr("height", 5).attr("patternTransform", "rotate(45)");
+  p.append("line").attr("x1", 0).attr("y1", 0).attr("x2", 0).attr("y2", 5)
+    .attr("stroke", color).attr("stroke-width", 1.4);
+  return `url(#${id})`;
+}
+
+const color = d => d.name === FOCUS ? FOCUS_COLOR : REST_COLOR;
+
+// Column titles
+function columnTitle(x, title, sub) {
+  svg.append("text").attr("x", x + colW / 2).attr("y", top - 34)
+    .attr("text-anchor", "middle").attr("font-size", 14).attr("font-weight", 600).attr("fill", INK).text(title);
+  svg.append("text").attr("x", x + colW / 2).attr("y", top - 18)
+    .attr("text-anchor", "middle").attr("font-size", 11).attr("fill", INK_2).text(sub);
+}
+columnTitle(xLeft, "Whole collection", `${fmtNum(totalObjects)} objects`);
+columnTitle(xRight, "On view", `${fmtNum(totalOnView)} objects`);
+
+// Stack the slices
+const scale = d3.scaleLinear([0, 1], [0, colH - GAP * (rows.length - 1)]);
+let yL = top, yR = top;
+for (const d of rows) {
+  d.l0 = yL; d.l1 = yL + scale(d.collectionShare); yL = d.l1 + GAP;
+  d.r0 = yR; d.r1 = yR + scale(d.onViewShare); yR = d.r1 + GAP;
+}
+
+// Ribbons (the focus ribbon drawn last, on top)
+const x0 = xLeft + colW, x1 = xRight, mid = (x0 + x1) / 2;
+const ribbonPath = d => `M${x0},${d.l0} C${mid},${d.l0} ${mid},${d.r0} ${x1},${d.r0} ` +
+  `L${x1},${d.r1} C${mid},${d.r1} ${mid},${d.l1} ${x0},${d.l1} Z`;
+svg.append("g").selectAll("path")
+  .data([...rows].sort((a, b) => (a.name === FOCUS) - (b.name === FOCUS)))
+  .join("path")
+    .attr("d", ribbonPath)
+    .attr("fill", color)
+    .attr("opacity", d => d.name === FOCUS ? 0.75 : 0.28);
+
+// Columns: hatched on the left (whole collection), solid on the right (on view)
+const columns = svg.append("g");
+for (const d of rows) {
+  const c = color(d);
+  const hL = Math.max(d.l1 - d.l0, 1), hR = Math.max(d.r1 - d.r0, 1);
+  columns.append("rect").attr("x", xLeft).attr("y", d.l0).attr("width", colW).attr("height", hL)
+    .attr("fill", hL > 2 ? hatch(c) : c).attr("stroke", hL > 2 ? c : "none").attr("stroke-width", 0.8);
+  columns.append("rect").attr("x", xRight).attr("y", d.r0).attr("width", colW).attr("height", hR)
+    .attr("fill", c);
+}
+
+// Spread labels apart so small slices don't overlap
+function spread(items, minGap = 14) {
+  items.sort((a, b) => a.y - b.y);
+  for (let pass = 0; pass < 80; pass++) {
+    for (let i = 1; i < items.length; i++) {
+      const overlap = minGap - (items[i].y - items[i - 1].y);
+      if (overlap > 0) { items[i].y += overlap / 2; items[i - 1].y -= overlap / 2; }
+    }
+  }
+  return items;
+}
+
+const name = d => SHORT[d.name] ?? d.name;
+const weight = d => d.name === FOCUS ? 700 : 400;
+const fill = d => d.name === FOCUS ? FOCUS_COLOR : INK;
+const labels = svg.append("g");
+
+const left = spread(rows.map(d => ({d, y: (d.l0 + d.l1) / 2})));
+labels.selectAll("text.left").data(left).join("text")
+  .attr("x", xLeft - 22).attr("y", p => p.y + 4).attr("text-anchor", "end")
+  .attr("font-size", 12).attr("font-weight", p => weight(p.d)).attr("fill", p => fill(p.d))
+  .text(p => `${name(p.d)}  ${fmtPct(p.d.collectionShare)}`);
+labels.selectAll("line.left").data(left).join("line")
+  .attr("x1", xLeft - 4).attr("y1", p => (p.d.l0 + p.d.l1) / 2)
+  .attr("x2", xLeft - 20).attr("y2", p => p.y).attr("stroke", GRAPHITE);
+
+const right = spread(rows.map(d => ({d, y: (d.r0 + d.r1) / 2})));
+labels.selectAll("text.right").data(right).join("text")
+  .attr("x", xRight + colW + 22).attr("y", p => p.y + 4)
+  .attr("font-size", 12).attr("font-weight", p => weight(p.d)).attr("fill", p => fill(p.d))
+  .text(p => `${fmtPct(p.d.onViewShare)}  ${name(p.d)}`);
+labels.selectAll("line.right").data(right).join("line")
+  .attr("x1", xRight + colW + 4).attr("y1", p => (p.d.r0 + p.d.r1) / 2)
+  .attr("x2", xRight + colW + 20).attr("y2", p => p.y).attr("stroke", GRAPHITE);

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Poster chart export | Buried Art</title>
+  <link rel="stylesheet" href="../src/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Dev-only tool: not linked from the site and not in vite.config.js build inputs. */
+    body { margin: 0; }
+    .exp {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 24px;
+      padding: 20px 24px 40px;
+      max-width: 1700px;
+      margin: 0 auto;
+      align-items: start;
+    }
+    .exp h1 { font-family: "Playfair Display", Georgia, serif; font-size: 1.8rem; margin: 0 0 4px; }
+    .exp-panel {
+      position: sticky; top: 16px;
+      background: var(--panel);
+      border: 1px solid #d8cfbf;
+      border-radius: 6px;
+      padding: 16px;
+      display: flex; flex-direction: column; gap: 12px;
+      font-size: 0.9rem;
+    }
+    .exp-panel label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; }
+    .exp-panel label.inline { flex-direction: row; align-items: center; gap: 8px; font-weight: 400; }
+    .exp-panel input[type=number], .exp-panel select { font: inherit; padding: 4px 6px; font-weight: 400; }
+    .exp-panel [hidden] { display: none !important; }
+    .exp-colors { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+    .exp-colors input[type=color] { width: 36px; height: 24px; padding: 0; border: 1px solid #ccc; }
+    .exp-colors button { font: inherit; font-size: 0.8rem; padding: 2px 8px; cursor: pointer; }
+    .exp-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .exp-buttons { display: flex; gap: 8px; }
+    .exp-buttons button { flex: 1; font: inherit; font-weight: 600; padding: 8px; cursor: pointer; }
+    .exp-hint { font-size: 0.78rem; color: var(--ink-2); margin: 0; font-weight: 400; }
+    .exp-readout { font-size: 0.82rem; line-height: 1.45; border-top: 1px solid #e3dccf; padding-top: 10px; }
+    .exp-readout b { font-weight: 700; }
+    .exp-warn { color: #b0341c; }
+    .exp-main { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+    .exp-section h2 { font-size: 1rem; margin: 0 0 8px; font-family: inherit; }
+    .exp-preview {
+      background-color: #fff;
+      background-image:
+        linear-gradient(45deg, #e8e8e8 25%, transparent 25%), linear-gradient(-45deg, #e8e8e8 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #e8e8e8 75%), linear-gradient(-45deg, transparent 75%, #e8e8e8 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+      border: 1px solid #d8cfbf;
+      padding: 16px;
+      display: flex; justify-content: center;
+    }
+    .exp-preview { overflow: auto; max-height: 85vh; justify-content: flex-start; }
+    .exp-preview img { display: block; outline: 1px dashed #999; flex: none; }
+    .exp-zoom { display: flex; align-items: center; gap: 20px; margin: 0 0 8px; font-size: 0.85rem; flex-wrap: wrap; }
+    .exp-zoom select { font: inherit; margin-left: 6px; }
+    .exp-sample { color: var(--ink); white-space: nowrap; font-family: "DM Sans", sans-serif; }
+    .exp-stage { background: var(--panel); border: 1px solid #d8cfbf; padding: 12px 16px; }
+    .exp-stage .chart-title, .exp-stage .question { display: none; }
+    .exp-stage .chart svg { min-width: 0; }
+    /* Export font: every chart is drawn (and measured) in DM Sans here */
+    .exp-stage, .exp-stage * { font-family: "DM Sans", sans-serif !important; }
+    .exp-status { font-size: 0.85rem; color: var(--ink-2); }
+  </style>
+</head>
+<body>
+  <div class="exp">
+    <aside class="exp-panel">
+      <div>
+        <h1>Poster export</h1>
+        <p class="exp-hint">Lays each chart out for its printed size so its text prints near the target point size.</p>
+      </div>
+
+      <label>Chart
+        <select id="chart"></select>
+      </label>
+      <label>Part
+        <select id="part"></select>
+      </label>
+
+      <div id="colorRow" class="exp-colors" hidden></div>
+      <label id="dotRow" hidden>Dot size (mm, center to center)
+        <input id="dotMm" type="number" min="0.3" max="5" step="0.05" value="0.8">
+        <span class="exp-hint">Ignored when a height is set: the dots are sized to fill it.</span>
+      </label>
+      <label id="topNRow" hidden>Top N (rows to show)
+        <input id="topN" type="number" min="1" max="15" step="1" value="15">
+      </label>
+
+      <div class="exp-row">
+        <label>Width (in)
+          <input id="width" type="number" min="1" max="36" step="0.25" value="10">
+        </label>
+        <label>Height (in)
+          <input id="height" type="number" min="1" max="24" step="0.25" placeholder="auto">
+        </label>
+      </div>
+      <p class="exp-hint" id="heightHint"></p>
+
+      <div class="exp-row">
+        <label>Text size (pt)
+          <input id="pt" type="number" min="8" max="72" step="1" value="18">
+        </label>
+        <label>PNG DPI
+          <input id="dpi" type="number" min="72" max="600" step="25" value="300">
+        </label>
+      </div>
+      <p class="exp-hint">The charts' 11px labels print at this size; the other text scales with them.</p>
+
+      <label>Background
+        <select id="bg">
+          <option value="none">None (transparent)</option>
+          <option value="#fef9e1">Paper (#fef9e1)</option>
+          <option value="#fffdf6">Panel (#fffdf6)</option>
+          <option value="#ffffff">White</option>
+        </select>
+      </label>
+      <label class="inline"><input id="hand" type="checkbox"> Hand-drawn (rough) style</label>
+
+      <div class="exp-buttons">
+        <button id="dlSvg">Download SVG</button>
+        <button id="dlPng">Download PNG</button>
+      </div>
+
+      <div class="exp-readout" id="readout"></div>
+    </aside>
+
+    <main class="exp-main">
+      <section class="exp-section">
+        <h2>Export preview <span class="exp-status" id="status"></span></h2>
+        <div class="exp-zoom">
+          <label>Preview scale
+            <select id="zoom">
+              <option value="0.25">25% of print size</option>
+              <option value="0.5" selected>50% of print size</option>
+              <option value="1">100% (print size on screen)</option>
+              <option value="fit">Fit to pane (hides text size)</option>
+            </select>
+          </label>
+          <span id="ptSample" class="exp-sample"></span>
+        </div>
+        <div class="exp-preview"><img id="preview" alt="Preview of the exported image"></div>
+      </section>
+      <section class="exp-section">
+        <h2>Live chart <span class="exp-status">(use the chart's own buttons to switch views; the export follows)</span></h2>
+        <div class="exp-stage" id="stage"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
+  <script type="module" src="../src/poster-export.js"></script>
+</body>
+</html>
