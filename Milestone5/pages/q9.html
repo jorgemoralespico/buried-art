@@ -20,18 +20,44 @@
     </nav>
   </header>
   <main>
-    <div id="q9-chart" class="chart"></div>
-    <section class="analysis">
+    <div class="view-tabs" role="tablist" aria-label="Charts on this page">
+      <button type="button" role="tab" id="tab-donors" aria-controls="donors">Donors</button>
+      <button type="button" role="tab" id="tab-share" aria-controls="share">Share of the collection</button>
+      <button type="button" role="tab" id="tab-burdick" aria-controls="burdick">The Burdick collection</button>
+    </div>
+    <div class="tab-panel" id="donors" role="tabpanel" aria-labelledby="tab-donors">
+      <div id="q9-chart" class="chart"></div>
+      <section class="analysis">
       <h2>Analysis</h2>
       <p>This chart shows how many objects each of the Met's 15 largest donors gave, and how many of those objects are on view. The painted part of each bar is on view and the hatched part is in storage. We took each donor's name from the "Gift of" or "Bequest of" part of the object's credit line. The second view groups every object in the collection by how the Met acquired it: as a gift, a bequest, a purchase with museum funds, or another or unstated way.</p>
-      <p>The largest gift is also the most buried. Jefferson R. Burdick gave 38,916 objects, 7.7% of the entire collection, almost all of them trading cards and other printed ephemera in Drawings and Prints. Exactly 1 of them is on view. The next two donors follow the same pattern, Dietrich von Bothmer gave 16,435 objects, all in Greek and Roman Art, with 112 on view (0.7%), and the Brooklyn Museum's costume collection added 8,139 objects, with 14 on view.</p>
+      <p>The largest gift is also the most buried. Jefferson R. Burdick's collection holds 39,213 objects, 7.8% of the entire collection, almost all of them trading cards and other printed ephemera in Drawings and Prints. Exactly 1 of them is on view. The total counts every credit line that names him: his gift of 38,916 objects, most of it accessioned in 1963, plus 297 objects from his bequest or bought with it. The next two donors follow the same pattern, Dietrich von Bothmer gave 16,435 objects, all in Greek and Roman Art, with 112 on view (0.7%), and the Brooklyn Museum's costume collection added 8,139 objects, with 14 on view.</p>
       <p>The donors whose gifts are on view gave smaller collections that match a gallery's story. Theodore M. Davis (74.0% on view) and Helen Miller Gould (66.8%) both gave Egyptian art, which connects to the Egyptian galleries in the <a href="q3.html">On view</a> chart. J. Pierpont Morgan's gift of 6,531 objects is 25.7% on view.</p>
       <p>Across the whole collection, gifts are the least displayed: 5.9% of the 254,293 gifts are on view, compared with 12.9% of objects bought with museum funds and 9.0% of bequests. Part of the purchase rate is the Egyptian galleries again, since 97% of the objects from the Met's own Egyptian excavations carry a Rogers Fund credit line (see <a href="q10.html">Egypt</a>). Together with the <a href="q5.html">Artists</a> page, this suggests that a donor's volume fills storage, while the galleries show what fits the museum's story.</p>
     </section>
+    </div>
+    <div class="tab-panel" id="share" role="tabpanel" aria-labelledby="tab-share">
+      <div id="q14-chart" class="chart"></div>
+      <section class="analysis">
+        <h2>Analysis</h2>
+        <p>This view ranks the largest donors by their share of all 502,913 objects in the data set. Burdick's 39,213 objects are 7.8% of the collection, 2.4 times as many as the next-largest donor, Dietrich von Bothmer (16,435 objects, 3.3%).</p>
+        <p>Gifts that large are rare. Of the 15,746 named donors, 8,016 gave a single object, and the median donor gave one. The largest gifts are also among the least displayed: Burdick has 1 object on view, and William Brewster and The United Piece Dye Works have none. The donors whose gifts are on view gave collections that fit an existing gallery: Helen Miller Gould (1,740 of 2,603 objects on view) and Theodore M. Davis (1,447 of 1,955) both gave mostly Egyptian art.</p>
+      </section>
+    </div>
+    <div class="tab-panel" id="burdick" role="tabpanel" aria-labelledby="tab-burdick">
+      <div id="q13-chart" class="chart"></div>
+      <section class="analysis">
+        <h2>Analysis</h2>
+        <p>Each dot is one of the 39,213 objects in the Burdick collection, colored by the company that made it. Most are cigarette and gum cards from the 1880s to the 1940s: W. Duke, Sons &amp; Co. alone made 5,616 of them, Kinney Brothers 4,255 and Allen &amp; Ginter 3,919. Another 12,328 come from smaller makers, and 4,994 have no maker recorded.</p>
+        <p>Exactly one dot is on view: <em>Tatooed Man</em>, a card from the Stars Exhibit Cards series (ca. 1920–30) in gallery 099. Trading cards are small works on paper that fade under light, so like the prints and photographs on the <em>Artists</em> page they rarely reach the galleries. Burdick's collection is the clearest case in our data of volume that stays in storage.</p>
+      </section>
+    </div>
   </main>
   <footer><span class="footer-left"><a href="../index.html">Back to overview</a></span><a class="footer-ai" href="ai-usage.html">AI Usage</a></footer>
   <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
   <script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
   <script type="module" src="../src/chart_q9.js"></script>
+  <script type="module" src="../src/chart_q14.js"></script>
+  <script type="module" src="../src/chart_q13.js"></script>
+  <script type="module" src="../src/tabs.js"></script>
 </body>
 </html>

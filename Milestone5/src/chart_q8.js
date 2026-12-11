@@ -3,7 +3,7 @@ import {textOn, PIGMENTS, roughRect, roughAxis} from "./paint.js";
 const MEDIUM_DATA_PATH = "../data/q8_medium.csv";
 const THEME_DATA_PATH = "../data/q8_theme.csv";
 const CHART_ID = "q8-chart";
-const TITLE = "Q8: Materials and selected themes over time";
+const TITLE = "Materials and selected themes over time";
 const QUESTION = "How have selected themes and artistic mediums changed across historical periods?";
 const orangeRamp = d3.piecewise(d3.interpolateLab, ["#f9e2bf", "#f6c682", "#f09a42", "#da6a20", "#9a3d0e"]);
 

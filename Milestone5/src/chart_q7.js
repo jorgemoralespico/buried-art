@@ -2,7 +2,7 @@ import {ramp, textOn, roughRect} from "./paint.js";
 
 const DATA_PATH = "../data/q7.csv";
 const CHART_ID = "q7-chart";
-const TITLE = "Q7: Display rate by size and material";
+const TITLE = "Display rate by size and material";
 const QUESTION = "How do object size and material relate to the likelihood that an object is on display?";
 
 const container = d3.select(`#${CHART_ID}`);

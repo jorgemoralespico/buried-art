@@ -19,7 +19,7 @@ const w = width - margin.left - margin.right;
 
 // Page text
 const CHART_ID = "q11-chart";
-const TITLE = "Q11: How Egyptian Art on view was acquired";
+const TITLE = "How Egyptian Art on view was acquired";
 const QUESTION = "How did the Egyptian objects on view come to the Met: its own excavations, other digs, purchases or donations?";
 
 const container = d3.select(`#${CHART_ID}`);

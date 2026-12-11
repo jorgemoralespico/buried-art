@@ -75,7 +75,7 @@ Each milestone's folder is kept as it was submitted. The commit links open the r
 | Milestone 2 | Nov 2 | [`b6079c5`](https://github.com/mariiaonokhina/met-buried-art/tree/b6079c5) | `Milestone2/` | [Milestone 2 Report](reports/Info%20Visualization%20Milestone%202%20Report%20-%20Google%20Docs.pdf) |
 | Milestone 3 | Nov 16 | [`b881512`](https://github.com/mariiaonokhina/met-buried-art/tree/b881512) | `Milestone3/` | [Milestone 3 Write-Up](reports/Milestone%203%20Info%20Visualization%20Write%20Up.pdf) |
 | Milestone 4 | Nov 30 | [`d00ae75`](https://github.com/mariiaonokhina/met-buried-art/tree/d00ae75) | `Milestone4/` | [Milestone 4 Report](reports/Buried%20Art_%20Milestone%20%234.pdf) |
-| Final | Dec 7 | `main` | `Milestone5/` | [Final Write-Up](reports/Buried_Art_Final_Write_Up.pdf) |
+| Final | Dec 10 | `main` | `Milestone5/` | [Final Write-Up](reports/Buried_Art__Final_Write-up%20final.pdf) · [Poster](reports/Buried_Art_Poster_FINAL.pdf) |
 
 ## Changes in the final milestone
 
@@ -124,7 +124,7 @@ Milestone2/             Milestone 2 submission; color/ holds the Q4 color pipeli
 Milestone3/             Milestone 3 submission (kept as submitted)
 Milestone4/             Milestone 4 submission (kept as submitted)
 Milestone5/             current website: pages/, src/ (one chart file per question), public/data/, scripts/, notes/ (story outline)
-reports/                project proposal and milestone reports (PDF)
+reports/                project proposal, milestone reports, final write-up and poster (PDF)
 ```
 
 ## AI use

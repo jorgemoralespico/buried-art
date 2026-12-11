@@ -4,7 +4,7 @@
   --ink: #221d18; 
   --ink-2: #5d554c; 
   --rule: #cfcac0;
-  --brush: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 60' preserveAspectRatio='none'><filter id='r'><feTurbulence type='fractalNoise' baseFrequency='0.02 0.5' numOctaves='3' seed='4'/><feDisplacementMap in='SourceGraphic' scale='12'/></filter><path filter='url(%23r)' fill='%23ff2e4d' d='M10 36C70 14 170 8 260 12S376 18 392 26C380 40 300 50 200 48S60 54 10 36Z'/></svg>");
+  --brush: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 60' preserveAspectRatio='none'><filter id='r'><feTurbulence type='fractalNoise' baseFrequency='0.02 0.5' numOctaves='3' seed='4'/><feDisplacementMap in='SourceGraphic' scale='12'/></filter><path filter='url(%23r)' fill='%23d0482c' d='M10 36C70 14 170 8 260 12S376 18 392 26C380 40 300 50 200 48S60 54 10 36Z'/></svg>");
   font-family: system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
   color: var(--ink);
   background: var(--paper) url("/textures/canvas-texture-recolor.jpg");
@@ -234,18 +234,6 @@ nav { align-items: flex-end; gap: 10px 22px; }
   nav > a:first-child { flex-basis: 100%; }   /* Overview on its own line on phones */
 }
 
-/* Overview list: question title first, its number small right after it */
-.question-list a {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-}
-.q-id {
-  font-size: 0.8rem;
-  letter-spacing: 0.04em;
-  color: var(--ink-2);
-}
-
 /* Q9: strip of example Burdick trading cards under the chart */
 .card-strip { margin-top: 32px; }
 .card-note { margin: 0 0 12px; color: var(--ink-2); }
@@ -457,22 +445,44 @@ main.story h1 {
 }
 ::selection { background: #e8c46a; color: var(--ink); }
 
-/* Q13: example Burdick cards, one per maker, keyed to the dot grid by color */
-.maker-cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
-  gap: 14px;
-  margin: 8px 0 20px;
+/* Page tabs (src/tabs.js): one tab per chart on the page, underlined like a book's index tabs */
+main { position: relative; }
+.view-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 36px;
+  margin: 0 0 32px;
+  border-bottom: 1px solid #c8951e;
 }
-.maker-card {
-  display: flex; flex-direction: column; gap: 4px;
-  color: inherit; text-decoration: none;
+.view-tabs button {
+  margin-bottom: -1px;
+  padding: 10px 2px 12px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  background: none;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--ink-2);
 }
-.maker-card img {
-  width: 100%; height: 140px; object-fit: contain; object-position: bottom;
-  border-bottom: 5px solid var(--maker-color);
-  padding-bottom: 4px;
+.view-tabs button:hover { background: none; color: var(--ink); border-color: #e8c46a; }
+.view-tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: #d0482c; }
+/* inactive panels stay laid out (so charts can measure text) but take no space and can't be seen */
+.tab-panel.inactive {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
 }
-.maker-card:hover img { opacity: 0.85; }
-.maker-card-label { font-size: 0.75rem; font-weight: 600; line-height: 1.25; }
-.maker-card-meta { font-size: 0.7rem; color: var(--ink-2); line-height: 1.25; }
+
+/* One page: row of excavated objects under the Egypt story */
+.find-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 8px 0 32px; }
+.find-row figure { margin: 0; display: grid; gap: 8px; align-content: start; }
+.find-row img { width: 100%; height: 220px; object-fit: contain; display: block; }
+.find-row figcaption { font-size: 0.85rem; color: var(--ink-2); line-height: 1.4; }
+.find-row figcaption strong { color: var(--ink); margin-right: 4px; }
+.find-row .find-credit { grid-column: 1 / -1; margin: 0; font-size: 0.75rem; color: var(--ink-2); }
+@media (max-width: 650px) { .find-row { grid-template-columns: 1fr; } }

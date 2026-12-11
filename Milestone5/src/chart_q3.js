@@ -18,7 +18,7 @@ const GAP = 2;             // gap between stacked slices
 
 // Page text
 const CHART_ID = "q3-chart";
-const TITLE = "Q3: In Collection vs On View";
+const TITLE = "In Collection vs On View";
 const QUESTION = "Does the Met disproportionately display certain regions or periods?";
 
 const container = d3.select(`#${CHART_ID}`);

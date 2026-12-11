@@ -20,18 +20,45 @@
     </nav>
   </header>
   <main>
-    <div id="q5-chart" class="chart"></div>
-    <section class="analysis">
+    <div class="view-tabs" role="tablist" aria-label="Charts on this page">
+      <button type="button" role="tab" id="tab-artists" aria-controls="artists">Artists</button>
+      <button type="button" role="tab" id="tab-publishers" aria-controls="publishers">Including publishers</button>
+      <button type="button" role="tab" id="tab-sources" aria-controls="sources">Where they came from</button>
+    </div>
+    <div class="tab-panel" id="artists" role="tabpanel" aria-labelledby="tab-artists">
+      <div id="q5-chart" class="chart"></div>
+      <section class="analysis">
       <h2>Analysis</h2>
       <p>This treemap shows how much of the Met's work is credited to each named artist. Each tile's area is the artist's number of objects, and its color is the department that holds the majority of their work. The buttons switch between objects on view and the whole collection, and an additional button displays the sum of all other artists in the collection for added context. We left out anonymous works and cultural attributions such as "Yoruba artist", and combined Louis C. Tiffany with his own studios, since most of their objects credit both. As in previous visualizations, "on view" means the object has a gallery number.</p>
       <p>From the chart, we can see that no artist dominates either view. In the whole collection, 285,859 artist credits are spread across 39,096 artists, and the top 50 hold 17.3%. On view, 9,261 credits are spread across 4,319 artists, and the top 50 hold 15.1%. The largest single artist in each is under 3%.</p>
       <p>The two top lists are very different. The collection is led by the photographer Walker Evans (7,601 objects). This makes sense, as Evans is one of the most influential photographers who documented life during the Great Depression. Other leaders in the collection are printmakers such as Thomas Rowlandson (2,956) and Jacques Callot (2,353), almost all in Drawings and Prints and Photographs. However, very little of this work is on view: 1 of Walker Evans's objects and none of Rowlandson's. It seems likely that lots of their work ended up at the Met, but only a small fraction is meaningful enough to display to visitors. About three-quarters of Evans's objects are negatives and transparencies from the Walker Evans Archive, alongside Polaroids, diaries and manuscripts. These are mostly research material rather than works made for display. Instead, what is On view is led by Edgar Degas (106), Louis C. Tiffany and his studios (92), and Nina de Garis Davies (60), whose copies of Egyptian tomb paintings are displayed in the Egyptian galleries, which as we have seen has a very strong presence in the museum. The on-view top 50 is drawn from many departments, especially the American Wing, European Sculpture and Decorative Arts, and Egyptian Art.</p>
-      <p>The department colors highlight why the collection's top artists stay in storage, the shown tiles are almost all Drawings and Prints or Photographs. Of the roughly 39,000 objects by the top 50 artists in the collection, 90% are prints (56%), photographs and negatives (24%), or drawings (11%), and only 103 are on view. Paper and photographs fade under light, so museums show them for a few months at a time and then <a href="https://harvardartmuseums.org/article/museum-speak-what-is-a-rotation" target="_blank" rel="noopener">rotate them back into storage</a>. A single snapshot of the galleries will always catch only a small part of this work. The <a href="highlights.html">Highlights</a> page shows the same pattern for the Met's most celebrated objects.</p>
+      <p>The department colors highlight why the collection's top artists stay in storage, the shown tiles are almost all Drawings and Prints or Photographs. Of the roughly 48,000 objects by the top 50 artists in the collection, 89% are prints (61%), photographs and negatives (20%), or drawings (9%), and only 218 are on view. Paper and photographs fade under light, so museums show them for a few months at a time and then <a href="https://harvardartmuseums.org/article/museum-speak-what-is-a-rotation" target="_blank" rel="noopener">rotate them back into storage</a>. A single snapshot of the galleries will always catch only a small part of this work. The <a href="highlights.html">Highlights</a> page shows the same pattern for the Met's most celebrated objects.</p>
     </section>
+    </div>
+    <div class="tab-panel" id="publishers" role="tabpanel" aria-labelledby="tab-publishers">
+      <div id="q5_modified-chart" class="chart" data-title="Composition by artist, publishers included"></div>
+      <section class="analysis">
+        <h2>Analysis</h2>
+        <p>This version of the treemap also counts publishers and manufacturers as makers. The main <em>Artists</em> tab counts only the people credited as the maker of an object (artist, engraver, photographer and so on), which leaves out the companies that published or manufactured it. With publishers included, 288,132 objects credit 39,493 names, and the top 20 hold 17.8% of them. Some counts are also a little higher here (Walker Evans has 7,836 instead of 7,601) because more kinds of credit are counted.</p>
+        <p>The top of the list changes a lot. Nine of the top 20 names are now companies rather than people: eight makers of tobacco and gum trading cards, such as W. Duke, Sons &amp; Co. (5,616 objects) and Kinney Brothers Tobacco Company (4,256), and the carriage builder Brewster &amp; Co. (3,572). Together the top 20 names account for 51,149 objects, and only 9 of them are on view. The <em>Where they came from</em> tab shows how these collections reached the Met.</p>
+      </section>
+    </div>
+    <div class="tab-panel" id="sources" role="tabpanel" aria-labelledby="tab-sources">
+      <div id="q12-chart" class="chart" data-title="Where the top artists' objects came from"></div>
+      <section class="analysis">
+        <h2>Analysis</h2>
+        <p>This chart splits each of the 20 most-credited names (publishers included) by how its objects reached the Met. Seven of them came entirely from one place: Jefferson R. Burdick's collection of trading cards. W. Duke, Sons &amp; Co. (5,616 objects), Kinney Brothers (4,255 of 4,256), Allen &amp; Ginter (3,919), Goodwin &amp; Company (2,762), American Tobacco Company (2,293), William S. Kimball &amp; Company (1,524) and Exhibit Supply Company (1,522) are all Burdick's, and none of their objects is on view.</p>
+        <p>Other large blocks also trace back to a single donor. William Brewster gave 3,565 of Brewster &amp; Co.'s carriage designs, Felicia Meyer Marsh gave 914 works by her husband Reginald Marsh, and Edwin De T. Bechtel gave hundreds of prints by Jacques Callot, Honoré Daumier and Paul Gavarni. The old masters of printmaking on the list, such as Thomas Rowlandson, Giovanni Battista Piranesi and Wenceslaus Hollar, were mostly bought with museum funds instead (2,652 of Rowlandson's 2,727 objects). Most of Walker Evans's objects carry the credit line "Walker Evans Archive," with no gift or purchase named.</p>
+        <p>Across all 20 names, 9 objects are on view. The names that dominate the collection got there through a few very large acquisitions, not through what curators chose to show.</p>
+      </section>
+    </div>
   </main>
   <footer><span class="footer-left"><a href="../index.html">Back to overview</a></span><a class="footer-ai" href="ai-usage.html">AI Usage</a></footer>
   <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
   <script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
   <script type="module" src="../src/chart_q5.js"></script>
+  <script type="module" src="../src/chart_q5_modified.js"></script>
+  <script type="module" src="../src/chart_q12.js"></script>
+  <script type="module" src="../src/tabs.js"></script>
 </body>
 </html>

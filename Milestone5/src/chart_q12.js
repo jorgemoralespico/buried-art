@@ -13,7 +13,7 @@ const width = 900;
 
 // Page text
 const CHART_ID = "q12-chart";
-const TITLE = "Q12: The Burdick collection";
+const TITLE = "The Burdick collection";
 const QUESTION = "Where did the artists with huge collections but almost nothing on view come from?";
 
 const container = d3.select(`#${CHART_ID}`);

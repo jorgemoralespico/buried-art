@@ -17,7 +17,7 @@ const h = height - margin.top - margin.bottom;
 
 // Page text
 const CHART_ID = "q4-chart"; 
-const TITLE = "Q4: Color of Displayed Paintings";
+const TITLE = "Color of Displayed Paintings";
 const QUESTION = "Do the European paintings on view look different from those not on view?";
 
 const container = d3.select(`#${CHART_ID}`);
