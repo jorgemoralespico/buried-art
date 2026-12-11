@@ -4,6 +4,8 @@ Final project for NYU CS-GY 6313 (Information Visualization), Fall 2026, by Team
 
 The Metropolitan Museum of Art holds far more objects than it can show at once. This project uses the Met's Open Access data to explore what is in the collection, what reaches the galleries, and how region, time, artist, material and subject shape what visitors see.
 
+**Live site:** https://met-buried-art.netlify.app/
+
 ## Requirements
 
 - Python 3 with the packages in `requirements.txt`
@@ -15,7 +17,7 @@ The Metropolitan Museum of Art holds far more objects than it can show at once. 
 |---|---|---|---|
 | `MetObjects_raw.csv` (~325 MB, 502,913 objects) | The Met's [Open Access CSV](https://github.com/metmuseum/openaccess). Our copy, downloaded November 2026, is in this [Google Drive folder](https://drive.google.com/drive/folders/1aOx02l4NyH0qeYMKguOWbP4XZtki5pGU). | The data is public domain (CC0). Our Drive copy is shared with NYU accounts only. The file is too large for GitHub, so it is not committed. | Download into `data/raw/` |
 | `population.csv` | Our World in Data, [Population, 10,000 BCE to 2023](https://ourworldindata.org/grapher/population) | CC BY | Already included in `data/raw/` |
-| Met Collection API | [metmuseum.github.io](https://metmuseum.github.io/) | Public, no key needed. The Met asks for at most 80 requests per second. | Used only by the on-view check in `notebooks/Q1_Q4_Tables.ipynb`, the Q4 color pipeline and `src/burdick_cards.py`. Painting and card images are public domain and are linked, not stored. |
+| Met Collection API | [metmuseum.github.io](https://metmuseum.github.io/) | Public, no key needed. The Met asks for at most 80 requests per second. | Used only by the on-view check in `notebooks/Q1_Q4_Tables.ipynb`, the Q4 color pipeline, `src/burdick_cards.py`, and `src/download_burdick_images.py`. Images are public domain. Painting and Q9 card images are linked; a small set of Burdick and Egypt examples is stored in Milestone5/public/images/. |
 
 The Met updates its Open Access file regularly, so a newer download will give slightly different counts.
 
@@ -60,10 +62,14 @@ Intermediate files go to `data/clean/` and `data/processed/`, which are not comm
 | `q7.csv`, `q8_medium.csv`, `q8_theme.csv` | `Milestone5/scripts/prepare-q7.js`, `prepare-q8.js` |
 | `paintings_color.json` | `Milestone2/color/extract_colors.py` |
 | `q9_burdick_cards.json` | `src/burdick_cards.py` |
+| `q5_artists_credited.csv` | `Milestone5/scripts/prepare-q5.js` |
+| `q11_acquisition.csv`, `q11_mma_seasons.csv` | `Milestone5/scripts/prepare-q11.js` |
+| `q12_top_artists.csv`, `q12_top_donors.csv`, `q12_burdick_makers.csv`, `q12_burdick_on_view.csv`, `q12_donor_stats.json` | `Milestone5/scripts/prepare-q12.js` |
+| `q12_burdick_examples.json` | `Milestone5/scripts/prepare-q12-examples.js` |
 
 The Q4 color measurements are not rebuilt by `run_pipeline.sh`, because doing so downloads about 1,900 painting images from the Met API. To rebuild them, run `python Milestone2/color/extract_colors.py` from the repo root. Images are cached in `color/cache/`, so later runs are fast.
 
-The example cards under the Q9 chart are not rebuilt by `run_pipeline.sh` either, because `src/burdick_cards.py` asks the Met API for each card's image link. To rebuild them, run `python src/burdick_cards.py` from the repo root after cleaning the data. The page only links to the Met's images; none are stored in the repo.
+The example cards under the Q9 chart are not rebuilt by `run_pipeline.sh` either, because `src/burdick_cards.py` asks the Met API for each card's image link. To rebuild them, run `python src/burdick_cards.py` from the repo root after cleaning the data. The page only links to the Met's images.
 
 ## Milestones
 
@@ -75,7 +81,7 @@ Each milestone's folder is kept as it was submitted. The commit links open the r
 | Milestone 2 | Nov 2 | [`b6079c5`](https://github.com/mariiaonokhina/met-buried-art/tree/b6079c5) | `Milestone2/` | [Milestone 2 Report](reports/Info%20Visualization%20Milestone%202%20Report%20-%20Google%20Docs.pdf) |
 | Milestone 3 | Nov 16 | [`b881512`](https://github.com/mariiaonokhina/met-buried-art/tree/b881512) | `Milestone3/` | [Milestone 3 Write-Up](reports/Milestone%203%20Info%20Visualization%20Write%20Up.pdf) |
 | Milestone 4 | Nov 30 | [`d00ae75`](https://github.com/mariiaonokhina/met-buried-art/tree/d00ae75) | `Milestone4/` | [Milestone 4 Report](reports/Buried%20Art_%20Milestone%20%234.pdf) |
-| Final | Dec 10 | `main` | `Milestone5/` | [Final Write-Up](reports/Buried_Art__Final_Write-up%20final.pdf) · [Poster](reports/Buried_Art_Poster_FINAL.pdf) |
+| Final | Dec 10 | `main` | `Milestone5/` | [Final Write-Up](reports/Buried_Art__Final_Write-up_final_update.pdf) · [Poster](reports/Buried_Art_Poster_FINAL.pdf) |
 
 ## Changes in the final milestone
 
@@ -84,11 +90,15 @@ New questions and pages
   - Q10: every department's display rate, and the Egyptian collection split by where it was excavated
   - Highlights: how many of the objects the Met flags as highlights are on view, by department
   - Q7: an "Only Egyptian Art" option on the second heatmap
+  - Q11–Q14 and a second view of Q5, added as tabs on the Egypt, Artists and Donors pages: how the Egyptian objects on view were acquired, the top artists with publishers included and by acquisition source, the largest donors by share of the collection, and the whole Burdick collection
+  - One Page Version: the whole story on a single page, with the Egyptian expeditions and Burdick sections
 
 Redesigns
   - Q3: redrawn from a slope graph to ribbons
   - Navigation: questions grouped, with topic names instead of question numbers
   - Overview: a new introduction and summary of findings
+  - Burdick's total now counts every credit line that names him (39,213 objects), the same rule in every chart
+  - Question numbers removed from chart titles, a lighter hand-drawn style
 
 Milestone 4 feedback
   - Q1 and Q10 now explain and cite where the Egypt findings come from
@@ -134,9 +144,10 @@ We used generative AI (Claude and ChatGPT) during this project for troubleshooti
 - Claude Opus 5.5 was used to help create the region derivation and cleaning code (`src/derive.py`, `src/regions.py`, and fixes to `src/clean.py`) and the painting color pipeline (`Milestone2/color/extract_colors.py`).
 - ChatGPT 6.2 Sol was used by Mariia to assist with sketching and debugging visualization code in Python for Q5-Q8, accounting for approximately 15% of the code. It helped us prototype data transformations and give more focus to semantic meaning and design. We then selected the final visualizations for Milestone 2 and wrote the initial analysis.
 - ChatGPT 6.2 Sol was used by Mariia to generate about 40% of the initial JavaScript code for Q7 and Q8 (`prepare-q7.js` and `prepare-q8.js`), which process the full dataset locally, organize the objects into categories, and generate smaller CSV files for the D3 charts so the website does not load the full dataset directly in the browser. Most of the JavaScript was a direct translation of Python code written earlier, so ChatGPT was used to quickly draft code for later customization. All generated lines were manually revised.
-- ChatGPT 6.2 Sol was used by Mariia to generate approximately 20% of the initial code for the multipage website after all of the charts had been completed for Milestone 3. ChatGPT helped us structure the website and insert the visualizations, allowing us to focus more on the charts. Later on, Claude Opus 5.5 restructured the page navigation and created hirarchical structure to the pages. The team reviewed and revised the generated code and integrated the analysis and AI Usage Disclosure.
+- ChatGPT 6.2 Sol was used by Mariia to generate approximately 20% of the initial code for the multipage website after all of the charts had been completed for Milestone 3. ChatGPT helped us structure the website and insert the visualizations, allowing us to focus more on the charts. Later on, Claude Opus 5.5 restructured the page navigation and created hierarchical structure to the pages. The team reviewed and revised the generated code and integrated the analysis and AI Usage Disclosure.
 - ChatGPT 6.2 Sol was used by Mariia to debug charts that stopped appearing after they were moved into the `Milestone3` folder. ChatGPT identified a path mismatch, and a team member fixed and tested the paths.
 - Claude Opus 5.5 was used to mock up different styling options and troubleshoot the implementation of [Rough.js](https://roughjs.com/) when it was not rendering properly.
 - Claude was used when putting together the `story.md` outline to write and run quick exploratory queries. These were brief checks like "# of acquisitions with MMA excavation" or "% of Burdick acquisitions on display". These were high-level checks used to scan for characters and stories and find interesting candidates, before we write more robust and detailed scripts and visualizations to dive deeper into these stories.
-- Claude Opus 5.5 drafted the data scripts for the Milestone 5 additions (`src/acquisitions.py`, `src/highlights.py`, `src/burdick_cards.py`), and the visualizations for them (Q7 addition, Q9, Q10). We reviewed and tested every change before committing it. It also checked the numbers in our analysis text against the data, aided in research for context additions Q10, and carried out a review for typos and inconsistencies throughout our project.
+- Claude Opus 5.5 drafted the data scripts for the Milestone 5 additions (src/acquisitions.py, src/highlights.py, src/burdick cards.py)/. It also built the tabs that add
+Q11–Q14 to the site. We reviewed and tested every change before committing it. It also checked the numbers in our analysis text against the data, aided in research for context additions Q10, and carried out a review for typos and inconsistencies throughout our project.
 - Claude Haiku 5.5 was used by Mariia for brainstorming 20 ideas of what styling changes to make to the website to enhance its look and feel. 8 of the suggestions were implemented in Milestone 5. Used Claude Haiku 5.5 to implement 2 of those changes (the drop cap letter in the “Overview” page, as well as the brushstrokes in title and navigation). The rest of the changes were made manually.
