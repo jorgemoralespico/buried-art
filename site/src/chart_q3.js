@@ -152,7 +152,7 @@ function columnTitle(x, title, sub) {
     .text(sub);
 }
 columnTitle(xLeft, "Whole collection", "502,913 objects");
-columnTitle(xRight, "On view", "44,833 objects");
+columnTitle(xRight, "On view", "44,805 objects");
 
 const ribbonLayer = svg.append("g");
 const columnLayer = svg.append("g");

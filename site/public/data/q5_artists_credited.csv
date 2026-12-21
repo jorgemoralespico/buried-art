@@ -370,7 +370,6 @@ artist,department,in_collection,on_view
 "Petrus Christus","European Paintings",5,5
 "Nicolás Enríquez","The American Wing",5,5
 "Condorhuasi-Alamito artist(s)","Arts of Africa, Oceania, and the Americas",5,5
-"Alekseĭ Kruchenykh","The Libraries",5,5
 "Madame Grès (Germaine Émilie Krebs)","Costume Institute",326,4
 "Etienne Delaune","Drawings and Prints",277,4
 "Kubo Shunman","Asian Art",210,4
@@ -528,8 +527,6 @@ artist,department,in_collection,on_view
 "Harry Powell","European Sculpture and Decorative Arts",4,4
 "Zizipho Poswa","Modern and Contemporary Art",4,4
 "Ponte","Costume Institute",4,4
-"Kirill Zdanevich","The Libraries",4,4
-"Igorʹ Terentʹev","The Libraries",4,4
 "Honoré Daumier","Drawings and Prints",1803,3
 "William Hogarth","Drawings and Prints",462,3
 "Alexander Jackson Davis","Drawings and Prints",267,3
@@ -1077,7 +1074,6 @@ artist,department,in_collection,on_view
 "Charles Wheatstone","Musical Instruments",4,2
 "Joachim Tielke","Musical Instruments",4,2
 "Sen Sōtan","Asian Art",4,2
-"Ilia Zdanevich [Iliazd]","The Libraries",4,2
 "Gustave Herter","The American Wing",3,2
 "Joseph Leddel Sr.","The American Wing",3,2
 "Jurian Blanck Jr.","The American Wing",3,2
@@ -1461,8 +1457,6 @@ artist,department,in_collection,on_view
 "Justin Dougan-LeBlanc","Costume Institute",2,2
 "Peter Jensen","Costume Institute",2,2
 "Seiroku Noma","The Libraries",2,2
-"Irakli Gamrekeli","The Libraries",2,2
-"David Kakabadze","The Libraries",2,2
 "Walker Evans","Photographs",7836,1
 "Jean Le Pautre","Drawings and Prints",1437,1
 "Wenceslaus Hollar","Drawings and Prints",1294,1
@@ -2640,7 +2634,6 @@ artist,department,in_collection,on_view
 "Johann Martin Bückle","European Sculpture and Decorative Arts",2,1
 "Grover Rad","Costume Institute",2,1
 "Laura Wheeler Waring","Modern and Contemporary Art",2,1
-"Vladimir Mayakovsky (1894-1930)","The Libraries",2,1
 "Willem van den Berg","Modern and Contemporary Art",2,1
 "Dirk Hidde Nijland","Drawings and Prints",2,1
 "Hisi Studio","Costume Institute",2,1
@@ -4293,13 +4286,6 @@ artist,department,in_collection,on_view
 "Barthélemy Aneau","The Libraries",1,1
 "Thomas Bartholin","The Libraries",1,1
 "Hannah Pharo","The American Wing",1,1
-"Sergeĭ Aleksandrovich Esenin","The Libraries",1,1
-"Sergi︠e︡ĭ Rafalovich","The Libraries",1,1
-"Sandro Euli","The Libraries",1,1
-"Feniks (Firm)","The Libraries",1,1
-"Sarkʻartʻvelos proletarul mceraltʻa asocʻiacʻiis","The Libraries",1,1
-"I︠U︡rīĭ Degen","The Libraries",1,1
-"Nikoloz C̆ac̆ava","The Libraries",1,1
 "W. Duke, Sons & Co.","Drawings and Prints",5616,0
 "Kinney Brothers Tobacco Company","Drawings and Prints",4256,0
 "Allen & Ginter","Drawings and Prints",3919,0
@@ -9672,6 +9658,7 @@ artist,department,in_collection,on_view
 "Heshiki Kenshichi","Photographs",5,0
 "Julio Prieto Posadas","Drawings and Prints",5,0
 "Frederick H. Holloway","Drawings and Prints",5,0
+"Alekseĭ Kruchenykh","The Libraries",5,0
 "Humberto Frangella","Drawings and Prints",5,0
 "Keith Shaw Williams","Drawings and Prints",5,0
 "Antonio Canet Hernández","Drawings and Prints",5,0
@@ -11022,7 +11009,10 @@ artist,department,in_collection,on_view
 "Reynold Henry Weidenaar","Drawings and Prints",4,0
 "Harry Wickey","Drawings and Prints",4,0
 "Charlotte Hodes","Drawings and Prints",4,0
+"Kirill Zdanevich","The Libraries",4,0
+"Ilia Zdanevich [Iliazd]","The Libraries",4,0
 "Mario Agostinelli","Drawings and Prints",4,0
+"Igorʹ Terentʹev","The Libraries",4,0
 "Charles Laborde","Drawings and Prints",4,0
 "Roland Cabot","Drawings and Prints",4,0
 "Paulus Zaunberger","Drawings and Prints",4,0
@@ -18194,6 +18184,7 @@ artist,department,in_collection,on_view
 "Ildefonso Mompié","Drawings and Prints",2,0
 "Ann Treer","Photographs",2,0
 "Benjamin Vulliamy","European Sculpture and Decorative Arts",2,0
+"Vladimir Mayakovsky (1894-1930)","The Libraries",2,0
 "Karel Teige","The Libraries",2,0
 "Asiki ""Ask"" Mdoka","Arts of Africa, Oceania, and the Americas",2,0
 "Richard Harden","Drawings and Prints",2,0
@@ -18377,6 +18368,8 @@ artist,department,in_collection,on_view
 "Júlio Senna","Drawings and Prints",2,0
 "Alison Rossiter","Photographs",2,0
 "Percy Lau","Drawings and Prints",2,0
+"Irakli Gamrekeli","The Libraries",2,0
+"David Kakabadze","The Libraries",2,0
 "Pachelo","Drawings and Prints",2,0
 "Edition Hansjörg Mayer","The Libraries",2,0
 "Héctor Cáceres","Drawings and Prints",2,0
@@ -39430,9 +39423,16 @@ artist,department,in_collection,on_view
 "Ulfert Wilke","Drawings and Prints",1,0
 "Eugen Schönebeck","Modern and Contemporary Art",1,0
 "Camilo Blas","Drawings and Prints",1,0
+"Sergeĭ Aleksandrovich Esenin","The Libraries",1,0
 "Vasiliĭ Katani︠a︡n","The Libraries",1,0
 "J. Bonelli","Drawings and Prints",1,0
+"Sergi︠e︡ĭ Rafalovich","The Libraries",1,0
 "Marco Ospina Restrepo","Drawings and Prints",1,0
+"Sandro Euli","The Libraries",1,0
+"Feniks (Firm)","The Libraries",1,0
+"Sarkʻartʻvelos proletarul mceraltʻa asocʻiacʻiis","The Libraries",1,0
+"I︠U︡rīĭ Degen","The Libraries",1,0
+"Nikoloz C̆ac̆ava","The Libraries",1,0
 "Karlo Kalaże","The Libraries",1,0
 "Grigol Cʻecʻxlaże","The Libraries",1,0
 "Konstantine Gamsaxurdia","The Libraries",1,0

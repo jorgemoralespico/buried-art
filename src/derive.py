@@ -34,9 +34,12 @@ def load_met(path):
     return pd.read_csv(path, dtype=str, usecols=usecols, low_memory=False, encoding="utf-8-sig")
 
 
-# On view
+# On view (exclude non-gallery research spaces like Watson Library)
+NON_GALLERY_LOCATIONS = {"watson library"}
+
 def add_on_view(df):
-    df["on_view"] = is_filled(df["Gallery Number"])
+    gallery = df["Gallery Number"].astype("string").str.replace("|", "", regex=False).str.strip()
+    df["on_view"] = is_filled(df["Gallery Number"]) & ~gallery.str.lower().isin(NON_GALLERY_LOCATIONS)
     df["is_highlight"] = df["Is Highlight"].eq("True")
     return df
 

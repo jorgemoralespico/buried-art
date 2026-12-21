@@ -83,8 +83,8 @@ size,material,scope,onView,objects,percent
 "10-25","Metal","All departments",2361,13491,17.500555926173003
 "10-25","Metal","Without Egyptian Art",2006,13067,15.351649192622638
 "10-25","Metal","Only Egyptian Art",355,424,83.72641509433963
-"10-25","No medium listed","All departments",24,1062,2.2598870056497176
-"10-25","No medium listed","Without Egyptian Art",24,1062,2.2598870056497176
+"10-25","No medium listed","All departments",1,1062,0.09416195856873823
+"10-25","No medium listed","Without Egyptian Art",1,1062,0.09416195856873823
 "10-25","No medium listed","Only Egyptian Art",0,0,0
 "10-25","Other","All departments",697,7993,8.720130113849619
 "10-25","Other","Without Egyptian Art",363,7501,4.83935475269964
@@ -119,8 +119,8 @@ size,material,scope,onView,objects,percent
 "25-50","Metal","All departments",1439,7714,18.654394607207674
 "25-50","Metal","Without Egyptian Art",1363,7618,17.89183512733001
 "25-50","Metal","Only Egyptian Art",76,96,79.16666666666666
-"25-50","No medium listed","All departments",11,1092,1.0073260073260073
-"25-50","No medium listed","Without Egyptian Art",11,1092,1.0073260073260073
+"25-50","No medium listed","All departments",7,1092,0.641025641025641
+"25-50","No medium listed","Without Egyptian Art",7,1092,0.641025641025641
 "25-50","No medium listed","Only Egyptian Art",0,0,0
 "25-50","Other","All departments",400,7822,5.113781641523907
 "25-50","Other","Without Egyptian Art",267,7626,3.5011801730920533
@@ -239,8 +239,8 @@ size,material,scope,onView,objects,percent
 "No size","Photograph","All departments",0,11485,0
 "No size","Photograph","Without Egyptian Art",0,11485,0
 "No size","Photograph","Only Egyptian Art",0,0,0
-"No size","Print","All departments",5,4547,0.10996261271167802
-"No size","Print","Without Egyptian Art",5,4547,0.10996261271167802
+"No size","Print","All departments",4,4547,0.08797009016934242
+"No size","Print","Without Egyptian Art",4,4547,0.08797009016934242
 "No size","Print","Only Egyptian Art",0,0,0
 "No size","Stone","All departments",1303,3072,42.41536458333333
 "No size","Stone","Without Egyptian Art",52,1373,3.7873270211216314

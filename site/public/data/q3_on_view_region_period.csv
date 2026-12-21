@@ -16,11 +16,11 @@ Europe,1300–1500,5688,1218,0.214
 Europe,1500–1700,54425,2253,0.041
 Europe,1700–1800,44347,2241,0.051
 Europe,1800–1900,61084,1411,0.023
-Europe,1900–present,30020,463,0.015
+Europe,1900–present,30020,439,0.015
 Europe,1–500,4524,1602,0.354
 Europe,500–1000,1315,334,0.254
 Europe,Before 1000 BCE,2653,637,0.24
-Europe,Unknown,307,15,0.049
+Europe,Unknown,307,12,0.039
 Latin America & Caribbean,1000–1 BCE,894,74,0.083
 Latin America & Caribbean,1000–1300,1131,122,0.108
 Latin America & Caribbean,1300–1500,1367,132,0.097
@@ -48,7 +48,7 @@ North America,1000–1300,105,3,0.029
 North America,1300–1500,41,0,0.0
 North America,1500–1700,148,59,0.399
 North America,1700–1800,2953,483,0.164
-North America,1800–1900,50096,1483,0.03
+North America,1800–1900,50096,1482,0.03
 North America,1900–present,70685,799,0.011
 North America,1–500,32,4,0.125
 North America,500–1000,24,1,0.042

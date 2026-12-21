@@ -55,7 +55,6 @@ Georges Jacob,European Sculpture and Decorative Arts,24,16
 "Yinongwut, Sunggwei Wanyi","Arts of Africa, Oceania, and the Americas",21,16
 Jacques Neilson,European Sculpture and Decorative Arts,20,16
 Jacques-Antoine Dassier,European Sculpture and Decorative Arts,18,16
-Kirill Zdanevich,The Libraries,17,16
 Hugh R. Hopgood,Egyptian Art,44,15
 Reinhold Vasters,European Sculpture and Decorative Arts,36,15
 Louis Henry Sullivan,The American Wing,29,15
@@ -430,7 +429,6 @@ Jacob Boelen,The American Wing,7,4
 Christian Wiltberger,The American Wing,7,4
 Joseph Nees,European Sculpture and Decorative Arts,7,4
 D. Phyfe & Son,The American Wing,6,4
-Ilia Zdanevich [Iliazd],The Libraries,6,4
 Rafael Contreras,Islamic Art,6,4
 Saotome Ietada,Arms and Armor,6,4
 Wenzel Neu,European Sculpture and Decorative Arts,6,4
@@ -688,7 +686,6 @@ Fred H. Robertson,The American Wing,3,3
 Gilles Michel Louis Moutier-Le Page,Arms and Armor,3,3
 Jay Bereck,Musical Instruments,3,3
 Jean Cour (or Court),Robert Lehman Collection,3,3
-Lado Gudiashvili,The Libraries,3,3
 Michaela Stark,Costume Institute,3,3
 Nadia Pinkney,Costume Institute,3,3
 Nicolas François Foulon,European Sculpture and Decorative Arts,3,3
@@ -790,7 +787,6 @@ Benjamin West,Drawings and Prints,45,2
 Charles Marville,Photographs,44,2
 Glenn Martens,Costume Institute,40,2
 Francesco Francia,Drawings and Prints,40,2
-Natalia Goncharova,Drawings and Prints,40,2
 Sébastien Bourdon,Drawings and Prints,39,2
 Wang Gai,Asian Art,39,2
 Caravaggio (Michelangelo Merisi),Drawings and Prints,38,2
@@ -1035,7 +1031,6 @@ Emanuel Drentwett,European Sculpture and Decorative Arts,4,2
 Esaias Busch III,European Sculpture and Decorative Arts,4,2
 Frank Henderson,"Arts of Africa, Oceania, and the Americas",4,2
 G.L. Barberi,European Sculpture and Decorative Arts,4,2
-Irakli Gamrekeli,The Libraries,4,2
 Johann Christian Sick,European Sculpture and Decorative Arts,4,2
 Johann Gottfried Hänisch the Elder,Arms and Armor,4,2
 Knudsen Group,Greek and Roman Art,4,2
@@ -1212,7 +1207,6 @@ Abraham Warnberger III,European Sculpture and Decorative Arts,2,2
 Abu Zayd al-Kashani,Islamic Art,2,2
 Adolph Taunay,The American Wing,2,2
 Agnes Marie Rhead,The American Wing,2,2
-Alek'sandr Bazhbeuk-Melik'yan,The Libraries,2,2
 Ambrogio de Osma,Arms and Armor,2,2
 Arnold of Nijmegen,European Sculpture and Decorative Arts,2,2
 "Bamana Initiate, Komo association","Arts of Africa, Oceania, and the Americas",2,2
@@ -1228,8 +1222,6 @@ Chief Chinasapitch,"Arts of Africa, Oceania, and the Americas",2,2
 Conn Musical Instrument Co.,Musical Instruments,2,2
 Conrad Mumbouer,The American Wing,2,2
 Courtois père,Musical Instruments,2,2
-David Kakabadze,The Libraries,2,2
-Dmitriĭ Petrovich Gordeev,The Libraries,2,2
 Dominique Daguerre,European Sculpture and Decorative Arts,2,2
 Edward Lownes,The American Wing,2,2
 Elias Becker,Arms and Armor,2,2
@@ -1260,7 +1252,6 @@ Hieronymus Borstorffer,Arms and Armor,2,2
 Hood and Tobey,The American Wing,2,2
 House of Dufour,European Sculpture and Decorative Arts,2,2
 I T,European Sculpture and Decorative Arts,2,2
-Igor' Terent'ev,The Libraries,2,2
 Isaac Platt,The American Wing,2,2
 "Italian, Neapolitan Follower of Giotto",Robert Lehman Collection,2,2
 J. Eberly and Company,The American Wing,2,2
@@ -1308,7 +1299,6 @@ Messenger Company,The American Wing,2,2
 Metope Painter,Greek and Roman Art,2,2
 Metropolitan Painter,"Arts of Africa, Oceania, and the Americas",2,2
 Michael Wissmar,European Sculpture and Decorative Arts,2,2
-Mikhail Gotsiridze,The Libraries,2,2
 Muramasa,Arms and Armor,2,2
 Nicholas Petit (Petit l'aîne),European Sculpture and Decorative Arts,2,2
 Nicholas Vallin,European Sculpture and Decorative Arts,2,2
@@ -1799,7 +1789,6 @@ Girolamo Campagna,European Sculpture and Decorative Arts,10,1
 Antonio Pollaiuolo,Drawings and Prints,10,1
 William Rimmer,The American Wing,10,1
 Tarquinia Painter,Greek and Roman Art,10,1
-Alexander Rodchenko,Photographs,10,1
 Abraham Blooteling,Drawings and Prints,10,1
 Girolamo da Treviso,Drawings and Prints,10,1
 Norman Bel Geddes,Modern and Contemporary Art,10,1
@@ -3064,7 +3053,6 @@ INK or IVK,The American Wing,1,1
 IW,Arms and Armor,1,1
 Ida Goldstein,The American Wing,1,1
 Ignaz Lorenz,Musical Instruments,1,1
-Igorʹ Terentʹev,The Libraries,1,1
 Ilma Ugiobari (Ajikumé),"Arts of Africa, Oceania, and the Americas",1,1
 Imme van der Haak,Costume Institute,1,1
 Intan,Asian Art,1,1
@@ -3571,7 +3559,6 @@ Tsuji Kakō,Asian Art,1,1
 Tyrol,Robert Lehman Collection,1,1
 Urla Group,Greek and Roman Art,1,1
 V. Blanck,European Sculpture and Decorative Arts,1,1
-V. Tsilosani,The Libraries,1,1
 Vega Company,Musical Instruments,1,1
 Victor Barbizet,European Sculpture and Decorative Arts,1,1
 Villeroy,European Sculpture and Decorative Arts,1,1
@@ -5112,6 +5099,7 @@ Giovanni Girolamo Frezza,Drawings and Prints,40,0
 Jacques Doucet,Costume Institute,40,0
 Cesare Fantetti,Drawings and Prints,40,0
 Moritz Fürst,The American Wing,40,0
+Natalia Goncharova,Drawings and Prints,40,0
 Giovanni Battista Galestruzzi,Drawings and Prints,40,0
 Anne Klein,Costume Institute,40,0
 George Elbert Burr,Drawings and Prints,39,0
@@ -6107,6 +6095,7 @@ Job & John Jackson,The American Wing,17,0
 John Constantine Stanley,Photographs,17,0
 Jules Dagneau,Drawings and Prints,17,0
 Julius John Pommer,Drawings and Prints,17,0
+Kirill Zdanevich,The Libraries,17,0
 Lithographie J. Rigo & Cie,Drawings and Prints,17,0
 Liu Yiwen,Asian Art,17,0
 Louis Breslow,Drawings and Prints,17,0
@@ -7330,6 +7319,7 @@ Thomas Chambars,Drawings and Prints,10,0
 Mortimer Menpes,Drawings and Prints,10,0
 Nicolas Loir,Drawings and Prints,10,0
 Catharina Hecklin,Drawings and Prints,10,0
+Alexander Rodchenko,Photographs,10,0
 "Antonio da Sangallo, the Younger",Drawings and Prints,10,0
 Margaret French,Photographs,10,0
 Gabriel Perrelle,Drawings and Prints,10,0
@@ -8957,6 +8947,7 @@ Hozan,Asian Art,6,0
 Hu Yuan,Asian Art,6,0
 Hugh Thomson,Drawings and Prints,6,0
 Hélène Forichon,Drawings and Prints,6,0
+Ilia Zdanevich [Iliazd],The Libraries,6,0
 J Duthé,Drawings and Prints,6,0
 J. B. Fay,Drawings and Prints,6,0
 J. B. Guélard,Drawings and Prints,6,0
@@ -10820,6 +10811,7 @@ I.S. Hildt,Drawings and Prints,4,0
 Ichijosai Hironaga (Hirotoshi),Arms and Armor,4,0
 Ichiransai Kunitsuna,Asian Art,4,0
 Imao Keinen 今尾景年,Asian Art,4,0
+Irakli Gamrekeli,The Libraries,4,0
 Irving Samuels,Drawings and Prints,4,0
 Iwama Masayoshi,Arms and Armor,4,0
 J. B. Taylor,Drawings and Prints,4,0
@@ -12758,6 +12750,7 @@ Kyung Suk Park,Musical Instruments,3,0
 Kōami Chōjū,Asian Art,3,0
 L.N. Percenet,Drawings and Prints,3,0
 Labrousse,Drawings and Prints,3,0
+Lado Gudiashvili,The Libraries,3,0
 Lambert Charny,European Sculpture and Decorative Arts,3,0
 Lambert Cornelisz,Drawings and Prints,3,0
 Larry Weinstein,Costume Institute,3,0
@@ -14667,6 +14660,7 @@ Alberto Diaz,Drawings and Prints,2,0
 Alda Oertly,Drawings and Prints,2,0
 Aleandre Marie Soudain,Drawings and Prints,2,0
 Alejandro Sans,Drawings and Prints,2,0
+Alek'sandr Bazhbeuk-Melik'yan,The Libraries,2,0
 Aleksandr Georgievich Traugot,Drawings and Prints,2,0
 Aleksei Egorov,Drawings and Prints,2,0
 Alessandra Ragionieri,Drawings and Prints,2,0
@@ -15090,6 +15084,7 @@ David Arreola,Drawings and Prints,2,0
 David Barthold,Drawings and Prints,2,0
 David Daniel Haring,The American Wing,2,0
 David Ellsworth,Modern and Contemporary Art,2,0
+David Kakabadze,The Libraries,2,0
 David Kelley,Modern and Contemporary Art,2,0
 David Keppel,Drawings and Prints,2,0
 David Knox,Photographs,2,0
@@ -15117,6 +15112,7 @@ Dieu Donné Papermill,Drawings and Prints,2,0
 Dimitrios Konstantinou,Photographs,2,0
 Disney,Costume Institute,2,0
 Dmitriy Mikhailovich Shokhin,Drawings and Prints,2,0
+Dmitriĭ Petrovich Gordeev,The Libraries,2,0
 Dolly Unithan,Islamic Art,2,0
 Domenico De Rossi,Drawings and Prints,2,0
 Domenico Gandini,Drawings and Prints,2,0
@@ -15695,6 +15691,7 @@ I.P.S.,European Sculpture and Decorative Arts,2,0
 Ichikawa Danjūrō VII,Asian Art,2,0
 Ideal Sánchez,Drawings and Prints,2,0
 Ignatz Krautauer,European Sculpture and Decorative Arts,2,0
+Igor' Terent'ev,The Libraries,2,0
 Ikeda Eisen,Drawings and Prints,2,0
 Ikkan,Asian Art,2,0
 Il'ya Alekseevich Sokolov,Drawings and Prints,2,0
@@ -16412,6 +16409,7 @@ Miguel Alba,Drawings and Prints,2,0
 Miguel Luciano,Drawings and Prints,2,0
 Miguel Saturnio Ocampo Leloir,Drawings and Prints,2,0
 Mihara Ken,Asian Art,2,0
+Mikhail Gotsiridze,The Libraries,2,0
 Milan Komazec Savin,Musical Instruments,2,0
 Mildred Newell Pommer,Drawings and Prints,2,0
 Millet,Drawings and Prints,2,0
@@ -25423,6 +25421,7 @@ Ignaz Bruder,Musical Instruments,1,0
 Ignazio Bonajuti,Drawings and Prints,1,0
 Ignazio Contessi,Drawings and Prints,1,0
 Ignazio Dimino,Drawings and Prints,1,0
+Igorʹ Terentʹev,The Libraries,1,0
 Iino Ichirō 飯野一朗,Asian Art,1,0
 Ikayukta Tunnillie,The American Wing,1,0
 Ike Vern,Photographs,1,0
@@ -31874,6 +31873,7 @@ V. Schapov,Drawings and Prints,1,0
 V. Scheglov,Drawings and Prints,1,0
 V. Sobolev,Drawings and Prints,1,0
 V. Touchard,Drawings and Prints,1,0
+V. Tsilosani,The Libraries,1,0
 V. Wendrich,European Sculpture and Decorative Arts,1,0
 V.A. Komarov,Drawings and Prints,1,0
 V.C.D.,European Sculpture and Decorative Arts,1,0

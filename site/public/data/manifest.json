@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-21T13:56:56Z",
+  "generated_at": "2026-12-21T14:03:29Z",
   "source_csv": "data/clean/MetObjects_clean.csv",
   "total_objects": 502913,
-  "on_view_objects": 44833,
+  "on_view_objects": 44805,
   "on_view_share": 0.0891,
   "department_count": 19,
   "files": {
     "highlights.csv": {
-      "bytes": 531,
-      "sha256": "29fa28ccfcafdc2b42c721b3161627a0c5386abe02417ec9a880311f74b99f66"
+      "bytes": 530,
+      "sha256": "90e6f7810abd73ca30d44bd699d2a279796440a3cbbd58469da9db691e010ea8"
     },
     "paintings_color.json": {
       "bytes": 1449078,
@@ -16,7 +16,7 @@
     },
     "q10_departments.csv": {
       "bytes": 596,
-      "sha256": "e34facea5cb0f76bb22dbafb2188611be36985192cc8a68bb9de979b034fa4a9"
+      "sha256": "a14e37d8f0926243241b1e94f4ee0e24a40466fc329044a9905e10478af0967e"
     },
     "q10_egypt_origin.csv": {
       "bytes": 119,
@@ -64,27 +64,27 @@
     },
     "q3_on_view_region_period.csv": {
       "bytes": 4075,
-      "sha256": "35e56ea415d10bc19d28e38cd1724e417bce0aa74a2375c6c0075f40e2774917"
+      "sha256": "77ea0f7c2662cc3c5c40930cf2adb7b19b4ada9f648c27283c840a86eb43bb28"
     },
     "q4_paintings_color.csv": {
       "bytes": 184866,
       "sha256": "7e35aaabd9fa209fbc7cc2e3f04b5f5ecdc6f6f50346b75a15957f34bef3a003"
     },
     "q5_artists.csv": {
-      "bytes": 1665440,
-      "sha256": "fe9c570f3ed774dbb2d7fb27b728c98f230372c651e840764ac2affd6bd7d1b5"
+      "bytes": 1665439,
+      "sha256": "c7964cd27367c04b52c70603479d5c7b6e7d2d4c2863bd0de3f955dd00bba62e"
     },
     "q5_artists_credited.csv": {
       "bytes": 1872532,
-      "sha256": "c8cba06bc7c0e2b33c04212b0437b8937b8ecbbd732d059f4090a83e574e537e"
+      "sha256": "ee6903fd06573a40b4916db67f48049fb90231fc543c65ad08da1b53a5b7d921"
     },
     "q6_gender_by_period.csv": {
       "bytes": 358,
       "sha256": "933026561be2c80ab03f56a39719b266957ac22d7f70232e6456a67569a510d0"
     },
     "q7.csv": {
-      "bytes": 15910,
-      "sha256": "6dd2a0e2cb7773326d521c3c0d63e510463b6f698d0690013a707c8fef93d02a"
+      "bytes": 15906,
+      "sha256": "1813fd0a370f09c35d399846430a8ce9bbebcff8916d1080fb74b8e1d316e382"
     },
     "q8_medium.csv": {
       "bytes": 4184,
@@ -104,7 +104,7 @@
     },
     "q9_methods.csv": {
       "bytes": 128,
-      "sha256": "dd9ab1a1723c9e63fca980c04b065af56f28e90b37f9f6c2066e43e933b3f95c"
+      "sha256": "4384d600325aaa0810ae510f551204d6614df571fe8d950319854b5692e5140b"
     }
   }
 }

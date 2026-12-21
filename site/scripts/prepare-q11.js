@@ -62,8 +62,8 @@ for await (const row of parser) {
   if (row.Department !== "Egyptian Art") continue;
   egyptianCount += 1;
 
-  // If there is a gallery number, we assume that the object is on view
-  const onView = Boolean(row["Gallery Number"]);
+  // Use the derived on_view column from derive.py (excludes non-gallery spaces like Watson Library)
+  const onView = row.on_view === "True";
   const excavation = (row.Excavation ?? "").trim();
   const group = getGroup(excavation, row["Credit Line"] ?? "");
   addCount(groups, group, onView);
