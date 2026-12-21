@@ -4,7 +4,7 @@ with their image links from the Met Collection API.
 
 Reads the cleaned CSV (run clean.py first), picks two public-domain Burdick cards from each
 of six series in a fixed order, asks the Met Collection API for each card's image, and writes
-Milestone5/public/data/q9_burdick_cards.json:
+site/public/data/q9_burdick_cards.json:
 
     [{"id", "title", "date", "maker", "img", "url"}, ...]
 
@@ -20,7 +20,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_PATH = ROOT / "data" / "clean" / "MetObjects_clean.csv"
-OUTPUT_PATH = ROOT / "Milestone5" / "public" / "data" / "q9_burdick_cards.json"
+OUTPUT_PATH = ROOT / "site" / "public" / "data" / "q9_burdick_cards.json"
 API = "https://collectionapi.metmuseum.org/public/collection/v1/objects/{}"
 
 # Series to sample, by words in the title or object name; two cards each, lowest Object ID first

@@ -22,7 +22,7 @@ Rules:
   comma, semicolon or year. Credit lines without either phrase have no donor.
 - Exception: every credit line naming Jefferson R. Burdick counts as his: his gift, his bequest,
   and the cards the Met later bought with his bequest (39,213 objects). This is the same rule as
-  Milestone5/scripts/prepare-q12.js, so the Donors charts all show the same Burdick total.
+  site/scripts/prepare-q12.js, so the Donors charts all show the same Burdick total.
 - The acquisition method is the first of these words to appear in the Credit Line:
   gift, bequest, purchase/purchased, fund. A line with none of them is "Other or not stated".
   So "Rogers Fund and Edward S. Harkness Gift" counts as a purchase, because "Fund" comes first.

@@ -6,10 +6,8 @@ __pycache__/
 node_modules/
 dist/
 
-# Milestones local full-size cleaned data
-Milestone3/data/local/
-Milestone4/data/local/
-Milestone5/data/local/
+# Local full-size cleaned data for site scripts
+site/data/local/
 archive/Milestone3/data/local/
 archive/Milestone4/data/local/
 

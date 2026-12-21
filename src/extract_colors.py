@@ -8,11 +8,11 @@ For every public-domain European painting:
   4. write one JSON file the D3 page loads
 
 Usage (from the repo root):
-    python Milestone2/color/extract_colors.py                  # data/clean (or data/raw) CSV -> color/paintings_color.json
-    python Milestone2/color/extract_colors.py --limit 50         # quick test run
-    python Milestone2/color/extract_colors.py --delay 1          # gentler on the API
-    python Milestone2/color/extract_colors.py --cached-only      # rebuild the JSON from the cache, offline
-    python Milestone2/color/extract_colors.py --csv path/to/MetObjects.csv --out other.json
+    python src/extract_colors.py                  # data/clean (or data/raw) CSV -> color/paintings_color.json
+    python src/extract_colors.py --limit 50       # quick test run
+    python src/extract_colors.py --delay 1        # gentler on the API
+    python src/extract_colors.py --cached-only    # rebuild the JSON from the cache, offline
+    python src/extract_colors.py --csv path/to/MetObjects.csv --out other.json
 
 Images and API records are cached in color/cache/ (git-ignored), so reruns are fast
 and an interrupted run picks up where it stopped.
@@ -39,10 +39,9 @@ except ImportError:
     sys.exit("This script needs tqdm for its progress bar. Install it with:  pip install tqdm")
 
 API = "https://collectionapi.metmuseum.org/public/collection/v1/objects/{}"
-HERE = pathlib.Path(__file__).resolve().parent      # color/
-ROOT = HERE.parent.parent # repo root
-CACHE = ROOT / "color" / "cache"  
-DEFAULT_OUT = HERE / "paintings_color.json"        # color_compare.html loads this file
+ROOT = pathlib.Path(__file__).resolve().parent.parent  # repo root
+CACHE = ROOT / "color" / "cache"
+DEFAULT_OUT = ROOT / "color" / "paintings_color.json"
 
 
 def default_csv():
@@ -52,7 +51,7 @@ def default_csv():
             return p
     sys.exit("No MetObjects CSV found in data/clean/ or data/raw/. Pass one with --csv.")
 SESSION = requests.Session()
-SESSION.headers["User-Agent"] = "NYU InfoVis class project (met-color)"
+SESSION.headers["User-Agent"] = "Buried Art (met-color)"
 DELAY = 0.5  # seconds between requests; raise with --delay if you still get throttled
 
 BAR = None                          # the progress bar, created in main()
