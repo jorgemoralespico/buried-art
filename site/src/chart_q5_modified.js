@@ -265,3 +265,67 @@ function drawTiles() {
 }
 
 drawTiles();
+
+// Optional right-angle bracket connecting an artist's treemap tile down to example photos (used on the story page)
+const artistFinds = container.node().querySelector(".find-row[data-artist-finds]");
+if (artistFinds) {
+  container.node().append(artistFinds);
+  const layer = container.append("svg").attr("class", "artist-leaders");
+  const LEADER_COLOR = "#9a9082";
+  const targetArtist = artistFinds.dataset.artist ?? "Walker Evans";
+  const tile = root.leaves().find(d => d.data.artist === targetArtist);
+
+  const drawLeaders = () => {
+    layer.selectAll("*").remove();
+    if (!tile) return;
+    const lb = layer.node().getBoundingClientRect();
+    const sb = svg.node().getBoundingClientRect();
+    if (!lb.width || !sb.width) return;
+    const unit = sb.width / width;
+    layer.attr("viewBox", `0 0 ${lb.width} ${lb.height}`);
+
+    const imgs = [...artistFinds.querySelectorAll("figure img")];
+    if (!imgs.length) return;
+    const targets = imgs.map(img => {
+      const fb = img.getBoundingClientRect();
+      return {x: fb.left - lb.left + fb.width / 2, y: fb.top - lb.top - 6};
+    });
+
+    const dotX = sb.left - lb.left + tile.x0 * unit;
+    const dotY = sb.top - lb.top + ((tile.y0 + tile.y1) / 2) * unit;
+    const gutterX = Math.max(8, dotX - 14);
+    const railY = Math.min(...targets.map(t => t.y)) - 14;
+    const rightMost = Math.max(...targets.map(t => t.x));
+
+    // Trunk from left edge of the artist tile down the left margin, then horizontal rail across all photos
+    layer.append("path")
+      .attr("d", `M${dotX},${dotY} H${gutterX} V${railY} H${rightMost}`)
+      .attr("fill", "none")
+      .attr("stroke", LEADER_COLOR)
+      .attr("stroke-width", 1.15)
+      .attr("stroke-linecap", "round")
+      .attr("stroke-linejoin", "round");
+
+    for (const t of targets) {
+      layer.append("path")
+        .attr("d", `M${t.x},${railY} V${t.y}`)
+        .attr("fill", "none")
+        .attr("stroke", LEADER_COLOR)
+        .attr("stroke-width", 1.15)
+        .attr("stroke-linecap", "round");
+    }
+
+    layer.append("circle")
+      .attr("cx", dotX).attr("cy", dotY).attr("r", 2.6)
+      .attr("fill", LEADER_COLOR);
+  };
+
+  drawLeaders();
+  window.addEventListener("resize", drawLeaders);
+  if (typeof ResizeObserver !== "undefined") {
+    new ResizeObserver(drawLeaders).observe(container.node());
+  }
+  for (const img of artistFinds.querySelectorAll("img")) {
+    if (!img.complete) img.addEventListener("load", drawLeaders);
+  }
+}

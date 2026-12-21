@@ -508,10 +508,15 @@ main { position: relative; }
   opacity: 0.75;
 }
 
-/* Story Fig. 4 & Fig. 7: leader lines from chart bars down to example photos */
+/* Story charts: right-angle leader lines from charts down to embedded artwork photos */
+#department-ribbon-chart .find-row,
 #q11-chart .find-row,
+#q5_modified-chart .find-row,
 #q9-chart .find-row { margin: 36px 0 4px; position: relative; z-index: 1; }
+#department-ribbon-chart .find-row.find-pair { margin: 36px auto 4px; }
+#department-ribbon-chart svg.dept-leaders,
 #q11-chart svg.season-leaders,
+#q5_modified-chart svg.artist-leaders,
 #q9-chart svg.donor-leaders {
   position: absolute;
   inset: 0;
@@ -524,6 +529,8 @@ main { position: relative; }
   z-index: 2;
 }
 @media (max-width: 650px) {
+  #department-ribbon-chart svg.dept-leaders,
   #q11-chart svg.season-leaders,
+  #q5_modified-chart svg.artist-leaders,
   #q9-chart svg.donor-leaders { display: none; }
 }

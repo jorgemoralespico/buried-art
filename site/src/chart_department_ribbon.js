@@ -205,4 +205,71 @@ if (!container.empty()) {
   labels.selectAll("line.right").data(right).join("line")
     .attr("x1", xRight + colW + 4).attr("y1", p => (p.d.r0 + p.d.r1) / 2)
     .attr("x2", xRight + colW + 20).attr("y2", p => p.y).attr("stroke", GRAPHITE);
+
+  // Optional right-angle leader lines connecting department photos to the left/right columns
+  const deptFinds = container.node().querySelector(".find-row[data-dept-finds]");
+  if (deptFinds) {
+    container.node().append(deptFinds);
+    const layer = container.append("svg").attr("class", "dept-leaders");
+    const LEADER_COLOR = "#9a9082";
+    const drawLeaders = () => {
+      layer.selectAll("*").remove();
+      const lb = layer.node().getBoundingClientRect();
+      const sb = svg.node().getBoundingClientRect();
+      if (!lb.width || !sb.width) return;
+      layer.attr("viewBox", `0 0 ${lb.width} ${lb.height}`);
+
+      const leftTextNodes = labels.selectAll("text.left").nodes();
+      const rightTextNodes = labels.selectAll("text.right").nodes();
+      const minLeft = Math.min(...leftTextNodes.map(el => el.getBoundingClientRect().left - lb.left));
+      const maxRight = Math.max(...rightTextNodes.map(el => el.getBoundingClientRect().right - lb.left));
+
+      for (const fig of deptFinds.querySelectorAll("figure[data-dept]")) {
+        const deptName = fig.dataset.dept;
+        const side = fig.dataset.side ?? "right";
+        const img = fig.querySelector("img");
+        if (!img) continue;
+        const fb = img.getBoundingClientRect();
+        const fx = fb.left - lb.left + fb.width / 2;
+        const fy = fb.top - lb.top - 6;
+
+        let dotX, dotY, gutterX;
+        if (side === "left") {
+          const idx = left.findIndex(p => p.d.name === deptName);
+          if (idx < 0) continue;
+          const tBox = leftTextNodes[idx].getBoundingClientRect();
+          dotX = tBox.left - lb.left - 8;
+          dotY = tBox.top - lb.top + tBox.height / 2;
+          gutterX = Math.max(8, minLeft - 14);
+        } else {
+          const idx = right.findIndex(p => p.d.name === deptName);
+          if (idx < 0) continue;
+          const tBox = rightTextNodes[idx].getBoundingClientRect();
+          dotX = tBox.right - lb.left + 8;
+          dotY = tBox.top - lb.top + tBox.height / 2;
+          gutterX = Math.min(lb.width - 8, maxRight + 14);
+        }
+
+        const pathD = `M${dotX},${dotY} H${gutterX} V${fy - 14} H${fx} V${fy}`;
+        layer.append("path")
+          .attr("d", pathD)
+          .attr("fill", "none")
+          .attr("stroke", LEADER_COLOR)
+          .attr("stroke-width", 1.15)
+          .attr("stroke-linecap", "round")
+          .attr("stroke-linejoin", "round");
+        layer.append("circle")
+          .attr("cx", dotX).attr("cy", dotY).attr("r", 2.6)
+          .attr("fill", LEADER_COLOR);
+      }
+    };
+    drawLeaders();
+    window.addEventListener("resize", drawLeaders);
+    if (typeof ResizeObserver !== "undefined") {
+      new ResizeObserver(drawLeaders).observe(container.node());
+    }
+    for (const img of deptFinds.querySelectorAll("img")) {
+      if (!img.complete) img.addEventListener("load", drawLeaders);
+    }
+  }
 }

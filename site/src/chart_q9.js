@@ -238,10 +238,11 @@ function draw(rows, kind) {
   if (typeof drawLeaders === "function") drawLeaders(kind, x, y);
 }
 
-// Optional leader lines from donor bars down to example photos (used on the story page)
+// Optional right-angle leader lines from donor bars down to example photos (used on the story page)
 const donorFinds = container.node().querySelector(".find-row[data-donor-finds]");
 let drawLeaders = null;
 let lastState = null;
+const LEADER_COLOR = "#9a9082";
 
 if (donorFinds) {
   container.node().append(donorFinds);
@@ -260,24 +261,59 @@ if (donorFinds) {
     if (!lb.width || !sb.width) return;
     const unit = sb.width / width;
     layer.attr("viewBox", `0 0 ${lb.width} ${lb.height}`);
+
+    const labelNodes = g.selectAll("text").nodes();
+    const leftLabels = labelNodes.filter(el => el.getAttribute("text-anchor") === "end");
+    const minLeftLabel = leftLabels.length
+      ? Math.min(...leftLabels.map(el => el.getBoundingClientRect().left - lb.left))
+      : sb.left - lb.left + 40;
+
     for (const fig of donorFinds.querySelectorAll("figure[data-donor]")) {
-      const d = donors.find(r => r.donor === fig.dataset.donor);
+      const donorName = fig.dataset.donor;
+      const d = donors.find(r => r.donor === donorName);
       if (!d) continue;
       const img = fig.querySelector("img");
       if (!img) continue;
-      const frac = +(fig.dataset.anchor ?? 0.75);
-      const bx = sb.left - lb.left + (margin.left + lastState.x(d.objects) * frac) * unit;
-      const by = sb.top - lb.top + (margin.top + lastState.y(d.donor) + lastState.y.bandwidth() / 2) * unit;
       const fb = img.getBoundingClientRect();
       const fx = fb.left - lb.left + fb.width / 2;
       const fy = fb.top - lb.top - 6;
-      layer.append("line")
-        .attr("x1", bx).attr("y1", by)
-        .attr("x2", fx).attr("y2", fy)
-        .attr("stroke", INK).attr("stroke-width", 1.5);
+      const rowMidY = sb.top - lb.top + (margin.top + lastState.y(d.donor) + lastState.y.bandwidth() / 2) * unit;
+      const rowBotY = sb.top - lb.top + (margin.top + lastState.y(d.donor) + lastState.y.bandwidth()) * unit + 4;
+      const route = fig.dataset.route ?? "drop";
+
+      let pathD, dotX, dotY;
+      if (route === "left") {
+        // Go left from the donor label past all other donor labels into the clean left margin, then straight down
+        const labelEl = leftLabels.find(el => el.textContent.startsWith(donorName));
+        const labelLeft = labelEl ? labelEl.getBoundingClientRect().left - lb.left : minLeftLabel;
+        const gutterX = Math.max(8, minLeftLabel - 14);
+        dotX = labelLeft - 8;
+        dotY = rowMidY;
+        const targetX = gutterX >= fb.left - lb.left && gutterX <= fb.right - lb.left ? gutterX : fb.left - lb.left + 18;
+        pathD = targetX === gutterX
+          ? `M${dotX},${dotY} H${gutterX} V${fy}`
+          : `M${dotX},${dotY} H${gutterX} V${fy - 14} H${targetX} V${fy}`;
+      } else {
+        // Drop straight down in open white space from just under the value label to the image
+        const barRight = sb.left - lb.left + (margin.left + lastState.x(d.objects)) * unit;
+        const startX = Math.max(fx, barRight + 14);
+        dotX = startX;
+        dotY = rowBotY;
+        pathD = Math.abs(startX - fx) < 2
+          ? `M${dotX},${dotY} V${fy}`
+          : `M${dotX},${dotY} V${fy - 14} H${fx} V${fy}`;
+      }
+
+      layer.append("path")
+        .attr("d", pathD)
+        .attr("fill", "none")
+        .attr("stroke", LEADER_COLOR)
+        .attr("stroke-width", 1.15)
+        .attr("stroke-linecap", "round")
+        .attr("stroke-linejoin", "round");
       layer.append("circle")
-        .attr("cx", bx).attr("cy", by).attr("r", 3.5)
-        .attr("fill", INK);
+        .attr("cx", dotX).attr("cy", dotY).attr("r", 2.6)
+        .attr("fill", LEADER_COLOR);
     }
   };
   window.addEventListener("resize", () => drawLeaders());
