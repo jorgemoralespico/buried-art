@@ -248,3 +248,44 @@ const mma = groups.find(d => d.group === "MMA excavations").objects;
 // container.append("p")
 //   .attr("class", "question")
 //   .text(`${fmt(mma - dated)} MMA-excavated objects list no season year and are not shown.`);
+
+// Optional leader lines from field-season bars down to example photos (used on the story page)
+const finds = container.node().querySelector(".find-row[data-season-finds]");
+if (finds) {
+  container.node().append(finds);
+  const layer = container.append("svg").attr("class", "season-leaders");
+  const drawLeaders = () => {
+    layer.selectAll("*").remove();
+    const lb = layer.node().getBoundingClientRect();
+    const sb = seasonSvg.node().getBoundingClientRect();
+    if (!lb.width || !sb.width) return;
+    const unit = sb.width / width;
+    layer.attr("viewBox", `0 0 ${lb.width} ${lb.height}`);
+    for (const fig of finds.querySelectorAll("figure[data-year]")) {
+      const d = seasons.find(r => r.year === +fig.dataset.year);
+      if (!d) continue;
+      const img = fig.querySelector("img");
+      if (!img) continue;
+      const bx = sb.left - lb.left + (margin.left + xYear(d.year) + xYear.bandwidth() / 2) * unit;
+      const by = sb.top - lb.top + (margin.top + yCount(d.objects / 2)) * unit;
+      const fb = img.getBoundingClientRect();
+      const fx = fb.left - lb.left + fb.width / 2;
+      const fy = fb.top - lb.top - 6;
+      layer.append("line")
+        .attr("x1", bx).attr("y1", by)
+        .attr("x2", fx).attr("y2", fy)
+        .attr("stroke", INK).attr("stroke-width", 1.5);
+      layer.append("circle")
+        .attr("cx", bx).attr("cy", by).attr("r", 3.5)
+        .attr("fill", INK);
+    }
+  };
+  drawLeaders();
+  window.addEventListener("resize", drawLeaders);
+  if (typeof ResizeObserver !== "undefined") {
+    new ResizeObserver(drawLeaders).observe(container.node());
+  }
+  for (const img of finds.querySelectorAll("img")) {
+    if (!img.complete) img.addEventListener("load", drawLeaders);
+  }
+}

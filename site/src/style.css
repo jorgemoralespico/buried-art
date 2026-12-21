@@ -498,3 +498,20 @@ main { position: relative; }
   color: var(--ink-2);
   opacity: 0.75;
 }
+
+/* Story Fig. 4: leader lines from excavation bars down to example photos */
+#q11-chart .find-row { margin: 36px 0 4px; position: relative; z-index: 1; }
+#q11-chart svg.season-leaders {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  margin: 0;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 2;
+}
+@media (max-width: 650px) {
+  #q11-chart svg.season-leaders { display: none; }
+}
