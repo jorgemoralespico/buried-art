@@ -117,7 +117,7 @@ const gridRows = Math.ceil(burdickTotal / cols);
 const gridTop = 10;
 const gridLeft = (width - cols * cell) / 2;
 // On-view card under the grid: line down from the dot, card image, label to its left
-const CARD_W = 72, CARD_H = 116, CARD_GAP = 22;
+const CARD_W = 112, CARD_H = 180, CARD_GAP = 26;
 const gridHeight = gridTop + gridRows * cell + CARD_GAP + CARD_H + 12;   // room under the grid for the annotation
 
 // One entry per dot, in maker order. The object on view goes last in its block (the last dot overall).
