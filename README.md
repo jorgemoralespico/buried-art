@@ -90,12 +90,7 @@ archive/                  historical snapshots, earlier notebooks, and reports
 
 ## Credits
 
-Originally created by Jorge Morales, Brandon Kim, and Mariia Onokhina ([`mariiaonokhina/met-buried-art`](https://github.com/mariiaonokhina/met-buried-art)), and continued here by Jorge Morales with permission from Brandon and Mariia.
-
-- **Shared:** Project ideation and question formulation.
-- **Jorge Morales:** Q2, Q3, and Q4 visualizations and analysis; Q5 redesign; Rough.js styling; local data pipeline; Q9, Q10, and Highlights visualizations and analysis; Q7 Egyptian Art view; Q3 ribbon redesign; integrating Q11–Q14 tabs; overview introduction and grouped navigation; sourced context for Q1 and Q10; documentation.
-- **Brandon Kim:** Q1, Q5, and Q6 visualizations and analysis; overall narrative and story outline; background research; Q11–Q14 visualizations, Q5 publishers view, and One Page Version.
-- **Mariia Onokhina:** Q6, Q7, and Q8 visualizations and analysis; initial Q5 sketch; initial multipage website setup; repository organization; styling improvements; original Netlify hosting ([met-buried-art.netlify.app](https://met-buried-art.netlify.app/)).
+Original project created by: Jorge Morales, Brandon Kim, and Mariia Onokhina.
 
 ## AI use
 
