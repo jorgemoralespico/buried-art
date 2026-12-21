@@ -72,6 +72,7 @@ export default defineConfig({
         q13: resolve(import.meta.dirname, "pages/q13.html"),
         q14: resolve(import.meta.dirname, "pages/q14.html"),
         collectingEras: resolve(import.meta.dirname, "pages/collecting-eras.html"),
+        rotation: resolve(import.meta.dirname, "pages/rotation.html"),
         onePage: resolve(import.meta.dirname, "pages/one-page.html"),
         poster: resolve(import.meta.dirname, "pages/poster.html"),
         highlights: resolve(import.meta.dirname, "pages/highlights.html"),

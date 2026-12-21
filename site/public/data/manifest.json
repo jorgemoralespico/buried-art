@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T14:38:43Z",
+  "generated_at": "2026-12-21T16:13:32Z",
   "source_csv": "data/clean/MetObjects_clean.csv",
   "total_objects": 502913,
   "on_view_objects": 44805,
@@ -9,6 +9,10 @@
     "collecting_eras.csv": {
       "bytes": 5488,
       "sha256": "45f22729adedad96fac722a4128008ca26d6d720c71f6b72222087906fbf551f"
+    },
+    "collecting_eras_departments.csv": {
+      "bytes": 4013,
+      "sha256": "3657132d0c8e4f96545e2bec9a92f01e3708f91c8fea6381054d2085d1232929"
     },
     "highlights.csv": {
       "bytes": 530,
@@ -109,6 +113,10 @@
     "q9_methods.csv": {
       "bytes": 128,
       "sha256": "4384d600325aaa0810ae510f551204d6614df571fe8d950319854b5692e5140b"
+    },
+    "rotation_departments.csv": {
+      "bytes": 1171,
+      "sha256": "4370ef84ad56dfbf4240f95a55b4493a190832cf444c536ead3ae3067ccc944d"
     }
   }
 }

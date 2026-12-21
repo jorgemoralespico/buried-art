@@ -31,7 +31,12 @@ cp data/processed/q1_region_period.csv \
    data/processed/q10_departments.csv \
    data/processed/q10_egypt_origin.csv \
    data/processed/highlights.csv \
-   data/processed/collecting_eras.csv "$SITE"/
+   data/processed/collecting_eras.csv \
+   data/processed/collecting_eras_departments.csv "$SITE"/
+if [ -f data/snapshots/probe/meta.csv ]; then
+  python3 src/rotation.py
+  cp data/processed/rotation_departments.csv "$SITE"/
+fi
 cp data/processed/gender_by_period.csv "$SITE"/q6_gender_by_period.csv
 cp color/paintings_color.json "$SITE"/
 

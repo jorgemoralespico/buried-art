@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <title>Rotation Over Time | Buried Art</title><link rel="stylesheet" href="../src/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1 class="site-title">Buried Art</h1><p class="site-subtitle">What reaches the galleries | Rotation over time</p>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Full Story</a>
+      <a href="explore.html" aria-current="page">Explore the Data</a>
+      <a href="../index.html#methodology-and-credits">Methodology</a>
+    </nav>
+  </header>
+  <main>
+    <div id="rotation-chart" class="chart"></div>
+    <section class="analysis">
+      <h2>Analysis</h2>
+      <p>A common question about any museum snapshot is whether light-sensitive works on paper and photographs only look buried because they rotate. To test that, we tracked five Met Open Access snapshots spanning 5.5 years (June 2021, March 2022, June 2023, October 2026, and December 2026).</p>
+      <p>The short answer is that rotation is real, yet it barely dents the storerooms. Across all five snapshots, 62,801 unique objects (12.5% of the collection) ever appeared on view, compared with 44,805 (8.9%) in a single snapshot. Drawings and Prints turned over 7.3 times as many unique works as a single snapshot (664 vs. 91), and Photographs had zero permanent fixtures across all five dates; even so, 5.5 years of rotation surfaced just 0.4% of Drawings and Prints and 0.7% of Photographs.</p>
+      <p>Meanwhile, permanent sculpture and decorative-arts galleries barely move: over 80% of works seen in Greek and Roman Art, the Robert Lehman Collection, The Cloisters, and Arms and Armor stayed on view across every snapshot. The largest multi-year jumps (Ancient West Asian Art, The American Wing, and Arts of Africa, Oceania, and the Americas) reflect major gallery renovations and visible-storage reclassifications rather than routine rotation.</p>
+    </section>
+  </main>
+  <footer><span class="footer-left"><a href="../index.html">Back to Full Story</a></span><a class="footer-ai" href="ai-usage.html">AI Usage</a></footer>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
+  <script type="module" src="../src/chart_rotation.js"></script>
+</body>
+</html>

@@ -1,13 +1,14 @@
 // Collecting Eras: Mirrored "Above Ground vs. Buried" Area Chart (1870s-2020s)
-// Data: collecting_eras.csv (made by src/collecting_eras.py)
+// Data: collecting_eras.csv, collecting_eras_departments.csv (made by src/collecting_eras.py)
 
 import {PIGMENTS, INK, INK_2, GRAPHITE, roughSvg, roughRect, roughLine} from "./paint.js";
 
 const DATA_PATH = "/data/collecting_eras.csv";
+const DEPT_PATH = "/data/collecting_eras_departments.csv";
 
 const width = 960;
-const height = 520;
-const margin = {top: 64, right: 36, bottom: 76, left: 66};
+const height = 540;
+const margin = {top: 78, right: 36, bottom: 76, left: 66};
 const w = width - margin.left - margin.right;
 const h = height - margin.top - margin.bottom;
 
@@ -26,6 +27,30 @@ const METHOD_COLORS = {
   "Gift": PIGMENTS.madder,
   "Bequest": PIGMENTS.verdigris,
   "Other": GRAPHITE,
+};
+
+const DEPT_ORDER = [
+  "Egyptian Art",
+  "Greek and Roman Art",
+  "European Sculpture and Decorative Arts",
+  "Asian Art",
+  "Drawings and Prints",
+  "Photographs",
+  "Costume Institute",
+  "Other departments",
+];
+const DEPT_SHORT = {
+  "European Sculpture and Decorative Arts": "Eur. Sculpture & Dec. Arts",
+};
+const DEPT_COLORS = {
+  "Egyptian Art": PIGMENTS.ochre,
+  "Greek and Roman Art": PIGMENTS.vermilion,
+  "European Sculpture and Decorative Arts": PIGMENTS.ultramarine,
+  "Asian Art": PIGMENTS.verdigris,
+  "Drawings and Prints": PIGMENTS.madder,
+  "Photographs": PIGMENTS.indigo,
+  "Costume Institute": PIGMENTS.cerulean,
+  "Other departments": GRAPHITE,
 };
 
 const ERAS = [
@@ -68,26 +93,26 @@ const controls = container.append("div")
   .style("gap", "10px")
   .style("margin-bottom", "6px");
 
-let mode = "display"; // "display" | "method"
+let mode = "display"; // "display" | "method" | "department"
 
 const displayBtn = controls.append("button")
   .text("Above ground vs. Buried")
-  .on("click", () => {
-    mode = "display";
-    updateControls();
-    draw();
-  });
+  .on("click", () => { mode = "display"; updateControls(); draw(); });
 
 const methodBtn = controls.append("button")
   .text("By acquisition method")
-  .on("click", () => {
-    mode = "method";
-    updateControls();
-    draw();
-  });
+  .on("click", () => { mode = "method"; updateControls(); draw(); });
+
+const deptBtn = controls.append("button")
+  .text("By department")
+  .on("click", () => { mode = "department"; updateControls(); draw(); });
 
 function updateControls() {
-  for (const [btn, active] of [[displayBtn, mode === "display"], [methodBtn, mode === "method"]]) {
+  for (const [btn, active] of [
+    [displayBtn, mode === "display"],
+    [methodBtn, mode === "method"],
+    [deptBtn, mode === "department"],
+  ]) {
     btn.style("font-weight", active ? 700 : 400)
       .style("background", active ? "#ddd" : null);
   }
@@ -121,19 +146,27 @@ function hideTooltip() {
   tooltip.style("opacity", 0);
 }
 
-const raw = await d3.csv(DATA_PATH, d3.autoType);
+const [rawMethod, rawDept] = await Promise.all([
+  d3.csv(DATA_PATH, d3.autoType),
+  d3.csv(DEPT_PATH, d3.autoType),
+]);
 const fmtNum = d3.format(",");
 const fmtPct = d3.format(".1%");
 
 function buildDecades() {
-  const rows = raw.filter(d => d.scope === "All departments");
-  const byDecade = d3.group(rows, d => d.decade);
-  const decades = [...byDecade.keys()].sort((a, b) => a - b);
-  return decades.map(decade => {
-    const items = byDecade.get(decade) ?? [];
-    const byMethod = new Map(items.map(d => [d.method, d]));
-    const objects = d3.sum(items, d => d.objects);
-    const onView = d3.sum(items, d => d.on_view);
+  const mRows = rawMethod.filter(d => d.scope === "All departments");
+  const byDecadeM = d3.group(mRows, d => d.decade);
+  const byDecadeD = d3.group(rawDept, d => d.decade);
+  const decadeList = [...byDecadeM.keys()].sort((a, b) => a - b);
+
+  return decadeList.map(decade => {
+    const mItems = byDecadeM.get(decade) ?? [];
+    const byM = new Map(mItems.map(d => [d.method, d]));
+    const dItems = byDecadeD.get(decade) ?? [];
+    const byD = new Map(dItems.map(d => [d.department, d]));
+
+    const objects = d3.sum(mItems, d => d.objects);
+    const onView = d3.sum(mItems, d => d.on_view);
     const entry = {
       decade,
       label: `${decade}s`,
@@ -142,15 +175,25 @@ function buildDecades() {
       inStorage: objects - onView,
       rate: objects > 0 ? onView / objects : 0,
       methods: [],
+      departments: [],
     };
     for (const m of METHOD_ORDER) {
-      const r = byMethod.get(m);
+      const r = byM.get(m);
       const ov = r ? r.on_view : 0;
       const tot = r ? r.objects : 0;
       const st = tot - ov;
-      entry.methods.push({method: m, objects: tot, onView: ov, inStorage: st});
-      entry[`ov_${m}`] = ov;
-      entry[`st_${m}`] = st;
+      entry.methods.push({name: m, objects: tot, onView: ov, inStorage: st});
+      entry[`m_ov_${m}`] = ov;
+      entry[`m_st_${m}`] = st;
+    }
+    for (const dept of DEPT_ORDER) {
+      const r = byD.get(dept);
+      const ov = r ? r.on_view : 0;
+      const tot = r ? r.objects : 0;
+      const st = tot - ov;
+      entry.departments.push({name: dept, objects: tot, onView: ov, inStorage: st});
+      entry[`d_ov_${dept}`] = ov;
+      entry[`d_st_${dept}`] = st;
     }
     return entry;
   });
@@ -257,7 +300,6 @@ function draw() {
     const belowPathD = belowArea(decades);
     const abovePathD = aboveArea(decades);
 
-    // Subtle paper tint + Rough.js hatching for buried objects
     areaLayer.append("path")
       .attr("d", belowPathD)
       .attr("fill", "#e8e0d2")
@@ -275,7 +317,6 @@ function draw() {
       seed: 11,
     }));
 
-    // Solid pigment ridge for on-view objects
     areaLayer.append("path")
       .attr("d", abovePathD)
       .attr("fill", ON_VIEW_COLOR)
@@ -283,7 +324,6 @@ function draw() {
       .attr("stroke", ON_VIEW_STROKE)
       .attr("stroke-width", 1.6);
 
-    // Small points along the on-view ridge
     areaLayer.selectAll("circle.ov-dot")
       .data(decades)
       .join("circle")
@@ -293,13 +333,17 @@ function draw() {
         .attr("r", 2.3)
         .attr("fill", ON_VIEW_STROKE);
   } else {
-    // Stacked mirrored areas by acquisition method
+    const isDept = mode === "department";
+    const order = isDept ? DEPT_ORDER : METHOD_ORDER;
+    const colors = isDept ? DEPT_COLORS : METHOD_COLORS;
+    const prefix = isDept ? "d" : "m";
+
     const aboveStack = d3.stack()
-      .keys(METHOD_ORDER.map(m => `ov_${m}`))
+      .keys(order.map(k => `${prefix}_ov_${k}`))
       (decades);
 
     const belowStack = d3.stack()
-      .keys(METHOD_ORDER.map(m => `st_${m}`))
+      .keys(order.map(k => `${prefix}_st_${k}`))
       (decades);
 
     const aboveGen = d3.area()
@@ -314,21 +358,24 @@ function draw() {
       .y1(d => y(-d[1]))
       .curve(d3.curveMonotoneX);
 
-    // Draw buried stacks (slightly softer opacity) and above-ground stacks (full opacity)
-    for (let i = 0; i < METHOD_ORDER.length; i++) {
-      const m = METHOD_ORDER[i];
+    for (let i = 0; i < order.length; i++) {
+      const k = order[i];
       areaLayer.append("path")
         .datum(belowStack[i])
+        .attr("class", "ribbon-band")
+        .attr("data-key", k)
         .attr("d", belowGen)
-        .attr("fill", METHOD_COLORS[m])
-        .attr("fill-opacity", 0.62)
+        .attr("fill", colors[k])
+        .attr("fill-opacity", 0.65)
         .attr("stroke", "#faf6ee")
         .attr("stroke-width", 0.6);
 
       areaLayer.append("path")
         .datum(aboveStack[i])
+        .attr("class", "ribbon-band")
+        .attr("data-key", k)
         .attr("d", aboveGen)
-        .attr("fill", METHOD_COLORS[m])
+        .attr("fill", colors[k])
         .attr("fill-opacity", 0.92)
         .attr("stroke", "#faf6ee")
         .attr("stroke-width", 0.5);
@@ -342,7 +389,6 @@ function draw() {
     .attr("stroke", INK)
     .attr("stroke-width", 1.5);
 
-  // Above / below directional labels near left edge
   g.append("text")
     .attr("x", 10)
     .attr("y", floorY - 8)
@@ -359,7 +405,7 @@ function draw() {
     .attr("fill", INK_2)
     .text("▼ Buried in storage");
 
-  // Milestone pins (cleanly placed in open space above/below the silhouette)
+  // Milestone pins
   const pins = g.append("g").attr("class", "callouts");
 
   function addPin(decade, side, targetY, text, anchor = "middle", dx = 0) {
@@ -393,10 +439,18 @@ function draw() {
   addPin(2000, "below", y(-29464) + 90, "2009 Brooklyn Costume", "middle", 0);
   addPin(2010, "below", y(-38266) + 36, "2011 Bothmer", "start", -4);
 
-  // Legend (top-left above plot area)
+  // Legend (top-left above plot area; wraps neatly to 2 rows for departments)
   const legend = g.append("g")
     .attr("class", "legend")
-    .attr("transform", `translate(0, ${-margin.top + 16})`);
+    .attr("transform", `translate(0, ${-margin.top + 12})`);
+
+  function highlightKey(key) {
+    areaLayer.selectAll("path.ribbon-band")
+      .attr("opacity", function () {
+        if (!key) return 1;
+        return this.getAttribute("data-key") === key ? 1 : 0.16;
+      });
+  }
 
   if (mode === "display") {
     const items = [
@@ -405,7 +459,7 @@ function draw() {
     ];
     let lx = 0;
     for (const item of items) {
-      const ig = legend.append("g").attr("transform", `translate(${lx}, 0)`);
+      const ig = legend.append("g").attr("transform", `translate(${lx}, 8)`);
       roughRect(ig, 0, 0, 16, 10, item.style);
       ig.append("text")
         .attr("x", 22).attr("y", 5).attr("dy", "0.35em")
@@ -414,10 +468,14 @@ function draw() {
         .text(item.label);
       lx += item.label.length * 6.0 + 40;
     }
-  } else {
+  } else if (mode === "method") {
     let lx = 0;
     for (const m of METHOD_ORDER) {
-      const ig = legend.append("g").attr("transform", `translate(${lx}, 0)`);
+      const ig = legend.append("g")
+        .attr("transform", `translate(${lx}, 8)`)
+        .style("cursor", "pointer")
+        .on("mouseenter", () => highlightKey(m))
+        .on("mouseleave", () => highlightKey(null));
       roughRect(ig, 0, 0, 14, 10, {fill: METHOD_COLORS[m], stroke: METHOD_COLORS[m]});
       ig.append("text")
         .attr("x", 20).attr("y", 5).attr("dy", "0.35em")
@@ -426,6 +484,26 @@ function draw() {
         .text(m);
       lx += m.length * 6.4 + 36;
     }
+  } else {
+    // 2 rows of 4 departments (hover legend item to isolate its ribbon)
+    const colWidths = [155, 195, 220, 180];
+    DEPT_ORDER.forEach((dept, idx) => {
+      const row = Math.floor(idx / 4);
+      const col = idx % 4;
+      const lx = colWidths.slice(0, col).reduce((a, b) => a + b, 0);
+      const ly = row * 20;
+      const ig = legend.append("g")
+        .attr("transform", `translate(${lx}, ${ly})`)
+        .style("cursor", "pointer")
+        .on("mouseenter", () => highlightKey(dept))
+        .on("mouseleave", () => highlightKey(null));
+      roughRect(ig, 0, 0, 13, 10, {fill: DEPT_COLORS[dept], stroke: DEPT_COLORS[dept]});
+      ig.append("text")
+        .attr("x", 18).attr("y", 5).attr("dy", "0.35em")
+        .attr("font-size", 10)
+        .attr("fill", INK)
+        .text(DEPT_SHORT[dept] ?? dept);
+    });
   }
 
   // Interactive hover crosshair & highlight dots
@@ -468,13 +546,23 @@ function draw() {
             `On view today: <b>${fmtNum(d.onView)}</b> (${fmtPct(d.rate)})<br>` +
             `In storage: ${fmtNum(d.inStorage)}${note}`
           );
-        } else {
+        } else if (mode === "method") {
           const breakdown = d.methods
             .filter(m => m.objects > 0)
-            .map(m => `${m.method}: ${fmtNum(m.objects)} (${fmtNum(m.onView)} on view)`)
+            .map(m => `${m.name}: ${fmtNum(m.objects)} (${fmtNum(m.onView)} on view)`)
             .join("<br>");
           showTooltip(event,
             `<b>${title}</b> (${fmtNum(d.objects)} acquired; ${fmtPct(d.rate)} on view)<br>${breakdown}${note}`
+          );
+        } else {
+          const topDepts = [...d.departments]
+            .filter(item => item.objects > 0)
+            .sort((a, b) => b.objects - a.objects)
+            .slice(0, 5)
+            .map(item => `${DEPT_SHORT[item.name] ?? item.name}: ${fmtNum(item.objects)} (${fmtNum(item.onView)} on view)`)
+            .join("<br>");
+          showTooltip(event,
+            `<b>${title}</b> (${fmtNum(d.objects)} acquired; ${fmtPct(d.rate)} on view)<br>${topDepts}${note}`
           );
         }
       })
