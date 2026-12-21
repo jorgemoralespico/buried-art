@@ -1,22 +1,22 @@
-// Collecting Eras: How the Met's acquisition strategy shifted (1870s-2020s)
+// Collecting Eras: Mirrored "Above Ground vs. Buried" Area Chart (1870s-2020s)
 // Data: collecting_eras.csv (made by src/collecting_eras.py)
 
-import {PIGMENTS, INK, INK_2, GRAPHITE, roughRect, roughAxis, roughLine} from "./paint.js";
+import {PIGMENTS, INK, INK_2, GRAPHITE, roughSvg, roughRect, roughLine} from "./paint.js";
 
 const DATA_PATH = "/data/collecting_eras.csv";
 
 const width = 960;
-const height = 500;
-const margin = {top: 86, right: 64, bottom: 72, left: 62};
+const height = 520;
+const margin = {top: 64, right: 36, bottom: 76, left: 66};
 const w = width - margin.left - margin.right;
 const h = height - margin.top - margin.bottom;
 
 const CHART_ID = "collecting-eras-chart";
-const TITLE = "Collecting Eras: Acquisitions by Decade (1870s–2020s)";
+const TITLE = "Collecting Eras: Above Ground vs. Buried (1870s–2020s)";
 const QUESTION = "When did the Met acquire what is on view today, and how did its collecting strategy change?";
 
 const ON_VIEW_COLOR = PIGMENTS.verdigris;
-const RATE_COLOR = PIGMENTS.vermilion;
+const ON_VIEW_STROKE = "#146b53";
 const CALLOUT_COLOR = "#9a9082";
 
 const METHOD_ORDER = ["MMA excavations", "Purchase", "Gift", "Bequest", "Other"];
@@ -28,21 +28,20 @@ const METHOD_COLORS = {
   "Other": GRAPHITE,
 };
 
-// Landmark single-year spikes mapped to their decade (staggered y-bands prevent overlap)
-const CALLOUTS = [
-  {decade: 1910, label: "1917 Morgan & Egypt", yPos: 22, anchor: "middle"},
-  {decade: 1960, label: "1963 Burdick", yPos: -10, anchor: "middle"},
-  {decade: 1990, label: "1994 Walker Evans", yPos: 120, anchor: "end", dx: -6},
-  {decade: 2000, label: "2009 Brooklyn Costume", yPos: 162, anchor: "middle"},
-  {decade: 2010, label: "2011 Bothmer", yPos: 92, anchor: "start", dx: 6},
-];
-
 const ERAS = [
   {label: "Founding", start: 1870, end: 1900},
   {label: "Gallery-building", start: 1910, end: 1930},
   {label: "Paper & Burdick", start: 1940, end: 1960},
   {label: "Gifts & mega-archives", start: 1970, end: 2020},
 ];
+
+const SPIKE_NOTES = {
+  1910: "1917 Morgan gift & MMA Egypt",
+  1960: "1963 Burdick gift (38.8k)",
+  1990: "1994 Walker Evans Archive (8.0k)",
+  2000: "2009 Brooklyn Museum Costume (7.9k)",
+  2010: "2011 Bothmer Greek fragments (16.3k)",
+};
 
 const container = d3.select(`#${CHART_ID}`);
 if (container.empty()) {
@@ -72,7 +71,7 @@ const controls = container.append("div")
 let mode = "display"; // "display" | "method"
 
 const displayBtn = controls.append("button")
-  .text("On view vs. In storage")
+  .text("Above ground vs. Buried")
   .on("click", () => {
     mode = "display";
     updateControls();
@@ -97,6 +96,7 @@ function updateControls() {
 // SVG
 const svg = container.append("svg")
   .attr("viewBox", `0 0 ${width} ${height}`);
+const rc = roughSvg(svg.node());
 
 const g = svg.append("g")
   .attr("transform", `translate(${margin.left},${margin.top})`);
@@ -125,8 +125,8 @@ const raw = await d3.csv(DATA_PATH, d3.autoType);
 const fmtNum = d3.format(",");
 const fmtPct = d3.format(".1%");
 
-function buildDecades(scope) {
-  const rows = raw.filter(d => d.scope === scope);
+function buildDecades() {
+  const rows = raw.filter(d => d.scope === "All departments");
   const byDecade = d3.group(rows, d => d.decade);
   const decades = [...byDecade.keys()].sort((a, b) => a - b);
   return decades.map(decade => {
@@ -134,77 +134,95 @@ function buildDecades(scope) {
     const byMethod = new Map(items.map(d => [d.method, d]));
     const objects = d3.sum(items, d => d.objects);
     const onView = d3.sum(items, d => d.on_view);
-    const methods = METHOD_ORDER.map(m => {
-      const r = byMethod.get(m);
-      return {method: m, objects: r ? r.objects : 0, onView: r ? r.on_view : 0};
-    });
-    return {
+    const entry = {
       decade,
       label: `${decade}s`,
       objects,
       onView,
       inStorage: objects - onView,
       rate: objects > 0 ? onView / objects : 0,
-      methods,
+      methods: [],
     };
+    for (const m of METHOD_ORDER) {
+      const r = byMethod.get(m);
+      const ov = r ? r.on_view : 0;
+      const tot = r ? r.objects : 0;
+      const st = tot - ov;
+      entry.methods.push({method: m, objects: tot, onView: ov, inStorage: st});
+      entry[`ov_${m}`] = ov;
+      entry[`st_${m}`] = st;
+    }
+    return entry;
   });
 }
+
+const decades = buildDecades();
 
 function draw() {
   g.selectAll("*").remove();
   hideTooltip();
 
-  const decades = buildDecades("All departments");
+  const x = d3.scaleLinear()
+    .domain([1870, 2020])
+    .range([14, w - 14]);
 
-  const x = d3.scaleBand()
-    .domain(decades.map(d => d.decade))
-    .range([0, w])
-    .padding(0.24);
-
-  const yMax = d3.max(decades, d => d.objects);
+  // Shared truthful scale: 1 px = same object count above and below the gallery floor
   const y = d3.scaleLinear()
-    .domain([0, yMax * 1.12])
-    .range([h, 0])
-    .nice();
+    .domain([-82000, 15000])
+    .range([h, 0]);
 
-  // Left y-axis (object count)
-  roughAxis(
-    g.append("g").attr("class", "axis y-axis"),
-    y, "left",
-    {ticks: 5, format: d3.format("~s"), gridLength: w}
-  );
+  const floorY = y(0);
+
+  // Horizontal gridlines & left y-axis
+  const yTicks = [10000, 0, -20000, -40000, -60000, -80000];
+  const gridLayer = g.append("g").attr("class", "grid");
+  for (const t of yTicks) {
+    const ty = y(t);
+    if (t !== 0) {
+      roughLine(gridLayer, 0, ty, w, ty, {color: "#d4cec4", width: 0.6});
+    }
+    gridLayer.append("text")
+      .attr("x", -10)
+      .attr("y", ty)
+      .attr("dy", "0.35em")
+      .attr("text-anchor", "end")
+      .attr("font-size", 10)
+      .attr("fill", t > 0 ? ON_VIEW_STROKE : INK_2)
+      .text(t === 0 ? "0" : d3.format("~s")(Math.abs(t)));
+  }
+
+  roughLine(gridLayer, 0, 0, 0, h, {color: GRAPHITE, width: 0.9});
 
   g.append("text")
     .attr("class", "axis-label")
     .attr("transform", "rotate(-90)")
     .attr("x", -h / 2)
-    .attr("y", -46)
+    .attr("y", -48)
     .attr("text-anchor", "middle")
     .attr("font-size", 11)
     .attr("fill", INK_2)
-    .text("Objects acquired");
+    .text("Objects acquired per decade");
 
-  // Bottom x-axis (decades)
+  // Bottom x-axis (decades + era brackets)
   const xAxis = g.append("g")
     .attr("class", "axis x-axis")
     .attr("transform", `translate(0,${h})`);
-  roughLine(xAxis, 0, 0, w, 0);
+  roughLine(xAxis, 0, 0, w, 0, {color: GRAPHITE, width: 0.8});
 
   xAxis.selectAll("text")
     .data(decades)
     .join("text")
-      .attr("x", d => x(d.decade) + x.bandwidth() / 2)
+      .attr("x", d => x(d.decade))
       .attr("y", 18)
       .attr("text-anchor", "middle")
       .attr("font-size", 10.5)
       .attr("fill", INK_2)
       .text(d => d.decade === 2020 ? "2020–26" : d.label);
 
-  // Era brackets below decade labels
   const eraGroup = g.append("g").attr("class", "era-brackets");
   for (const era of ERAS) {
-    const x0 = x(era.start) + 2;
-    const x1 = x(era.end) + x.bandwidth() - 2;
+    const x0 = x(era.start) - 10;
+    const x1 = x(era.end) + 10;
     const by = h + 32;
     eraGroup.append("path")
       .attr("d", `M${x0},${by - 4} V${by} H${x1} V${by - 4}`)
@@ -220,169 +238,181 @@ function draw() {
       .text(era.label);
   }
 
-  // Bars
-  const barsLayer = g.append("g").attr("class", "bars");
+  // Area layers
+  const areaLayer = g.append("g").attr("class", "areas");
 
-  for (const d of decades) {
-    const bx = x(d.decade);
-    const bw = x.bandwidth();
-
-    if (mode === "display") {
-      const yTop = y(d.objects);
-      const ySplit = y(d.onView);
-      const storageH = ySplit - yTop;
-      const onViewH = h - ySplit;
-
-      if (storageH >= 1) {
-        roughRect(barsLayer, bx, yTop, bw, storageH, {hatch: true});
-      }
-      if (onViewH >= 1) {
-        roughRect(barsLayer, bx, ySplit, bw, onViewH, {fill: ON_VIEW_COLOR});
-      }
-    } else {
-      let acc = 0;
-      for (const m of d.methods) {
-        if (m.objects <= 0) continue;
-        const y0 = y(acc);
-        const y1 = y(acc + m.objects);
-        const segH = y0 - y1;
-        if (segH >= 0.8) {
-          roughRect(barsLayer, bx, y1, bw, segH, {
-            fill: METHOD_COLORS[m.method],
-            stroke: METHOD_COLORS[m.method],
-            strokeWidth: 0.6,
-          });
-        }
-        acc += m.objects;
-      }
-    }
-  }
-
-  // Right y-axis & % on view overlay line (in "display" mode)
   if (mode === "display") {
-    const yRate = d3.scaleLinear().domain([0, 0.30]).range([h, 0]);
+    const aboveArea = d3.area()
+      .x(d => x(d.decade))
+      .y0(floorY)
+      .y1(d => y(d.onView))
+      .curve(d3.curveMonotoneX);
 
-    const rAxis = g.append("g")
-      .attr("class", "axis y-axis-right")
-      .attr("transform", `translate(${w},0)`);
-    roughLine(rAxis, 0, 0, 0, h, {color: RATE_COLOR, width: 0.9});
+    const belowArea = d3.area()
+      .x(d => x(d.decade))
+      .y0(floorY)
+      .y1(d => y(-d.inStorage))
+      .curve(d3.curveMonotoneX);
 
-    for (const t of yRate.ticks(4)) {
-      const ty = yRate(t);
-      rAxis.append("text")
-        .attr("x", 8)
-        .attr("y", ty)
-        .attr("dy", "0.35em")
-        .attr("font-size", 10)
-        .attr("fill", RATE_COLOR)
-        .text(d3.format(".0%")(t));
-    }
+    const belowPathD = belowArea(decades);
+    const abovePathD = aboveArea(decades);
 
-    rAxis.append("text")
-      .attr("transform", "rotate(90)")
-      .attr("x", h / 2)
-      .attr("y", -46)
-      .attr("text-anchor", "middle")
-      .attr("font-size", 11)
-      .attr("fill", RATE_COLOR)
-      .text("% still on view today");
+    // Subtle paper tint + Rough.js hatching for buried objects
+    areaLayer.append("path")
+      .attr("d", belowPathD)
+      .attr("fill", "#e8e0d2")
+      .attr("fill-opacity", 0.5);
 
-    const lineGen = d3.line()
-      .x(d => x(d.decade) + x.bandwidth() / 2)
-      .y(d => yRate(d.rate));
+    areaLayer.append(() => rc.path(belowPathD, {
+      fill: "#9e9588",
+      fillStyle: "hachure",
+      hachureAngle: -45,
+      hachureGap: 6,
+      fillWeight: 0.75,
+      stroke: INK_2,
+      strokeWidth: 1.1,
+      roughness: 0.4,
+      seed: 11,
+    }));
 
-    g.append("path")
-      .datum(decades)
-      .attr("fill", "none")
-      .attr("stroke", RATE_COLOR)
-      .attr("stroke-width", 2)
-      .attr("d", lineGen);
+    // Solid pigment ridge for on-view objects
+    areaLayer.append("path")
+      .attr("d", abovePathD)
+      .attr("fill", ON_VIEW_COLOR)
+      .attr("fill-opacity", 0.88)
+      .attr("stroke", ON_VIEW_STROKE)
+      .attr("stroke-width", 1.6);
 
-    const dots = g.append("g").attr("class", "rate-dots");
-    for (const d of decades) {
-      const cx = x(d.decade) + x.bandwidth() / 2;
-      const cy = yRate(d.rate);
-      dots.append("circle")
-        .attr("cx", cx)
-        .attr("cy", cy)
-        .attr("r", 3.2)
-        .attr("fill", RATE_COLOR)
+    // Small points along the on-view ridge
+    areaLayer.selectAll("circle.ov-dot")
+      .data(decades)
+      .join("circle")
+        .attr("class", "ov-dot")
+        .attr("cx", d => x(d.decade))
+        .attr("cy", d => y(d.onView))
+        .attr("r", 2.3)
+        .attr("fill", ON_VIEW_STROKE);
+  } else {
+    // Stacked mirrored areas by acquisition method
+    const aboveStack = d3.stack()
+      .keys(METHOD_ORDER.map(m => `ov_${m}`))
+      (decades);
+
+    const belowStack = d3.stack()
+      .keys(METHOD_ORDER.map(m => `st_${m}`))
+      (decades);
+
+    const aboveGen = d3.area()
+      .x(d => x(d.data.decade))
+      .y0(d => y(d[0]))
+      .y1(d => y(d[1]))
+      .curve(d3.curveMonotoneX);
+
+    const belowGen = d3.area()
+      .x(d => x(d.data.decade))
+      .y0(d => y(-d[0]))
+      .y1(d => y(-d[1]))
+      .curve(d3.curveMonotoneX);
+
+    // Draw buried stacks (slightly softer opacity) and above-ground stacks (full opacity)
+    for (let i = 0; i < METHOD_ORDER.length; i++) {
+      const m = METHOD_ORDER[i];
+      areaLayer.append("path")
+        .datum(belowStack[i])
+        .attr("d", belowGen)
+        .attr("fill", METHOD_COLORS[m])
+        .attr("fill-opacity", 0.62)
         .attr("stroke", "#faf6ee")
-        .attr("stroke-width", 1.2);
-    }
+        .attr("stroke-width", 0.6);
 
-    // Highlight key rate labels (peak 1910s, trough 1960s, rebound 2020s)
-    const labelDecades = new Set([1910, 1960, 2020]);
-    for (const d of decades) {
-      if (!labelDecades.has(d.decade)) continue;
-      const cx = x(d.decade) + x.bandwidth() / 2;
-      const cy = yRate(d.rate);
-      dots.append("text")
-        .attr("x", cx)
-        .attr("y", cy - 10)
-        .attr("text-anchor", "middle")
-        .attr("font-size", 10)
-        .attr("font-weight", 700)
-        .attr("fill", RATE_COLOR)
-        .text(fmtPct(d.rate));
+      areaLayer.append("path")
+        .datum(aboveStack[i])
+        .attr("d", aboveGen)
+        .attr("fill", METHOD_COLORS[m])
+        .attr("fill-opacity", 0.92)
+        .attr("stroke", "#faf6ee")
+        .attr("stroke-width", 0.5);
     }
   }
 
-  // Landmark spike callouts (staggered non-overlapping stems above bars)
-  const calloutLayer = g.append("g").attr("class", "callouts");
-  for (const c of CALLOUTS) {
-    const d = decades.find(r => r.decade === c.decade);
-    if (!d) continue;
-    const cx = x(d.decade) + x.bandwidth() / 2;
-    const barTop = y(d.objects);
-    const labelY = Math.min(barTop - 16, c.yPos);
-    calloutLayer.append("line")
-      .attr("x1", cx).attr("y1", barTop - 3)
-      .attr("x2", cx).attr("y2", labelY + 4)
+  // Prominent Gallery Floor line at y = 0
+  g.append("line")
+    .attr("x1", 0).attr("y1", floorY)
+    .attr("x2", w).attr("y2", floorY)
+    .attr("stroke", INK)
+    .attr("stroke-width", 1.5);
+
+  // Above / below directional labels near left edge
+  g.append("text")
+    .attr("x", 10)
+    .attr("y", floorY - 8)
+    .attr("font-size", 10)
+    .attr("font-weight", 700)
+    .attr("fill", mode === "display" ? ON_VIEW_STROKE : INK)
+    .text("▲ On view today");
+
+  g.append("text")
+    .attr("x", 10)
+    .attr("y", floorY + 14)
+    .attr("font-size", 10)
+    .attr("font-weight", 700)
+    .attr("fill", INK_2)
+    .text("▼ Buried in storage");
+
+  // Milestone pins (cleanly placed in open space above/below the silhouette)
+  const pins = g.append("g").attr("class", "callouts");
+
+  function addPin(decade, side, targetY, text, anchor = "middle", dx = 0) {
+    const d = decades.find(r => r.decade === decade);
+    if (!d) return;
+    const cx = x(decade);
+    const edgeY = side === "above" ? y(d.onView) : y(-d.inStorage);
+    const stemStart = side === "above" ? edgeY - 3 : edgeY + 3;
+    const stemEnd = side === "above" ? targetY + 4 : targetY - 11;
+    pins.append("line")
+      .attr("x1", cx).attr("y1", stemStart)
+      .attr("x2", cx).attr("y2", stemEnd)
       .attr("stroke", CALLOUT_COLOR)
       .attr("stroke-width", 1.15);
-    calloutLayer.append("circle")
-      .attr("cx", cx).attr("cy", barTop - 3).attr("r", 2.2)
+    pins.append("circle")
+      .attr("cx", cx).attr("cy", stemStart).attr("r", 2.3)
       .attr("fill", CALLOUT_COLOR);
-    calloutLayer.append("text")
-      .attr("x", cx + (c.dx ?? 0))
-      .attr("y", labelY)
-      .attr("text-anchor", c.anchor ?? "middle")
+    pins.append("text")
+      .attr("x", cx + dx)
+      .attr("y", targetY)
+      .attr("text-anchor", anchor)
       .attr("font-size", 9.8)
-      .attr("fill", INK_2)
-      .text(c.label);
+      .attr("font-weight", decade === 1910 || decade === 1960 ? 600 : 400)
+      .attr("fill", decade === 1910 && mode === "display" ? ON_VIEW_STROKE : INK_2)
+      .text(text);
   }
+
+  addPin(1910, "above", -2, "1910s peak: 10.4k on view (26.7%)", "start", -12);
+  addPin(1960, "below", h - 10, "1963 Burdick (38.8k)", "middle", 0);
+  addPin(1990, "below", y(-24645) + 42, "1994 Walker Evans", "end", -6);
+  addPin(2000, "below", y(-29464) + 90, "2009 Brooklyn Costume", "middle", 0);
+  addPin(2010, "below", y(-38266) + 36, "2011 Bothmer", "start", -4);
 
   // Legend (top-left above plot area)
   const legend = g.append("g")
     .attr("class", "legend")
-    .attr("transform", `translate(0, ${-margin.top + 14})`);
+    .attr("transform", `translate(0, ${-margin.top + 16})`);
 
   if (mode === "display") {
     const items = [
-      {label: "On view today", type: "rect", style: {fill: ON_VIEW_COLOR}},
-      {label: "In storage", type: "rect", style: {hatch: true}},
-      {label: "% still on view today", type: "line"},
+      {label: "On view today (above gallery floor)", style: {fill: ON_VIEW_COLOR}},
+      {label: "Buried in storage (below gallery floor)", style: {hatch: true}},
     ];
     let lx = 0;
     for (const item of items) {
       const ig = legend.append("g").attr("transform", `translate(${lx}, 0)`);
-      if (item.type === "rect") {
-        roughRect(ig, 0, 0, 16, 10, item.style);
-      } else {
-        ig.append("line")
-          .attr("x1", 0).attr("y1", 5).attr("x2", 16).attr("y2", 5)
-          .attr("stroke", RATE_COLOR).attr("stroke-width", 2);
-        ig.append("circle")
-          .attr("cx", 8).attr("cy", 5).attr("r", 3)
-          .attr("fill", RATE_COLOR);
-      }
+      roughRect(ig, 0, 0, 16, 10, item.style);
       ig.append("text")
         .attr("x", 22).attr("y", 5).attr("dy", "0.35em")
         .attr("font-size", 10.5)
-        .attr("fill", item.type === "line" ? RATE_COLOR : INK)
+        .attr("fill", INK)
         .text(item.label);
-      lx += item.label.length * 6.5 + 38;
+      lx += item.label.length * 6.0 + 40;
     }
   } else {
     let lx = 0;
@@ -398,40 +428,58 @@ function draw() {
     }
   }
 
-  // Hover bands per decade
-  const hoverLayer = g.append("g").attr("class", "hover-bands");
-  hoverLayer.selectAll("rect")
+  // Interactive hover crosshair & highlight dots
+  const focus = g.append("g").style("display", "none");
+  const focusLine = focus.append("line")
+    .attr("y1", 0).attr("y2", h)
+    .attr("stroke", CALLOUT_COLOR)
+    .attr("stroke-width", 1.1)
+    .attr("stroke-dasharray", "3,3");
+  const focusTop = focus.append("circle")
+    .attr("r", 4).attr("fill", ON_VIEW_STROKE)
+    .attr("stroke", "#faf6ee").attr("stroke-width", 1.4);
+  const focusBot = focus.append("circle")
+    .attr("r", 4).attr("fill", INK_2)
+    .attr("stroke", "#faf6ee").attr("stroke-width", 1.4);
+
+  const step = x(1880) - x(1870);
+  g.append("g").attr("class", "hover-bands")
+    .selectAll("rect")
     .data(decades)
     .join("rect")
-      .attr("x", d => x(d.decade) - (x.step() - x.bandwidth()) / 2)
+      .attr("x", d => x(d.decade) - step / 2)
       .attr("y", 0)
-      .attr("width", x.step())
+      .attr("width", step)
       .attr("height", h)
-      .attr("fill", INK)
-      .attr("fill-opacity", 0)
-      .on("mouseenter", event => d3.select(event.currentTarget).attr("fill-opacity", 0.05))
+      .attr("fill", "transparent")
+      .on("mouseenter", (event, d) => {
+        focus.style("display", null);
+        const cx = x(d.decade);
+        focusLine.attr("x1", cx).attr("x2", cx);
+        focusTop.attr("cx", cx).attr("cy", y(d.onView));
+        focusBot.attr("cx", cx).attr("cy", y(-d.inStorage));
+      })
       .on("mousemove", (event, d) => {
         const title = d.decade === 2020 ? "2020–2026" : d.label;
-        const callout = CALLOUTS.find(c => c.decade === d.decade);
-        const note = callout ? `<br><i>Spike: ${callout.label}</i>` : "";
+        const note = SPIKE_NOTES[d.decade] ? `<br><i>${SPIKE_NOTES[d.decade]}</i>` : "";
         if (mode === "display") {
           showTooltip(event,
-            `<b>${title}</b><br>` +
-            `${fmtNum(d.objects)} objects acquired<br>` +
-            `${fmtNum(d.onView)} still on view (<b>${fmtPct(d.rate)}</b>)${note}`
+            `<b>${title}</b> (${fmtNum(d.objects)} acquired)<br>` +
+            `On view today: <b>${fmtNum(d.onView)}</b> (${fmtPct(d.rate)})<br>` +
+            `In storage: ${fmtNum(d.inStorage)}${note}`
           );
         } else {
           const breakdown = d.methods
             .filter(m => m.objects > 0)
-            .map(m => `${m.method}: ${fmtNum(m.objects)} (${fmtPct(m.objects / d.objects)})`)
+            .map(m => `${m.method}: ${fmtNum(m.objects)} (${fmtNum(m.onView)} on view)`)
             .join("<br>");
           showTooltip(event,
-            `<b>${title}</b> (${fmtNum(d.objects)} acquired)<br>${breakdown}${note}`
+            `<b>${title}</b> (${fmtNum(d.objects)} acquired; ${fmtPct(d.rate)} on view)<br>${breakdown}${note}`
           );
         }
       })
-      .on("mouseleave", event => {
-        d3.select(event.currentTarget).attr("fill-opacity", 0);
+      .on("mouseleave", () => {
+        focus.style("display", "none");
         hideTooltip();
       });
 }
