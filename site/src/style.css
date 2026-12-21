@@ -490,3 +490,11 @@ main { position: relative; }
 .find-row figcaption strong { color: var(--ink); margin-right: 4px; }
 .find-row .find-credit { grid-column: 1 / -1; margin: 0; font-size: 0.75rem; color: var(--ink-2); }
 @media (max-width: 650px) { .find-row { grid-template-columns: 1fr; } }
+
+/* Subtle build stamp in footer while iterating */
+.build-stamp {
+  margin-left: 8px;
+  font-size: 0.78rem;
+  color: var(--ink-2);
+  opacity: 0.75;
+}
