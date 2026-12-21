@@ -502,9 +502,11 @@ main { position: relative; }
   opacity: 0.75;
 }
 
-/* Story Fig. 4: leader lines from excavation bars down to example photos */
-#q11-chart .find-row { margin: 36px 0 4px; position: relative; z-index: 1; }
-#q11-chart svg.season-leaders {
+/* Story Fig. 4 & Fig. 7: leader lines from chart bars down to example photos */
+#q11-chart .find-row,
+#q9-chart .find-row { margin: 36px 0 4px; position: relative; z-index: 1; }
+#q11-chart svg.season-leaders,
+#q9-chart svg.donor-leaders {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -516,5 +518,6 @@ main { position: relative; }
   z-index: 2;
 }
 @media (max-width: 650px) {
-  #q11-chart svg.season-leaders { display: none; }
+  #q11-chart svg.season-leaders,
+  #q9-chart svg.donor-leaders { display: none; }
 }

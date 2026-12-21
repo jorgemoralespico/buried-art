@@ -77,7 +77,7 @@ const pieSvg = container
 
 const radius = 150;
 const pieG = pieSvg.append("g")
-  .attr("transform", `translate(${width / 2 - 60},${pieHeight / 2})`);
+  .attr("transform", `translate(${width / 2},${pieHeight / 2})`);
 
 const pie = d3.pie()
   .value(d => d.onView)

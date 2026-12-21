@@ -234,17 +234,70 @@ function draw(rows, kind) {
     .attr("dy", "0.35em")
     .attr("font-size", 10)
     .text(d => d.label);
+  // Redraw optional donor leader lines (only on the donors view)
+  if (typeof drawLeaders === "function") drawLeaders(kind, x, y);
+}
+
+// Optional leader lines from donor bars down to example photos (used on the story page)
+const donorFinds = container.node().querySelector(".find-row[data-donor-finds]");
+let drawLeaders = null;
+let lastState = null;
+
+if (donorFinds) {
+  container.node().append(donorFinds);
+  const layer = container.append("svg").attr("class", "donor-leaders");
+  drawLeaders = (kind, x, y) => {
+    if (kind !== undefined) lastState = {kind, x, y};
+    if (!lastState) return;
+    layer.selectAll("*").remove();
+    if (lastState.kind !== "donor") {
+      layer.style("display", "none");
+      return;
+    }
+    layer.style("display", null);
+    const lb = layer.node().getBoundingClientRect();
+    const sb = svg.node().getBoundingClientRect();
+    if (!lb.width || !sb.width) return;
+    const unit = sb.width / width;
+    layer.attr("viewBox", `0 0 ${lb.width} ${lb.height}`);
+    for (const fig of donorFinds.querySelectorAll("figure[data-donor]")) {
+      const d = donors.find(r => r.donor === fig.dataset.donor);
+      if (!d) continue;
+      const img = fig.querySelector("img");
+      if (!img) continue;
+      const frac = +(fig.dataset.anchor ?? 0.75);
+      const bx = sb.left - lb.left + (margin.left + lastState.x(d.objects) * frac) * unit;
+      const by = sb.top - lb.top + (margin.top + lastState.y(d.donor) + lastState.y.bandwidth() / 2) * unit;
+      const fb = img.getBoundingClientRect();
+      const fx = fb.left - lb.left + fb.width / 2;
+      const fy = fb.top - lb.top - 6;
+      layer.append("line")
+        .attr("x1", bx).attr("y1", by)
+        .attr("x2", fx).attr("y2", fy)
+        .attr("stroke", INK).attr("stroke-width", 1.5);
+      layer.append("circle")
+        .attr("cx", bx).attr("cy", by).attr("r", 3.5)
+        .attr("fill", INK);
+    }
+  };
+  window.addEventListener("resize", () => drawLeaders());
+  if (typeof ResizeObserver !== "undefined") {
+    new ResizeObserver(() => drawLeaders()).observe(container.node());
+  }
+  for (const img of donorFinds.querySelectorAll("img")) {
+    if (!img.complete) img.addEventListener("load", () => drawLeaders());
+  }
 }
 
 draw(donors, "donor");
 setActive(donorsBtn);
 
-// Card strip: example trading cards from the Burdick collection
+// Card strip: example trading cards from the Burdick collection (omitted when story donor photos are embedded)
 // Data: q9_burdick_cards.json (made by src/burdick_cards.py, which asks the Met API for image links).
 // The images load from the Met's own site. If the file is missing, the strip is left out.
 const CARDS_PATH = "/data/q9_burdick_cards.json";
 
-const cards = await d3.json(CARDS_PATH).catch(() => []);
+const cards = donorFinds ? [] : await d3.json(CARDS_PATH).catch(() => []);
 
 if (cards.length > 0) {
   const strip = container.append("section")
