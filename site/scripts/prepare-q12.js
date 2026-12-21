@@ -47,7 +47,7 @@ function donorOf(creditLine, burdick) {
 
 // How a non-Burdick object was acquired: the first of these words in the credit line
 // (same rule as src/acquisitions.py), so "Rogers Fund and Edward S. Harkness Gift" is a purchase
-const METHODS = [["gift", /\bgift\b/], ["bequest", /\bbequest\b/], ["purchase", /\bpurchase|\bfund\b/]];
+const METHODS = [["gift", /\bgift\b/], ["bequest", /\bbequest\b/], ["purchase", /\bpurchase|\bfunds?\b/]];
 function methodOf(creditLine) {
   const text = creditLine.toLowerCase();
   let best = "other", bestAt = Infinity;
@@ -58,7 +58,7 @@ function methodOf(creditLine) {
   return best;
 }
 
-// Panel 1 sources: the few donors behind large blocks of the top artists get their own column,
+// Panel 1 sources: the few donors/archives behind large blocks of the top artists get their own column,
 // every other gift or bequest goes into otherDonors, the rest by method (purchase / other)
 const NAMED_DONORS = {
   [BURDICK]: "burdick",
@@ -67,8 +67,9 @@ const NAMED_DONORS = {
   "Mrs. Edwin De T. Bechtel": "bechtel",
   "Felicia Meyer Marsh": "marsh",
 };
-const SOURCES = ["burdick", "brewster", "bechtel", "marsh", "otherDonors", "purchase", "other"];
+const SOURCES = ["burdick", "evansArchive", "brewster", "bechtel", "marsh", "otherDonors", "purchase", "other"];
 function sourceOf(creditLine, donor) {
+  if (/walker evans archive/i.test(creditLine)) return "evansArchive";
   if (donor && NAMED_DONORS[donor]) return NAMED_DONORS[donor];
   const method = methodOf(creditLine);
   return method === "gift" || method === "bequest" ? "otherDonors" : method;

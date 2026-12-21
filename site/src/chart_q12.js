@@ -63,6 +63,8 @@ const BURDICK_COLOR = PIGMENTS.vermilion;
 // so one man (Burdick) is not shown on the same footing as hundreds of donors.
 const ACQUISITIONS = [
   {key: "burdick", label: "Jefferson R. Burdick", color: BURDICK_COLOR},
+  {key: "evansArchive", label: "Walker Evans Archive (1994)", color: PIGMENTS.indigo,
+   note: "acquired from the Estate of Walker Evans"},
   {key: "brewster", label: "William Brewster", color: PIGMENTS.madder},
   {key: "bechtel", label: "Edwin De T. Bechtel", color: PIGMENTS.verdigris,
    note: "includes gifts from Mrs. Edwin De T. Bechtel"},
