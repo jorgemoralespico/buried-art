@@ -1,0 +1,139 @@
+decade,scope,method,objects,on_view
+1870,All departments,Purchase,6213,907
+1870,All departments,Gift,442,31
+1870,All departments,Bequest,3,0
+1870,All departments,Other,1,1
+1880,All departments,Purchase,940,15
+1880,All departments,Gift,4633,576
+1880,All departments,Bequest,453,11
+1880,All departments,Other,3192,278
+1890,All departments,Purchase,1262,391
+1890,All departments,Gift,6144,426
+1890,All departments,Bequest,2180,224
+1890,All departments,Other,9,1
+1900,All departments,MMA excavations,553,379
+1900,All departments,Purchase,9829,1014
+1900,All departments,Gift,8091,1508
+1900,All departments,Bequest,154,7
+1900,All departments,Other,113,9
+1910,All departments,MMA excavations,5012,4069
+1910,All departments,Purchase,15360,1531
+1910,All departments,Gift,15438,4308
+1910,All departments,Bequest,2811,368
+1910,All departments,Other,150,81
+1920,All departments,MMA excavations,5124,3897
+1920,All departments,Purchase,19956,2805
+1920,All departments,Gift,16525,1403
+1920,All departments,Bequest,5757,599
+1920,All departments,Other,1823,569
+1930,All departments,MMA excavations,1920,1327
+1930,All departments,Purchase,14521,1020
+1930,All departments,Gift,11725,673
+1930,All departments,Bequest,7706,1122
+1930,All departments,Other,1420,123
+1940,All departments,MMA excavations,224,10
+1940,All departments,Purchase,18187,789
+1940,All departments,Gift,16602,639
+1940,All departments,Bequest,3094,379
+1940,All departments,Other,1542,140
+1950,All departments,Purchase,23624,688
+1950,All departments,Gift,15183,511
+1950,All departments,Bequest,5821,111
+1950,All departments,Other,1059,129
+1960,All departments,Purchase,14856,651
+1960,All departments,Gift,55597,677
+1960,All departments,Bequest,1811,123
+1960,All departments,Other,1002,108
+1970,All departments,Purchase,7907,694
+1970,All departments,Gift,18087,843
+1970,All departments,Bequest,4782,693
+1970,All departments,Other,3431,631
+1980,All departments,MMA excavations,1,1
+1980,All departments,Purchase,5310,552
+1980,All departments,Gift,19546,818
+1980,All departments,Bequest,2988,74
+1980,All departments,Other,819,468
+1990,All departments,MMA excavations,15,14
+1990,All departments,Purchase,5507,501
+1990,All departments,Gift,9634,633
+1990,All departments,Bequest,2161,76
+1990,All departments,Other,8590,38
+2000,All departments,MMA excavations,20,13
+2000,All departments,Purchase,8044,591
+2000,All departments,Gift,20088,391
+2000,All departments,Bequest,1896,80
+2000,All departments,Other,526,35
+2010,All departments,MMA excavations,4,3
+2010,All departments,Purchase,7833,607
+2010,All departments,Gift,28479,949
+2010,All departments,Bequest,3161,58
+2010,All departments,Other,442,36
+2020,All departments,MMA excavations,12,0
+2020,All departments,Purchase,3594,382
+2020,All departments,Gift,6880,379
+2020,All departments,Bequest,509,152
+2020,All departments,Other,245,14
+1870,Without Egyptian Art,Purchase,6209,904
+1870,Without Egyptian Art,Gift,442,31
+1870,Without Egyptian Art,Bequest,3,0
+1870,Without Egyptian Art,Other,1,1
+1880,Without Egyptian Art,Purchase,936,11
+1880,Without Egyptian Art,Gift,4414,373
+1880,Without Egyptian Art,Bequest,453,11
+1880,Without Egyptian Art,Other,3112,214
+1890,Without Egyptian Art,Purchase,1262,391
+1890,Without Egyptian Art,Gift,5620,194
+1890,Without Egyptian Art,Bequest,2178,222
+1890,Without Egyptian Art,Other,9,1
+1900,Without Egyptian Art,Purchase,9406,913
+1900,Without Egyptian Art,Gift,6422,345
+1900,Without Egyptian Art,Bequest,154,7
+1900,Without Egyptian Art,Other,86,9
+1910,Without Egyptian Art,Purchase,14432,942
+1910,Without Egyptian Art,Gift,11803,1568
+1910,Without Egyptian Art,Bequest,2658,229
+1910,Without Egyptian Art,Other,149,80
+1920,Without Egyptian Art,Purchase,17789,1036
+1920,Without Egyptian Art,Gift,15461,609
+1920,Without Egyptian Art,Bequest,5752,596
+1920,Without Egyptian Art,Other,1823,569
+1930,Without Egyptian Art,Purchase,13846,504
+1930,Without Egyptian Art,Gift,11395,415
+1930,Without Egyptian Art,Bequest,6765,348
+1930,Without Egyptian Art,Other,1419,122
+1940,Without Egyptian Art,Purchase,18006,652
+1940,Without Egyptian Art,Gift,16497,558
+1940,Without Egyptian Art,Bequest,3037,329
+1940,Without Egyptian Art,Other,1542,140
+1950,Without Egyptian Art,Purchase,23249,378
+1950,Without Egyptian Art,Gift,15159,494
+1950,Without Egyptian Art,Bequest,5821,111
+1950,Without Egyptian Art,Other,1057,127
+1960,Without Egyptian Art,Purchase,14542,440
+1960,Without Egyptian Art,Gift,55549,645
+1960,Without Egyptian Art,Bequest,1809,122
+1960,Without Egyptian Art,Other,1001,107
+1970,Without Egyptian Art,Purchase,7828,661
+1970,Without Egyptian Art,Gift,18034,798
+1970,Without Egyptian Art,Bequest,4770,681
+1970,Without Egyptian Art,Other,3431,631
+1980,Without Egyptian Art,Purchase,5262,534
+1980,Without Egyptian Art,Gift,19484,771
+1980,Without Egyptian Art,Bequest,2986,72
+1980,Without Egyptian Art,Other,818,467
+1990,Without Egyptian Art,Purchase,5470,470
+1990,Without Egyptian Art,Gift,9537,544
+1990,Without Egyptian Art,Bequest,2158,74
+1990,Without Egyptian Art,Other,8590,38
+2000,Without Egyptian Art,Purchase,8016,566
+2000,Without Egyptian Art,Gift,20078,385
+2000,Without Egyptian Art,Bequest,1895,80
+2000,Without Egyptian Art,Other,526,35
+2010,Without Egyptian Art,Purchase,7788,586
+2010,Without Egyptian Art,Gift,28466,943
+2010,Without Egyptian Art,Bequest,3156,55
+2010,Without Egyptian Art,Other,283,25
+2020,Without Egyptian Art,Purchase,3591,379
+2020,Without Egyptian Art,Gift,6877,377
+2020,Without Egyptian Art,Bequest,332,19
+2020,Without Egyptian Art,Other,245,14

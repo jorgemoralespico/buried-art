@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <title>Collecting Eras | Buried Art</title><link rel="stylesheet" href="../src/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1 class="site-title">Buried Art</h1><p class="site-subtitle">How the collection was built | Collecting eras</p>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Full Story</a>
+      <a href="explore.html" aria-current="page">Explore the Data</a>
+      <a href="../index.html#methodology-and-credits">Methodology</a>
+    </nav>
+  </header>
+  <main>
+    <div id="collecting-eras-chart" class="chart"></div>
+    <section class="analysis">
+      <h2>Analysis</h2>
+      <p>Two-thirds (66.9%) of everything on view at the Met today (29,673 of 44,354 objects with a recorded accession year) was acquired before 1940, even though pre-1940 acquisitions make up only 34.0% of the dated collection. This view tracks 498,573 objects with valid accession years from 1870 through 2026 (99.1% of the Open Access dataset).</p>
+      <p>Between 1906 and 1939, the Met acquired with the galleries directly in mind: museum purchases, the Egyptian Expedition's own digs, and gallery-ready gifts such as J. Pierpont Morgan's 1917 gift pushed the 1910s display rate to 26.7%. Toggling "Exclude Egyptian Art" shows that the pre-1930 era still leads the rest of the century even without Egypt (7% to 14% on view, versus 2.5% in the 1950s and 1.8% in the 1960s).</p>
+      <p>After 1940, acquisition volume shifted toward works on paper and study archives. In the 1950s, 51.7% of acquisitions were purchases, yet only 3.1% are on view because 70% were Drawings and Prints bought through endowed print funds. The 1960s peaked with Jefferson R. Burdick's 1963 gift (38,843 cards, 0.2% on view for the year), followed in recent decades by single-year archive waves: the Walker Evans Archive in 1994 (7,969 objects), the Brooklyn Museum Costume Collection in 2009 (7,871 objects), and Dietrich von Bothmer's Greek vase fragments in 2011 (16,270 objects).</p>
+    </section>
+  </main>
+  <footer><span class="footer-left"><a href="../index.html">Back to Full Story</a></span><a class="footer-ai" href="ai-usage.html">AI Usage</a></footer>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
+  <script type="module" src="../src/chart_collecting_eras.js"></script>
+</body>
+</html>

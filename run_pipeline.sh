@@ -20,6 +20,7 @@ python3 src/aggregate_artists.py
 python3 src/q6_count_female.py
 python3 src/acquisitions.py
 python3 src/highlights.py
+python3 src/collecting_eras.py
 cp data/processed/q1_region_period.csv \
    data/processed/q2_region_period_vs_population.csv \
    data/processed/q3_on_view_region_period.csv \
@@ -29,7 +30,8 @@ cp data/processed/q1_region_period.csv \
    data/processed/q9_methods.csv \
    data/processed/q10_departments.csv \
    data/processed/q10_egypt_origin.csv \
-   data/processed/highlights.csv "$SITE"/
+   data/processed/highlights.csv \
+   data/processed/collecting_eras.csv "$SITE"/
 cp data/processed/gender_by_period.csv "$SITE"/q6_gender_by_period.csv
 cp color/paintings_color.json "$SITE"/
 
