@@ -249,7 +249,7 @@ const mma = groups.find(d => d.group === "MMA excavations").objects;
 //   .attr("class", "question")
 //   .text(`${fmt(mma - dated)} MMA-excavated objects list no season year and are not shown.`);
 
-// Optional right-angle leader lines from field-season bars down to example photos (used on the story page)
+// Optional leader lines from field-season bars down to example photos (used on the story page)
 const finds = container.node().querySelector(".find-row[data-season-finds]");
 if (finds) {
   container.node().append(finds);
@@ -262,29 +262,26 @@ if (finds) {
     if (!lb.width || !sb.width) return;
     const unit = sb.width / width;
     layer.attr("viewBox", `0 0 ${lb.width} ${lb.height}`);
-    const figs = [...finds.querySelectorAll("figure[data-year]")];
-    figs.forEach((fig, idx) => {
+    for (const fig of finds.querySelectorAll("figure[data-year]")) {
       const d = seasons.find(r => r.year === +fig.dataset.year);
-      if (!d) return;
+      if (!d) continue;
       const img = fig.querySelector("img");
-      if (!img) return;
+      if (!img) continue;
       const bx = sb.left - lb.left + (margin.left + xYear(d.year) + xYear.bandwidth() / 2) * unit;
       const by = sb.top - lb.top + (margin.top + yCount(d.objects / 2)) * unit;
       const fb = img.getBoundingClientRect();
       const fx = fb.left - lb.left + fb.width / 2;
       const fy = fb.top - lb.top - 6;
-      const bendY = fy - 14 - (figs.length - 1 - idx) * 6;
-      layer.append("path")
-        .attr("d", `M${bx},${by} V${bendY} H${fx} V${fy}`)
-        .attr("fill", "none")
+      layer.append("line")
+        .attr("x1", bx).attr("y1", by)
+        .attr("x2", fx).attr("y2", fy)
         .attr("stroke", LEADER_COLOR)
         .attr("stroke-width", 1.15)
-        .attr("stroke-linecap", "round")
-        .attr("stroke-linejoin", "round");
+        .attr("stroke-linecap", "round");
       layer.append("circle")
         .attr("cx", bx).attr("cy", by).attr("r", 2.6)
         .attr("fill", LEADER_COLOR);
-    });
+    }
   };
   drawLeaders();
   window.addEventListener("resize", drawLeaders);
