@@ -48,7 +48,7 @@ export const HAND_DRAWN = !/\/(one-page|poster)(\.html)?$/.test(location.pathnam
 
 // How strong the hand-drawn wobble is: 1 = the original sketchy look, 0 = straight lines.
 // Scales every shape's roughness and bowing, and draws single strokes when it is below 1.
-export const ROUGHNESS = 0.4;
+export const ROUGHNESS = 0.15;
 
 const FLAT = {roughness: 0, bowing: 0, disableMultiStroke: true};
 const SHAPES = new Set(["line", "rectangle", "ellipse", "circle", "linearPath", "polygon", "arc", "curve", "path"]);
