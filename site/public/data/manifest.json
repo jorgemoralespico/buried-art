@@ -1,0 +1,110 @@
+{
+  "generated_at": "2026-12-21T13:56:56Z",
+  "source_csv": "data/clean/MetObjects_clean.csv",
+  "total_objects": 502913,
+  "on_view_objects": 44833,
+  "on_view_share": 0.0891,
+  "department_count": 19,
+  "files": {
+    "highlights.csv": {
+      "bytes": 531,
+      "sha256": "29fa28ccfcafdc2b42c721b3161627a0c5386abe02417ec9a880311f74b99f66"
+    },
+    "paintings_color.json": {
+      "bytes": 1449078,
+      "sha256": "3f2edc73a2dbcac736a6759c878f15785d7c19d81ef9f2aa42274c6137acba96"
+    },
+    "q10_departments.csv": {
+      "bytes": 596,
+      "sha256": "e34facea5cb0f76bb22dbafb2188611be36985192cc8a68bb9de979b034fa4a9"
+    },
+    "q10_egypt_origin.csv": {
+      "bytes": 119,
+      "sha256": "83f92c3c41fa422fb8c7b6d636d84fbc22081c83904e8ac10f92d8c83eba4536"
+    },
+    "q11_acquisition.csv": {
+      "bytes": 245,
+      "sha256": "b2b46b2443aac323ad4dfa138263f830eaaac80e75d0b0f13b04e5797fc4ef6a"
+    },
+    "q11_mma_seasons.csv": {
+      "bytes": 380,
+      "sha256": "63e0b484f6f671fd2624e2a3223acfb9e6634c4af65149910b9826fcec331de6"
+    },
+    "q12_burdick_examples.json": {
+      "bytes": 9162,
+      "sha256": "954c2bfc5a445e1ef464444f735697af9dd1bfab48e132456b1eb17ddab5360c"
+    },
+    "q12_burdick_makers.csv": {
+      "bytes": 296,
+      "sha256": "83c79983bcc5699c5d679119f400e48400772c4898908889360862e26ad7680c"
+    },
+    "q12_burdick_on_view.csv": {
+      "bytes": 138,
+      "sha256": "0c36b665d63bfe28358606a7e46e6718b731afd3bb6b5c91b542ecd83ae81307"
+    },
+    "q12_donor_stats.json": {
+      "bytes": 132,
+      "sha256": "a9538d4bd3add2a794b95942674118de8fd5991854d67f56188d53497e6c6888"
+    },
+    "q12_top_artists.csv": {
+      "bytes": 1083,
+      "sha256": "57ae1236680569c832ef589950c316b8d67bb027d147121b13a35707a54656c3"
+    },
+    "q12_top_donors.csv": {
+      "bytes": 1168,
+      "sha256": "13e73d05e467be94bb42c161962beb3413c76ad1bf33a17a654e8d97ad7d2963"
+    },
+    "q1_region_period.csv": {
+      "bytes": 3844,
+      "sha256": "0cd278046e223f40d7302abbbcf34da2ec67c77a9b44f64fed03355cc43a877d"
+    },
+    "q2_region_period_vs_population.csv": {
+      "bytes": 6204,
+      "sha256": "c19cb626772d7bca7e0e13815761cb838bfa22cae26f2a8dc3da21d7cb82c0fb"
+    },
+    "q3_on_view_region_period.csv": {
+      "bytes": 4075,
+      "sha256": "35e56ea415d10bc19d28e38cd1724e417bce0aa74a2375c6c0075f40e2774917"
+    },
+    "q4_paintings_color.csv": {
+      "bytes": 184866,
+      "sha256": "7e35aaabd9fa209fbc7cc2e3f04b5f5ecdc6f6f50346b75a15957f34bef3a003"
+    },
+    "q5_artists.csv": {
+      "bytes": 1665440,
+      "sha256": "fe9c570f3ed774dbb2d7fb27b728c98f230372c651e840764ac2affd6bd7d1b5"
+    },
+    "q5_artists_credited.csv": {
+      "bytes": 1872532,
+      "sha256": "c8cba06bc7c0e2b33c04212b0437b8937b8ecbbd732d059f4090a83e574e537e"
+    },
+    "q6_gender_by_period.csv": {
+      "bytes": 358,
+      "sha256": "933026561be2c80ab03f56a39719b266957ac22d7f70232e6456a67569a510d0"
+    },
+    "q7.csv": {
+      "bytes": 15910,
+      "sha256": "6dd2a0e2cb7773326d521c3c0d63e510463b6f698d0690013a707c8fef93d02a"
+    },
+    "q8_medium.csv": {
+      "bytes": 4184,
+      "sha256": "1991690452b1abc7cf5f112018269252289b784387154773a0e7b82a5a7dd740"
+    },
+    "q8_theme.csv": {
+      "bytes": 1745,
+      "sha256": "51e527123835c8e38cc5fda907efd31f9a0d8e61a9a28f59022acbf8bf4521b0"
+    },
+    "q9_burdick_cards.json": {
+      "bytes": 3869,
+      "sha256": "161e250d8729a79fb4fdef6be12549b232a2bd39c8b3a4433a8ac419a03cd9b6"
+    },
+    "q9_donors.csv": {
+      "bytes": 792,
+      "sha256": "ae08197f53aff14285dd81b93de312883cb9c17603bc754e180c1cf3ed628032"
+    },
+    "q9_methods.csv": {
+      "bytes": 128,
+      "sha256": "dd9ab1a1723c9e63fca980c04b065af56f28e90b37f9f6c2066e43e933b3f95c"
+    }
+  }
+}
