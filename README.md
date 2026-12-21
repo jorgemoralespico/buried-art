@@ -1,10 +1,12 @@
 # Buried Art: What does the Met choose to display?
 
-Final project for NYU CS-GY 6313 (Information Visualization), Fall 2026, by Team 4: Jorge Morales, Brandon Kim and Mariia Onokhina.
+Personal continuation fork of the NYU CS-GY 6313 (Information Visualization, Fall 2026) final project by Team 4: Jorge Morales, Brandon Kim, and Mariia Onokhina.
+
+The original class repository is [`mariiaonokhina/met-buried-art`](https://github.com/mariiaonokhina/met-buried-art), and the graded class submission is preserved in this fork at tag `v1.0-class` (commit `31ea236`).
 
 The Metropolitan Museum of Art holds far more objects than it can show at once. This project uses the Met's Open Access data to explore what is in the collection, what reaches the galleries, and how region, time, artist, material and subject shape what visitors see.
 
-**Live site:** https://met-buried-art.netlify.app/
+**Class submission live site:** https://met-buried-art.netlify.app/
 
 ## Requirements
 
@@ -60,28 +62,28 @@ Intermediate files go to `data/clean/` and `data/processed/`, which are not comm
 | `q9_donors.csv`, `q9_methods.csv`, `q10_departments.csv`, `q10_egypt_origin.csv` | `src/acquisitions.py` |
 | `highlights.csv` | `src/highlights.py` |
 | `q7.csv`, `q8_medium.csv`, `q8_theme.csv` | `Milestone5/scripts/prepare-q7.js`, `prepare-q8.js` |
-| `paintings_color.json` | `Milestone2/color/extract_colors.py` |
+| `paintings_color.json` | `archive/Milestone2/color/extract_colors.py` |
 | `q9_burdick_cards.json` | `src/burdick_cards.py` |
 | `q5_artists_credited.csv` | `Milestone5/scripts/prepare-q5.js` |
 | `q11_acquisition.csv`, `q11_mma_seasons.csv` | `Milestone5/scripts/prepare-q11.js` |
 | `q12_top_artists.csv`, `q12_top_donors.csv`, `q12_burdick_makers.csv`, `q12_burdick_on_view.csv`, `q12_donor_stats.json` | `Milestone5/scripts/prepare-q12.js` |
 | `q12_burdick_examples.json` | `Milestone5/scripts/prepare-q12-examples.js` |
 
-The Q4 color measurements are not rebuilt by `run_pipeline.sh`, because doing so downloads about 1,900 painting images from the Met API. To rebuild them, run `python Milestone2/color/extract_colors.py` from the repo root. Images are cached in `color/cache/`, so later runs are fast.
+The Q4 color measurements are not rebuilt by `run_pipeline.sh`, because doing so downloads about 1,900 painting images from the Met API. To rebuild them, run `python archive/Milestone2/color/extract_colors.py` from the repo root. Images are cached in `color/cache/`, so later runs are fast.
 
 The example cards under the Q9 chart are not rebuilt by `run_pipeline.sh` either, because `src/burdick_cards.py` asks the Met API for each card's image link. To rebuild them, run `python src/burdick_cards.py` from the repo root after cleaning the data. The page only links to the Met's images.
 
 ## Milestones
 
-Each milestone's folder is kept as it was submitted. The commit links open the repository at the time of each submission.
+Earlier class milestone folders (`Milestone2/`–`Milestone4/`) are archived under `archive/`; the graded class submission is preserved intact at tag `v1.0-class` (`31ea236`). The commit links open the original class repository at the time of each submission.
 
 | Milestone | Submitted | Commit | Folder | Report |
 |---|---|---|---|---|
 | Proposal | | | | [Project Proposal](reports/Project%20Proposal.pdf) |
-| Milestone 2 | Nov 2 | [`b6079c5`](https://github.com/mariiaonokhina/met-buried-art/tree/b6079c5) | `Milestone2/` | [Milestone 2 Report](reports/Info%20Visualization%20Milestone%202%20Report%20-%20Google%20Docs.pdf) |
-| Milestone 3 | Nov 16 | [`b881512`](https://github.com/mariiaonokhina/met-buried-art/tree/b881512) | `Milestone3/` | [Milestone 3 Write-Up](reports/Milestone%203%20Info%20Visualization%20Write%20Up.pdf) |
-| Milestone 4 | Nov 30 | [`d00ae75`](https://github.com/mariiaonokhina/met-buried-art/tree/d00ae75) | `Milestone4/` | [Milestone 4 Report](reports/Buried%20Art_%20Milestone%20%234.pdf) |
-| Final | Dec 10 | `main` | `Milestone5/` | [Final Write-Up](reports/Buried_Art__Final_Write-up_final_update.pdf) · [Poster](reports/Buried_Art_Poster_FINAL.pdf) |
+| Milestone 2 | Nov 2 | [`b6079c5`](https://github.com/mariiaonokhina/met-buried-art/tree/b6079c5) | `archive/Milestone2/` | [Milestone 2 Report](reports/Info%20Visualization%20Milestone%202%20Report%20-%20Google%20Docs.pdf) |
+| Milestone 3 | Nov 16 | [`b881512`](https://github.com/mariiaonokhina/met-buried-art/tree/b881512) | `archive/Milestone3/` | [Milestone 3 Write-Up](reports/Milestone%203%20Info%20Visualization%20Write%20Up.pdf) |
+| Milestone 4 | Nov 30 | [`d00ae75`](https://github.com/mariiaonokhina/met-buried-art/tree/d00ae75) | `archive/Milestone4/` | [Milestone 4 Report](reports/Buried%20Art_%20Milestone%20%234.pdf) |
+| Final (class) | Dec 10 | `31ea236` (`v1.0-class`) | `Milestone5/` | [Final Write-Up](reports/Buried_Art__Final_Write-up_final_update.pdf) · [Poster](reports/Buried_Art_Poster_FINAL.pdf) |
 
 ## Changes in the final milestone
 
@@ -130,12 +132,26 @@ src/
 notebooks/
   Q1_Q4_Tables.ipynb    Q1 to Q4 tables, with the region and on-view checks
   questions5_8.ipynb    Milestone 2 exploration of Q5 to Q8 (not part of the pipeline)
-Milestone2/             Milestone 2 submission; color/ holds the Q4 color pipeline
-Milestone3/             Milestone 3 submission (kept as submitted)
-Milestone4/             Milestone 4 submission (kept as submitted)
+archive/
+  Milestone2/           Milestone 2 submission; color/ holds the Q4 color pipeline
+  Milestone3/           Milestone 3 submission (kept as submitted)
+  Milestone4/           Milestone 4 submission (kept as submitted)
 Milestone5/             current website: pages/, src/ (one chart file per question), public/data/, scripts/, notes/ (story outline)
 reports/                project proposal, milestone reports, final write-up and poster (PDF)
 ```
+
+## Credits
+
+Original NYU CS-GY 6313 (Fall 2026) project by Team 4 ([`mariiaonokhina/met-buried-art`](https://github.com/mariiaonokhina/met-buried-art)), continued in this fork by Jorge Morales with permission from Brandon Kim and Mariia Onokhina.
+
+- **Shared:** Project ideation and question formulation.
+- **Jorge Morales:** Q2, Q3, and Q4 visualizations and analysis; Q5 visualization redesign; Rough.js hand-drawn styling; local data pipeline redesign; final milestone Q9, Q10, and Highlights visualizations and analysis, Q7 Egyptian Art view, Q3 ribbon redesign, integrating Q11–Q14 tabs and analysis, overview introduction, grouped navigation, sourced context for Q1 and Q10, README, and final write-up.
+- **Brandon Kim:** Q1, Q5, and Q6 visualizations and analysis; overall narrative and story outline; background research; final milestone Q11–Q14 visualizations, Q5 publishers view, and One Page Version.
+- **Mariia Onokhina:** Q6, Q7, and Q8 visualizations and analysis; initial Q5 visualization sketch; initial multipage website setup; GitHub repository organization; Milestone 5 styling improvements; Netlify hosting for the class site.
+
+## License
+
+Code in this repository is licensed under the [MIT License](LICENSE) (agreed by all three authors). The Metropolitan Museum of Art Open Access dataset is in the public domain ([CC0](https://github.com/metmuseum/openaccess)), and `data/raw/population.csv` is from Our World in Data under CC BY.
 
 ## AI use
 

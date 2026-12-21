@@ -10,6 +10,8 @@ dist/
 Milestone3/data/local/
 Milestone4/data/local/
 Milestone5/data/local/
+archive/Milestone3/data/local/
+archive/Milestone4/data/local/
 
 # raw and cleaned data (too large for GitHub)
 MetObjects.csv
@@ -20,6 +22,12 @@ data/raw/*
 data/clean/*
 !data/clean/.gitkeep
 data/processed/
+
+# snapshot history and analytics stores (keep out of git)
+data/snapshots/
+*.parquet
+*.duckdb
+*.duckdb.wal
 
 # downloaded painting images and API records
 color/cache/

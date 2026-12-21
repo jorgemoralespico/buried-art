@@ -30,7 +30,7 @@ cp data/processed/q1_region_period.csv \
    data/processed/q10_egypt_origin.csv \
    data/processed/highlights.csv "$SITE"/
 cp data/processed/gender_by_period.csv "$SITE"/q6_gender_by_period.csv
-cp Milestone2/color/paintings_color.json "$SITE"/
+cp archive/Milestone2/color/paintings_color.json "$SITE"/
 
 echo "5/5  Q7-Q8 tables"
 (cd Milestone5 && npm run data)
