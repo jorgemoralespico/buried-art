@@ -23,23 +23,40 @@ function buildStamp() {
   return `${sha} · ${time}`;
 }
 
-const injectBuildStamp = {
-  name: "inject-build-stamp",
-  transformIndexHtml(html) {
+const injectSharedChrome = {
+  name: "inject-shared-chrome",
+  transformIndexHtml(html, ctx) {
     const stamp = buildStamp();
-    return html.replace(
+    const isSubpage = /[\\/]pages[\\/]/.test(ctx.filename || "");
+    const isHome = !isSubpage;
+    const isAiUsage = /[\\/]ai-usage\.html$/.test(ctx.filename || "");
+    const root = isSubpage ? "../" : "";
+    const pages = isSubpage ? "" : "pages/";
+
+    const navHtml = [
+      `<nav aria-label="Main navigation">`,
+      `      <a href="${root}index.html"${isHome ? ' aria-current="page"' : ""}>Full Story</a>`,
+      `      <a href="${pages}explore.html"${isSubpage && !isAiUsage ? ' aria-current="page"' : ""}>Explore the Data</a>`,
+      `      <a href="${root}index.html#methodology-and-credits">Methodology</a>`,
+      `    </nav>`,
+    ].join("\n");
+
+    let out = html.replace(/<nav aria-label="Main navigation">[\s\S]*?<\/nav>/, navHtml);
+    out = out.replace(
       "</span><a class=\"footer-ai\"",
       ` <span class="build-stamp" title="Latest build">· ${stamp}</span></span><a class="footer-ai"`
     );
+    return out;
   },
 };
 
 export default defineConfig({
-  plugins: [injectBuildStamp],
+  plugins: [injectSharedChrome],
   build: {
     rollupOptions: {
       input: {
         overview: resolve(import.meta.dirname, "index.html"),
+        explore: resolve(import.meta.dirname, "pages/explore.html"),
         q1: resolve(import.meta.dirname, "pages/q1.html"),
         q2: resolve(import.meta.dirname, "pages/q2.html"),
         q3: resolve(import.meta.dirname, "pages/q3.html"),

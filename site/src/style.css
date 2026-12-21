@@ -325,15 +325,17 @@ button:hover { border-color: var(--ink-2); background: #f3ead0; }
 .analysis p { margin-bottom: 22px; }
 .card-strip { margin-top: 56px; }
 
-/* Smaller navigation */
-nav { font-size: 0.9rem; }
+/* Clean editorial top navigation */
+nav {
+  justify-content: flex-start;
+  align-items: baseline;
+  gap: 10px 28px;
+  font-size: 0.95rem;
+}
 .nav-label { font-size: 0.65rem; }
-
-/* Spread the navigation across the full width of the page */
-nav { justify-content: space-between; gap: 10px 14px; }
-.nav-links { gap: 4px 16px; }               /* more space between the topic names */
-@media (max-width: 1080px) {
-  nav { flex-direction: column; align-items: flex-start; gap: 14px; }   /* below this width: a stacked list, one group per line */
+.nav-links { gap: 4px 16px; }
+@media (max-width: 650px) {
+  nav { gap: 10px 20px; }
 }
 
 /* Charts only scroll sideways on narrow screens. On wider screens a chart is not a scroll box,
