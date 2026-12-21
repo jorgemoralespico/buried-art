@@ -4,7 +4,7 @@
 import {regionColor, REGIONS, CATEGORY_COLORS, INK, INK_2, GRAPHITE, roughSvg} from "./paint.js";
 
 // Data
-const DATA_PATH = "../data/q3_on_view_region_period.csv";
+const DATA_PATH = "/data/q3_on_view_region_period.csv";
 
 // Chart size
 const width = 900;

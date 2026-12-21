@@ -3,7 +3,7 @@
 // first credited name on each object, publishers included
 
 import {CATEGORY_COLORS, GRAPHITE, INK, textOn, roughRect} from "./paint.js";
-const DATA_PATH = "../data/q5_artists_credited.csv";
+const DATA_PATH = "/data/q5_artists_credited.csv";
 
 // Specify the chart's dimensions.
 const width = 1000;

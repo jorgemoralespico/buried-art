@@ -5,8 +5,8 @@
 import {PIGMENTS, INK, roughRect, roughAxis} from "./paint.js";
 
 // Data
-const DEPARTMENTS_PATH = "../data/q10_departments.csv";
-const ORIGIN_PATH = "../data/q10_egypt_origin.csv";
+const DEPARTMENTS_PATH = "/data/q10_departments.csv";
+const ORIGIN_PATH = "/data/q10_egypt_origin.csv";
 
 // Chart size (the height depends on how many rows a view has)
 const width = 1000;

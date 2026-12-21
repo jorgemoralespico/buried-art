@@ -370,7 +370,7 @@ nav { justify-content: space-between; gap: 10px 14px; }
 .story-list li { margin-bottom: 8px; }
 .story-list ul { margin-top: 8px; }
 .story-list li.cont { list-style: none; }
-.story-chart { margin: 24px 0 40px; }
+.story-chart { margin: 24px 0 40px; clear: both; }
 
 /* gold frame, just for one page version */
 .story-chart {
@@ -401,11 +401,15 @@ nav { justify-content: space-between; gap: 10px 14px; }
 
 /* One page version: chapter list fixed to the left side (built by src/chapters.js) */
 html:has(.chapters) { scroll-behavior: smooth; }
-main.story h1 {
+main.story > h2 {
   font-family: "Playfair Display", Georgia, serif;
+  font-size: 2rem;
   font-weight: 600;
+  margin: 48px 0 18px;
+  clear: both;
   scroll-margin-top: 32px;     /* a little room above a heading you jump to */
 }
+main.story > h2:first-child { margin-top: 0; }
 .chapters {
   position: fixed;
   top: 50%;

@@ -5,10 +5,10 @@
 import {CATEGORY_COLORS, INK, INK_2, GRAPHITE, roughRect, roughLine} from "./paint.js";
 
 // Data
-const MAKERS_PATH = "../data/q12_burdick_makers.csv";
-const ON_VIEW_PATH = "../data/q12_burdick_on_view.csv";
-const EXAMPLES_PATH = "../data/q12_burdick_examples.json";
-const IMAGES_DIR = "../images/burdick/";
+const MAKERS_PATH = "/data/q12_burdick_makers.csv";
+const ON_VIEW_PATH = "/data/q12_burdick_on_view.csv";
+const EXAMPLES_PATH = "/data/q12_burdick_examples.json";
+const IMAGES_DIR = "/images/burdick/";
 
 // Chart size
 const width = 900;

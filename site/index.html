@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Buried Art</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <title>Buried Art | What does the Met choose to display?</title>
   <link rel="stylesheet" href="src/style.css">
 </head>
 <body>
@@ -14,16 +14,15 @@
     <h1 class="site-title">Buried Art</h1>
     <p class="site-subtitle">What does the Met choose to display?</p>
     <nav aria-label="Main navigation">
-      <a href="index.html" aria-current="page">Overview</a>
-      <a href="pages/one-page.html">Full Story</a>
+      <a href="index.html" aria-current="page">Full Story</a>
       <span class="nav-group"><span class="nav-label">What the Met holds</span><span class="nav-links"><a href="pages/q1.html" title="Question 1">Region &amp; time</a><a href="pages/q2.html" title="Question 2">Population</a><a href="pages/q6.html" title="Question 6">Gender</a><a href="pages/q8.html" title="Question 8">Materials</a></span></span>
       <span class="nav-group"><span class="nav-label">What reaches the galleries</span><span class="nav-links"><a href="pages/q3.html" title="Question 3">On view</a><a href="pages/q10.html" title="Question 10">Egypt</a><a href="pages/q7.html" title="Question 7">Size &amp; material</a></span></span>
       <span class="nav-group"><span class="nav-label">What stays buried</span><span class="nav-links"><a href="pages/q5.html" title="Question 5">Artists</a><a href="pages/q9.html" title="Question 9">Donors</a></span></span>
       <span class="nav-group"><span class="nav-label">Other findings</span><span class="nav-links"><a href="pages/q4.html" title="Question 4">Color</a><a href="pages/highlights.html" title="Are the Met's highlights on view?">Highlights</a></span></span>
     </nav>
   </header>
-
-  <main>
+  <main class="story">
+    <h2 id="what-makes-it-onto-the-walls-of-the-met">What makes it onto the walls of the Met?</h2>
     <figure class="hero-art">
       <a href="https://www.metmuseum.org/art/collection/search/437245" target="_blank" rel="noopener">
         <img src="/images/panini-modern-rome.jpg"
@@ -34,64 +33,83 @@
         Gwynne Andrews Fund, 1952 (public domain).
       </figcaption>
     </figure>
-    <p class="intro">
-      The Metropolitan Museum of Art in New York City is one of the biggest and most visited art museums in the world,
-      boasting a collection of more than <a href="https://www.metmuseum.org/about-the-met" target="_blank" rel="noopener">1.5 million works of art</a>.
-      Of its vast collection, only a small part of it is actually on display in its halls, with the NYT reporting
-      <a href="https://www.nytimes.com/interactive/2019/03/10/arts/museum-art-quiz.html" target="_blank" rel="noopener">that only 4% of it is on view</a>.
-      The total collection spans over 5,000 years of human history and contains works from all over the world, but what
-      choices are being made to decide what is put on its walls? As one of the preeminent museums in the world, these
-      choices shape the general public’s understanding of culture, eras, and artistic history. Through this project, we examine the Met’s collection at large, 
-      what part of it is on display, and discover if there are certain biases or patterns emerging from these choices.
-    </p>
-    <p class="intro">
-      What we have found is that what the Met displays does not fully reflect the composition of its collection. 
-      The collection is largely shaped by what donors give, while what goes on view follows the museum's own priorities. Egyptian art
-      is the clearest case of collecting on purpose: the Met excavated much of it itself, and 74% of the department is on
-      view. Jefferson R. Burdick's collection of trading cards is the clearest case of volume that stays buried, with only 1 object out of 39,213 
-      on view. The visualizations here follow that story, from what the Met holds, to what reaches the galleries, to what
-      stays buried.
-    </p>
-    <p class="intro"> 
-      These visualizations are based on the Met's publicly available Open Access data set, which lists 502,913 objects of its total collection, about a third.
-      We count an object as "on view" if it has a gallery number in that data set, which includes 44,833 objects, or 8.9% of the data set. To verify this, we 
-      compared each department's total number of objects with gallery numbers against the Met Collection API's own 'on-view' filter. 
-      The totals agree within about 3% overall, with largest relative differences coming from departments that rotate works on paper and 
-      photographs, such as the "Photographs" department and the "Drawings and Prints" department. 
-    </p>
-    <p class="intro"><strong>
-    Behind every gallery wall is a storeroom many times its size.<br></strong>
-    <i>Explore the questions to see which objects made it out, and which never did.</i>
-    </p>
+    <p class="intro">The Metropolitan Museum of Art in New York City is one of the biggest and most visited art museums in the world, boasting a collection of more than <a href="https://www.metmuseum.org/about-the-met" target="_blank" rel="noopener">1.5 million works of art</a>. Of its vast collection, only 4% of it is on view, <a href="https://www.nytimes.com/interactive/2019/03/10/arts/museum-art-quiz.html" target="_blank" rel="noopener">according to the New York Times</a>. The total collection spans over 5,000 years of human history and contains works from all over the world, but what choices are being made to decide what is put on its walls? As the <a href="https://en.wikipedia.org/wiki/List_of_most-visited_museums" target="_blank" rel="noopener">most visited art museum in the United States</a>, these choices shape the general public’s understanding of culture, eras, and artistic history. Through this project, we examine the Met’s collection at large, what part of it is on display, and what patterns emerge from those choices.</p>
+    <p>What we have found is that what the Met displays does not fully reflect the composition of its collection. The collection is largely shaped by what donors give, while what goes on view follows the museum's own priorities. Egyptian art is the clearest case of collecting on purpose: the Met excavated much of it itself, and 73.5% of the department is on view. Jefferson R. Burdick's collection of trading cards is the clearest case of volume that stays buried, with only 1 object out of 39,213 on view.</p>
+    <p>We use data from the <a href="https://www.metmuseum.org/hubs/open-access" target="_blank" rel="noopener">Met's publicly available Open Access data set</a>, which lists 502,913 objects of its total collection (around a third of the total). We count an object as "on view" if it has a gallery number in that data set, which includes 44,833 objects, or 8.9% of the data set.</p>
+    <p><strong>Behind every gallery wall is a storeroom many times its size.</strong></p>
 
-    <h3>What the Met holds</h3>
-    <ul class="question-list">
-      <li><a href="pages/q1.html"><span class="q-title">Collection composition by region and time</span></a></li>
-      <li><a href="pages/q2.html"><span class="q-title">Collection composition and world population</span></a></li>
-      <li><a href="pages/q6.html"><span class="q-title">Artist gender representation over time</span></a></li>
-      <li><a href="pages/q8.html"><span class="q-title">Materials and selected themes over time</span></a></li>
-    </ul>
+    <div id="q1-chart" class="chart story-chart" data-title="Fig. 1: Composition by Region and Time Period" data-question=""></div>
+    <p>Breaking down by region and time period, we see a global mix, but the most dominant regions represented are Europe post-1500 and North America post-1800. One of the more interesting groups is the Middle East &amp; North Africa from before 1000 BCE, which we will investigate further.</p>
+    <p>However, this chart analyzes everything in the collection. Let's take a look at how this distribution changes when we look at only the objects on display.</p>
 
-    <h3>What reaches the galleries</h3>
-    <ul class="question-list">
-      <li><a href="pages/q3.html"><span class="q-title">Objects in the collection versus objects on view</span></a></li>
-      <li><a href="pages/q10.html"><span class="q-title">Where the Egyptian collection came from</span></a></li>
-      <li><a href="pages/q7.html"><span class="q-title">Display rate by size and material</span></a></li>
-    </ul>
+    <div id="q3-chart" class="chart story-chart" data-title="Fig. 2: Regions in Collection vs. On View"></div>
+    <p>Nearly every region makes up a bigger proportion of the collection than the galleries. The one glaring exception is the Middle East and North Africa, which makes up 10.8% of the collection, but nearly half of objects on view!</p>
+    <p>Switching to grouping by time period, we see a similar effect with objects before 1000 BCE over-represented in the galleries, relative to other time periods. Looking at the same shift by department makes the reason unmistakable: Egyptian Art expands from 5.6% of the collection to 46.1% of everything on view, while Drawings and Prints collapses from 36.8% of the collection to 0.3% of the galleries.</p>
 
-    <h3>What stays buried</h3>
-    <ul class="question-list">
-      <li><a href="pages/q5.html"><span class="q-title">Artists represented in the collection and on view</span></a></li>
-      <li><a href="pages/q9.html"><span class="q-title">Donations and what reaches display</span></a></li>
-    </ul>
+    <div id="department-ribbon-chart" class="chart story-chart" data-title="Fig. 3: Collection vs. On View by Department" data-question=""></div>
 
-    <h3>Other findings</h3>
-    <ul class="question-list">
-      <li><a href="pages/q4.html"><span class="q-title">Color of displayed European paintings</span></a></li>
-      <li><a href="pages/highlights.html"><span class="q-title">Highlights: important objects in storage</span></a></li>
-    </ul>
+    <h2 id="the-met-s-egyptian-expeditions">The Met's Egyptian Expeditions</h2>
+    <div id="q10-chart" class="chart story-chart" data-title="Fig. 4: Objects on View by Department" data-question=""></div>
+    <p>This interest in the Middle East and North Africa before 1000 BCE is a result of the Met's long history with ancient Egypt. Looking at its Department of Egyptian Art, we see that while its collection is only the 7th largest, it has the most objects on view by far. A staggering 73.5% of its objects are on display, with 20,689 objects being the most of any department.</p>
+
+    <div id="q11-chart" class="chart story-chart" data-title="Fig. 5: Source of Egyptian Art Collection"></div>
+    <p>In 1906 the Met established its Department of Egyptian Art and an <a href="https://www.metmuseum.org/essays/the-egyptian-expedition-1906-1936">Egyptian Expedition</a> that dug in Egypt until 1936. It was part of a wave of American expeditions led by George Reisner's Harvard–Boston team (<a href="https://news.harvard.edu/gazette/story/2023/01/new-bio-explores-times-scholarship-of-egyptologist-george-reisner">Harvard Gazette</a>). Egypt was under British control at the time, but its Antiquities Service was <a href="https://egyptartefactsstatic.griffith.ox.ac.uk/excavations/sponsors/index.html">run by French officials</a>. Under a system called <em>partage</em>, the Service let foreign expeditions dig and, at the end of each season, <a href="https://www.metmuseum.org/en/essays/past-excavations">divided the finds with them, keeping the final choice for itself</a>. Nearly half of the Egyptian objects on view today (47.1%) come from the Met's own digs.</p>
+    <p>The excavation seasons stand out in Fig. 5. The largest spike is 1920, when the Met's excavator Herbert Winlock, clearing debris to map the tomb of the official Meketre at Thebes, found <a href="https://www.metmuseum.org/art/collection/search/545281">a small hidden chamber</a> holding twenty-four models untouched for about 4,000 years. Half went to the Egyptian Museum in Cairo and half came to New York in the division of finds.</p>
+    <div class="find-row">
+      <figure>
+        <a href="https://www.metmuseum.org/art/collection/search/544501"><img src="https://images.metmuseum.org/CRDImages/eg/web-large/11.215.460_view_1.jpg" alt="Blue-Painted Ibex Amphora from Malqata" loading="lazy"></a>
+        <figcaption><strong>1910</strong> Blue-Painted Ibex Amphora, from Amenhotep III's palace at Malqata. Gallery 119</figcaption>
+      </figure>
+      <figure>
+        <a href="https://www.metmuseum.org/art/collection/search/545281"><img src="https://images.metmuseum.org/CRDImages/eg/web-large/DP351557.jpg" alt="Model of a Granary with Scribes from the tomb of Meketre" loading="lazy"></a>
+        <figcaption><strong>1920</strong> Model of a Granary with Scribes, from Meketre's hidden chamber. Gallery 105</figcaption>
+      </figure>
+      <figure>
+        <a href="https://www.metmuseum.org/en/art/collection/search/544442"><img src="https://images.metmuseum.org/CRDImages/eg/web-large/DP-24216-003.jpg" alt="Sphinx of Hatshepsut" loading="lazy"></a>
+        <figcaption><strong>1926</strong> Sphinx of Hatshepsut, reassembled from pieces found in a quarry near her temple at Deir el-Bahri. Gallery 131</figcaption>
+      </figure>
+      <p class="find-credit">Images: The Metropolitan Museum of Art, Open Access (public domain). Click an image to see the object.</p>
+    </div>
+    <p>Egypt's galleries also show the kind of objects other departments keep in storage. Outside Egyptian Art, only 8.5% of ceramic objects under 5 cm are on view; inside it, 92.5% are, many of them scarabs, the small amulets the Met counts as ceramic (see <a href="pages/q7.html">Size &amp; material</a>). The scarab is the most common object on view in the department (1,020), followed by relief fragments from Meketre's tomb (761).</p>
+    <p>What the department keeps in storage is mostly study material. The most common object there is the clay <a href="https://www.metmuseum.org/art/collection/search/560486">sealing</a>, a lump of clay pressed over a jar or document and stamped. 583 of its 604 sealings are in storage, followed by tools (160), coins (147), bead strings (113) and jar labels (112).</p>
+    <p>The Egyptian collection is a clear instance of the Met acquiring with a vision in mind. The Department was founded with the intent to directly excavate artifacts in Egypt, and most of what it brought back is still on view: 75.7% of the objects from its own digs are in the galleries today.</p>
+
+    <h2 id="large-collections-hidden-away">Large Collections Hidden Away</h2>
+    <p>Not all of the Met's collection was proactively acquired with a curated vision in mind. To see this, we take a look at the most commonly appearing artists in the Met's collection. Despite their large collections, almost none of their work is on view. This is tied to the fact that nearly all of them are under the departments for Drawings and Prints or Photographs. Paper and photographs fade under light, so museums show them for a few months at a time and then <a href="https://harvardartmuseums.org/article/museum-speak-what-is-a-rotation">rotate them back into storage</a>. Walker Evans, the most-credited artist in the Met, is an example: about three-quarters of his 7,836 objects are negatives and transparencies from his archive, not finished prints.</p>
+    <p>Fig. 6 counts both the people who made each object and the companies that published or manufactured it, since many prints and cards credit a company rather than a person.</p>
+
+    <div id="q5_modified-chart" class="chart story-chart" data-title="Fig. 6: Collection Composition by Artist" data-question=""></div>
+    <p>Additionally, rather than famous names like Picasso or van Gogh, the top 20 are dominated by lesser known names and companies, like "W. Duke, Sons &amp; Co." or "Kinney Brothers Tobacco Company". Many of these are trading card companies, and interestingly share a very similar acquisition story.</p>
+    <p>Jefferson R. Burdick collected trading cards and <a href="https://www.metmuseum.org/exhibitions/listings/2016/burdick-collection-november-rotation">began giving his collection to the Met in 1947</a>. Most of its objects are cards made by tobacco companies and date from the 1880s to the 1940s. 7 of the top 20 most named artists' collections are entirely the result of his 1963 gift to the Met and later additions from his bequest. Burdick's contributions alone account for a staggering 7.8% of the entire museum's collection. By object count, he is the Met's largest donor, with 2.4 times as many objects as the next-largest, Dietrich von Bothmer.</p>
+
+    <div id="q12-chart" class="chart story-chart" data-title="Fig. 7: Acquisition Sources across Top 20 Artists" data-question=""></div>
+    <p>Zooming out from individual artists to the museum's largest donors puts Burdick's scale in perspective—and shows how sharply his display rate diverges from donors whose collections were built for the galleries.</p>
+
+    <div id="q9-chart" class="chart story-chart" data-title="Fig. 8: Largest Donors, On View vs. In Storage" data-question=""></div>
+    <p>Yet, looking at this Burdick collection, only 1 single card of the 39,213 is on display. <em>Tatooed Man from Stars Exhibit Cards series</em> is the only Burdick object on view in our data. It is on view in gallery 099, part of the <a href="https://www.metmuseum.org/exhibitions/costume-art">Costume Art</a> exhibition (through January 10, 2027), among fashion garments and paintings with unique clothing. Many visitors' eyes will have passed over this 5 3/8 × 3 3/8 in. postcard-sized card without realizing the 39,213 cards like it in the storage rooms of the Met's collection.</p>
+
+    <div id="q13-chart" class="chart story-chart" data-title="Fig. 9: Every Object in the Burdick Collection"></div>
+    <p>Through our investigation of the Met's collection, we see two sides of the coin in museum acquisition. In the case of ancient Egypt, the Met's collection was proactively acquired with intent, excavating and bringing back pieces with galleries in mind. In other cases, large volumes of the collection are donated graciously to the museum. However, having large volumes doesn't guarantee they'll be shown; it gives the Met more options to selectively curate from as they put together galleries and exhibitions. The Met's galleries are curated to tell a story, and the Met's collection is the library they draw from, not the story itself.</p>
+
+    <h2 id="methodology-and-credits">Methodology &amp; Credits</h2>
+    <section class="analysis">
+      <p><strong>Data &amp; "on view" definition:</strong> Figures come from a November 2026 snapshot of the <a href="https://github.com/metmuseum/openaccess" target="_blank" rel="noopener">Met's Open Access CSV</a> (502,913 objects, public domain CC0), which covers roughly a third of the museum's 1.5 million+ holdings. An object is counted as "on view" if it has a gallery number in that snapshot (44,833 objects, or 8.9%). To verify that rule, we compared each department's gallery-number total against the <a href="https://metmuseum.github.io/" target="_blank" rel="noopener">Met Collection API's</a> live on-view filter: totals agree within about 3% overall, with the largest relative differences in departments that rotate works on paper and photographs.</p>
+      <p><strong>Known limits:</strong> This view reflects a single snapshot rather than rotation over time, and the gallery-number rule includes temporary exhibitions (such as gallery 099) and a small number of non-gallery locations (such as Watson Library). Region is derived from country, culture, and nationality fields for 95% of objects; 5% remain unassigned.</p>
+      <p><strong>Credits:</strong> Original project created by: Jorge Morales, Brandon Kim, and Mariia Onokhina (<a href="https://github.com/mariiaonokhina/met-buried-art" target="_blank" rel="noopener">original repository</a>). See also the <a href="pages/ai-usage.html">AI Usage Disclosure</a>.</p>
+    </section>
   </main>
-
-  <footer><span class="footer-left">NYU CS-GY 6313 Information Visualization</span><a class="footer-ai" href="pages/ai-usage.html">AI Usage</a></footer>
+  <footer><span class="footer-left">Buried Art</span><a class="footer-ai" href="pages/ai-usage.html">AI Usage</a></footer>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
+  <script src="src/chapters.js" defer></script>
+  <script type="module" src="src/chart_q1.js"></script>
+  <script type="module" src="src/chart_q3.js"></script>
+  <script type="module" src="src/chart_department_ribbon.js"></script>
+  <script type="module" src="src/chart_q10.js"></script>
+  <script type="module" src="src/chart_q11.js"></script>
+  <script type="module" src="src/chart_q5_modified.js"></script>
+  <script type="module" src="src/chart_q12.js"></script>
+  <script type="module" src="src/chart_q9.js"></script>
+  <script type="module" src="src/chart_q13.js"></script>
 </body>
 </html>

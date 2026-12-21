@@ -5,8 +5,8 @@
 import {PIGMENTS, INK, INK_2, roughRect, roughAxis} from "./paint.js";
 
 // Data
-const DONORS_PATH = "../data/q9_donors.csv";
-const METHODS_PATH = "../data/q9_methods.csv";
+const DONORS_PATH = "/data/q9_donors.csv";
+const METHODS_PATH = "/data/q9_methods.csv";
 
 // Chart size
 const width = 1000;
@@ -242,7 +242,7 @@ setActive(donorsBtn);
 // Card strip: example trading cards from the Burdick collection
 // Data: q9_burdick_cards.json (made by src/burdick_cards.py, which asks the Met API for image links).
 // The images load from the Met's own site. If the file is missing, the strip is left out.
-const CARDS_PATH = "../data/q9_burdick_cards.json";
+const CARDS_PATH = "/data/q9_burdick_cards.json";
 
 const cards = await d3.json(CARDS_PATH).catch(() => []);
 

@@ -5,8 +5,8 @@
 import {PIGMENTS, INK, INK_2, GRAPHITE, roughRect, roughLine} from "./paint.js";
 
 // Data
-const ARTISTS_PATH = "../data/q12_top_artists.csv";
-const DONOR_STATS_PATH = "../data/q12_donor_stats.json";
+const ARTISTS_PATH = "/data/q12_top_artists.csv";
+const DONOR_STATS_PATH = "/data/q12_donor_stats.json";
 
 // Chart size
 const width = 900;

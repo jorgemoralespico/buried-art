@@ -1,8 +1,8 @@
 // One page version: a chapter list fixed to the left side of the screen.
-// Built from the page's top-level headings (main h1), each links to its heading,
+// Built from the page's top-level chapter headings (main.story > h2), each links to its heading,
 // and the chapter you are reading is highlighted as you scroll.
 
-const headings = [...document.querySelectorAll("main.story h1")];
+const headings = [...document.querySelectorAll("main.story > h2")];
 
 if (headings.length) {
   const nav = document.createElement("nav");

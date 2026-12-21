@@ -1,6 +1,6 @@
 import {regionColor, REGIONS, roughRect, roughAxis} from "./paint.js";
 
-const DATA_PATH = "../data/q1_region_period.csv";
+const DATA_PATH = "/data/q1_region_period.csv";
 
 const width = 1000;
 const height = 450;

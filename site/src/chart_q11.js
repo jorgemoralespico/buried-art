@@ -5,8 +5,8 @@
 import {PIGMENTS, INK, INK_2, GRAPHITE, roughRect, roughLine, roughAxis, roughArc} from "./paint.js";
 
 // Data
-const GROUPS_PATH = "../data/q11_acquisition.csv";
-const SEASONS_PATH = "../data/q11_mma_seasons.csv";
+const GROUPS_PATH = "/data/q11_acquisition.csv";
+const SEASONS_PATH = "/data/q11_mma_seasons.csv";
 
 // Chart size
 const width = 900;
