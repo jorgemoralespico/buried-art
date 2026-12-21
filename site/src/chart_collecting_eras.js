@@ -28,13 +28,13 @@ const METHOD_COLORS = {
   "Other": GRAPHITE,
 };
 
-// Landmark single-year spikes mapped to their decade
+// Landmark single-year spikes mapped to their decade (staggered y-bands prevent overlap)
 const CALLOUTS = [
-  {decade: 1910, label: "1917 Morgan & Egypt", lift: 22},
-  {decade: 1960, label: "1963 Burdick (38.8k)", lift: 14},
-  {decade: 1990, label: "1994 Walker Evans", lift: 44},
-  {decade: 2000, label: "2009 Brooklyn Costume", lift: 22},
-  {decade: 2010, label: "2011 Bothmer (16.3k)", lift: 44},
+  {decade: 1910, label: "1917 Morgan & Egypt", yPos: 22, anchor: "middle"},
+  {decade: 1960, label: "1963 Burdick", yPos: -10, anchor: "middle"},
+  {decade: 1990, label: "1994 Walker Evans", yPos: 120, anchor: "end", dx: -6},
+  {decade: 2000, label: "2009 Brooklyn Costume", yPos: 162, anchor: "middle"},
+  {decade: 2010, label: "2011 Bothmer", yPos: 92, anchor: "start", dx: 6},
 ];
 
 const ERAS = [
@@ -70,7 +70,6 @@ const controls = container.append("div")
   .style("margin-bottom", "6px");
 
 let mode = "display"; // "display" | "method"
-let excludeEgypt = false;
 
 const displayBtn = controls.append("button")
   .text("On view vs. In storage")
@@ -88,25 +87,11 @@ const methodBtn = controls.append("button")
     draw();
   });
 
-const egyptBtn = controls.append("button")
-  .text("Exclude Egyptian Art")
-  .style("margin-left", "10px")
-  .on("click", () => {
-    excludeEgypt = !excludeEgypt;
-    updateControls();
-    draw();
-  });
-
 function updateControls() {
   for (const [btn, active] of [[displayBtn, mode === "display"], [methodBtn, mode === "method"]]) {
     btn.style("font-weight", active ? 700 : 400)
       .style("background", active ? "#ddd" : null);
   }
-  egyptBtn
-    .style("font-weight", excludeEgypt ? 700 : 400)
-    .style("background", excludeEgypt ? "#e8dfcf" : null)
-    .style("border-color", excludeEgypt ? INK : null)
-    .text(excludeEgypt ? "✓ Excluding Egyptian Art" : "Exclude Egyptian Art");
 }
 
 // SVG
@@ -169,8 +154,7 @@ function draw() {
   g.selectAll("*").remove();
   hideTooltip();
 
-  const scope = excludeEgypt ? "Without Egyptian Art" : "All departments";
-  const decades = buildDecades(scope);
+  const decades = buildDecades("All departments");
 
   const x = d3.scaleBand()
     .domain(decades.map(d => d.decade))
@@ -276,8 +260,7 @@ function draw() {
 
   // Right y-axis & % on view overlay line (in "display" mode)
   if (mode === "display") {
-    const rateMax = excludeEgypt ? 0.18 : 0.30;
-    const yRate = d3.scaleLinear().domain([0, rateMax]).range([h, 0]);
+    const yRate = d3.scaleLinear().domain([0, 0.30]).range([h, 0]);
 
     const rAxis = g.append("g")
       .attr("class", "axis y-axis-right")
@@ -334,10 +317,9 @@ function draw() {
       if (!labelDecades.has(d.decade)) continue;
       const cx = x(d.decade) + x.bandwidth() / 2;
       const cy = yRate(d.rate);
-      const offsetY = d.decade === 1960 ? -10 : -10;
       dots.append("text")
         .attr("x", cx)
-        .attr("y", cy + offsetY)
+        .attr("y", cy - 10)
         .attr("text-anchor", "middle")
         .attr("font-size", 10)
         .attr("font-weight", 700)
@@ -346,17 +328,14 @@ function draw() {
     }
   }
 
-  // Landmark spike callouts (subtle vertical stems above bars)
+  // Landmark spike callouts (staggered non-overlapping stems above bars)
   const calloutLayer = g.append("g").attr("class", "callouts");
   for (const c of CALLOUTS) {
-    if (excludeEgypt && c.decade === 1910) continue;
     const d = decades.find(r => r.decade === c.decade);
     if (!d) continue;
     const cx = x(d.decade) + x.bandwidth() / 2;
     const barTop = y(d.objects);
-    // Avoid colliding with the 1910s rate peak in display mode
-    const extraLift = (mode === "display" && c.decade === 1910) ? 14 : 0;
-    const labelY = Math.max(-18, barTop - c.lift - extraLift);
+    const labelY = Math.min(barTop - 16, c.yPos);
     calloutLayer.append("line")
       .attr("x1", cx).attr("y1", barTop - 3)
       .attr("x2", cx).attr("y2", labelY + 4)
@@ -366,10 +345,9 @@ function draw() {
       .attr("cx", cx).attr("cy", barTop - 3).attr("r", 2.2)
       .attr("fill", CALLOUT_COLOR);
     calloutLayer.append("text")
-      .attr("x", cx)
+      .attr("x", cx + (c.dx ?? 0))
       .attr("y", labelY)
-      .attr("text-anchor", c.decade === 2010 ? "end" : "middle")
-      .attr("dx", c.decade === 2010 ? 18 : 0)
+      .attr("text-anchor", c.anchor ?? "middle")
       .attr("font-size", 9.8)
       .attr("fill", INK_2)
       .text(c.label);
@@ -438,7 +416,7 @@ function draw() {
         const note = callout ? `<br><i>Spike: ${callout.label}</i>` : "";
         if (mode === "display") {
           showTooltip(event,
-            `<b>${title}</b> (${scope})<br>` +
+            `<b>${title}</b><br>` +
             `${fmtNum(d.objects)} objects acquired<br>` +
             `${fmtNum(d.onView)} still on view (<b>${fmtPct(d.rate)}</b>)${note}`
           );
