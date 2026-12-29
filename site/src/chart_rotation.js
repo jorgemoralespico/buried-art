@@ -60,7 +60,7 @@ const multBtn = controls.append("button")
 function updateControls() {
   for (const [btn, active] of [[shareBtn, mode === "share"], [multBtn, mode === "turnover"]]) {
     btn.style("font-weight", active ? 700 : 400)
-      .style("background", active ? "#ddd" : null);
+      .style("background", active ? "var(--pressed)" : null);
   }
 }
 

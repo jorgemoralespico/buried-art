@@ -1,19 +1,20 @@
 // Q3: In Collection vs On View
 // Data: q3_on_view_region_period.csv
 
-import {regionColor, REGIONS, CATEGORY_COLORS, INK, INK_2, GRAPHITE, roughSvg} from "./paint.js";
+import {regionColor, REGIONS, CATEGORY_COLORS, INK, INK_2, GRAPHITE, roughSvg, stackedLabels} from "./paint.js";
+import {isNarrow, onScrub, wipe} from "./scroll.js";
 
 // Data
 const DATA_PATH = "/data/q3_on_view_region_period.csv";
 
 // Chart size
-const width = 900;
-const height = 560;
+const width = isNarrow ? 340 : 900;
+const height = isNarrow ? 580 : 560;
 const top = 70;            // room for the column titles
 const colH = 460;          // height of each column
-const colW = 36;
-const xLeft = 240;         // left column
-const xRight = 620;        // right column
+const colW = isNarrow ? 22 : 36;
+const xLeft = isNarrow ? 122 : 240;    // left column
+const xRight = isNarrow ? 250 : 620;   // right column
 const GAP = 2;             // gap between stacked slices
 
 // Page text
@@ -33,7 +34,8 @@ container.append("p")
 // SVG
 const svg = container
   .append("svg")
-  .attr("viewBox", `0 0 ${width} ${height}`);
+  .attr("viewBox", `0 0 ${width} ${height}`)
+  .classed("fits", isNarrow);
 const rc = roughSvg(svg.node());
 
 // Buttons
@@ -60,7 +62,7 @@ function setActive(btn) {
     .style("font-weight", 400)
     .style("background", null);
   btn.style("font-weight", 700)
-    .style("background", "#ddd");
+    .style("background", "var(--pressed)");
 }
 setActive(regionBtn);
 
@@ -151,7 +153,7 @@ function columnTitle(x, title, sub) {
     .attr("text-anchor", "middle").attr("font-size", 11).attr("fill", INK_2)
     .text(sub);
 }
-columnTitle(xLeft, "Whole collection", "502,913 objects");
+columnTitle(xLeft, isNarrow ? "Collection" : "Whole collection", "502,913 objects");
 columnTitle(xRight, "On view", "44,805 objects");
 
 const ribbonLayer = svg.append("g");
@@ -218,35 +220,36 @@ function draw(rows) {
   }
 
   // labels: name + share on the left, share + name on the right
-  const left = spread(rows.map(d => ({d, y: (d.l0 + d.l1) / 2})));
+  const left = spread(rows.map(d => ({d, y: (d.l0 + d.l1) / 2})), isNarrow ? 25 : 14);
   labelLayer.selectAll("text.left").data(left).join("text")
     .attr("class", "left")
-    .attr("x", xLeft - 22)
+    .attr("x", xLeft - (isNarrow ? 12 : 22))
     .attr("y", p => p.y + 4)
     .attr("text-anchor", "end")
     .attr("font-size", 12).attr("fill", INK)
-    .text(p => `${p.d.name}  ${fmtPct(p.d.collectionShare)}`);
+    .text(p => isNarrow ? null : `${p.d.name}  ${fmtPct(p.d.collectionShare)}`);
+  if (isNarrow) stackedLabels(labelLayer.selectAll("text.left"), p => p.d.name, p => fmtPct(p.d.collectionShare));
 
   labelLayer.selectAll("line.left-leader").data(left).join("line")
     .attr("class", "left-leader")
     .attr("x1", xLeft - 4).attr("y1", p => (p.d.l0 + p.d.l1) / 2)
-    .attr("x2", xLeft - 20).attr("y2", p => p.y)
+    .attr("x2", xLeft - (isNarrow ? 10 : 20)).attr("y2", p => p.y)
     .attr("stroke", GRAPHITE);
 
   const right = spread(rows.map(d => ({d, y: (d.r0 + d.r1) / 2})));
   labelLayer.selectAll("text.right").data(right).join("text")
     .attr("class", "right")
-    .attr("x", xRight + colW + 22).attr("y", p => p.y + 4)
+    .attr("x", xRight + colW + (isNarrow ? 12 : 22)).attr("y", p => p.y + 4)
     .attr("font-size", 12).attr("fill", INK)
     .attr("font-weight", p => p.d === star ? 700 : 400)
-    .text(p => `${fmtPct(p.d.onViewShare)}  ${p.d.name}`);
+    .text(p => isNarrow ? fmtPct(p.d.onViewShare) : `${fmtPct(p.d.onViewShare)}  ${p.d.name}`);
 
   // leader lines from each slice to its label
   labelLayer.selectAll("line.right-leader").data(right).join("line")
     .attr("class", "right-leader")
     .attr("x1", xRight + colW + 4)
     .attr("y1", p => (p.d.r0 + p.d.r1) / 2)
-    .attr("x2", xRight + colW + 20)
+    .attr("x2", xRight + colW + (isNarrow ? 10 : 20))
     .attr("y2", p => p.y)
     .attr("stroke", GRAPHITE);
 
@@ -263,3 +266,11 @@ function draw(rows) {
 }
 
 draw(summarize(data, "region"));
+
+// Scrolling carries the ribbons from the collection across to the galleries; the right-hand
+// column appears as they land
+const sweep = wipe(ribbonLayer, xLeft + colW, 0, xRight - xLeft - colW, height);
+onScrub(svg.node(), t => {
+  sweep(Math.min(1, t / 0.85));
+  labelLayer.selectAll(".right, .right-leader").attr("opacity", t < 0.85 ? 0 : 1);
+}, {to: 0.15});

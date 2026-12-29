@@ -3,13 +3,14 @@
 // The dot grid of every Burdick object is Q13 (chart_q13.js); the largest donors are Q14 (chart_q14.js).
 
 import {PIGMENTS, INK, INK_2, GRAPHITE, roughRect, roughLine} from "./paint.js";
+import {isNarrow, onScrub, phase, easeInOut} from "./scroll.js";
 
 // Data
 const ARTISTS_PATH = "/data/q12_top_artists.csv";
 const DONOR_STATS_PATH = "/data/q12_donor_stats.json";
 
 // Chart size
-const width = 900;
+const width = isNarrow ? 340 : 900;
 
 // Page text
 const CHART_ID = "q12-chart";
@@ -74,15 +75,16 @@ const ACQUISITIONS = [
   {key: "other", label: "Not stated", color: "#c4bdb3"},
 ];
 
-const barRow = 24;
+const barRow = isNarrow ? 34 : 24;          // phones: the name sits above its bar
 // top leaves two rows for the legend above the "On view" header
-const barMargin = {top: 68, right: 110, bottom: 40, left: 220};
+const barMargin = isNarrow ? {top: 150, right: 44, bottom: 40, left: 4} : {top: 68, right: 110, bottom: 40, left: 220};
 const barHeight = barMargin.top + barMargin.bottom + artists.length * barRow;
 const bw = width - barMargin.left - barMargin.right;
 
 const barSvg = container
   .append("svg")
-  .attr("viewBox", `0 0 ${width} ${barHeight}`);
+  .attr("viewBox", `0 0 ${width} ${barHeight}`)
+  .classed("fits", isNarrow);
 
 const bg = barSvg.append("g")
   .attr("transform", `translate(${barMargin.left},${barMargin.top})`);
@@ -95,16 +97,17 @@ const x = d3.scaleLinear()
 const y = d3.scaleBand()
   .domain(artists.map(d => d.artist))
   .range([0, artists.length * barRow])
-  .padding(0.25);
+  .paddingInner(isNarrow ? 0.62 : 0.25)
+  .paddingOuter(isNarrow ? 0.5 : 0.25);
 
 // Gridlines and x axis
-for (const tick of x.ticks(5)) {
+for (const tick of x.ticks(isNarrow ? 3 : 5)) {
   roughLine(bg, x(tick), 0, x(tick), artists.length * barRow, {color: "#c4bdb3", width: 0.6});
 }
 bg.append("g")
   .attr("class", "axis")
   .attr("transform", `translate(0,${artists.length * barRow})`)
-  .call(d3.axisBottom(x).ticks(5).tickSize(0).tickPadding(8).tickFormat(fmt))
+  .call(d3.axisBottom(x).ticks(isNarrow ? 3 : 5).tickSize(0).tickPadding(8).tickFormat(fmt))
   .call(a => a.select(".domain").remove())
   .call(a => a.selectAll("text").attr("fill", INK_2));
 
@@ -118,7 +121,8 @@ bg.append("text")
 
 // Column header for the on-view counts
 bg.append("text")
-  .attr("x", bw + 12)
+  .attr("x", isNarrow ? bw + barMargin.right : bw + 12)
+  .attr("text-anchor", isNarrow ? "end" : null)
   .attr("y", -12)
   .attr("font-size", 11)
   .attr("font-weight", 600)
@@ -134,18 +138,27 @@ const rows = bg.selectAll("g.artist")
 // One segment per acquisition type, left to right in ACQUISITIONS order
 rows.each(function (d) {
   const group = d3.select(this);
+  const bar = group.append("g").attr("class", "bar");
   let start = 0;
   for (const a of ACQUISITIONS) {
-    if (d[a.key] > 0) roughRect(group, x(start), 0, x(start + d[a.key]) - x(start), y.bandwidth(), {fill: a.color});
+    if (d[a.key] > 0) roughRect(bar, x(start), 0, x(start + d[a.key]) - x(start), y.bandwidth(), {fill: a.color});
     start += d[a.key];
   }
 });
 
+// Bars run out from the axis as you scroll, largest maker first
+onScrub(barSvg.node(), t => {
+  bg.selectAll("g.bar").attr("transform", (d, i) => {
+    const run = easeInOut(phase(t, i * 0.03, i * 0.03 + 0.4));
+    return run < 1 ? `scale(${run},1)` : null;
+  });
+});
+
 rows.append("text")
-  .attr("x", -8)
-  .attr("y", y.bandwidth() / 2)
-  .attr("dy", "0.35em")
-  .attr("text-anchor", "end")
+  .attr("x", isNarrow ? 0 : -8)
+  .attr("y", isNarrow ? -5 : y.bandwidth() / 2)
+  .attr("dy", isNarrow ? null : "0.35em")
+  .attr("text-anchor", isNarrow ? "start" : "end")
   .attr("font-size", 11)
   .attr("fill", INK)
   .text(d => d.artist);

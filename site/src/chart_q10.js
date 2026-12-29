@@ -58,7 +58,7 @@ function setActive(btn) {
     .style("font-weight", 400)
     .style("background", null);
   btn.style("font-weight", 700)
-    .style("background", "#ddd");
+    .style("background", "var(--pressed)");
 }
 
 // SVG

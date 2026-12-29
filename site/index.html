@@ -10,15 +10,23 @@
   <link rel="stylesheet" href="src/style.css">
 </head>
 <body>
-  <header class="site-header">
-    <h1 class="site-title">Buried Art</h1>
-    <p class="site-subtitle">What does the Met choose to display?</p>
-    <nav aria-label="Main navigation">
-      <a href="index.html" aria-current="page">Full Story</a>
-      <a href="pages/explore.html">Explore the Data</a>
-      <a href="index.html#methodology-and-credits">Methodology</a>
-    </nav>
-  </header>
+  <div class="opening">
+    <div class="opening-stage">
+      <canvas role="img" aria-label="A wall of 1,006 small framed works, one for every 500 objects in the Met's open data. 90 stay on the gallery wall. The other 916 drop through the floor into storage."></canvas>
+      <header class="site-header">
+        <h1 class="site-title">Buried Art</h1>
+        <p class="site-subtitle">What does the Met choose to display?</p>
+        <nav aria-label="Main navigation">
+          <a href="index.html" aria-current="page">Full Story</a>
+          <a href="pages/explore.html">Explore the Data</a>
+          <a href="index.html#methodology-and-credits">Methodology</a>
+        </nav>
+      </header>
+      <p class="opening-caption" data-caption="all"><strong>502,913 objects</strong> are in the Met's open data. Each frame here stands for 500 of them, colored by the region it comes from.</p>
+      <p class="opening-caption" data-caption="view"><strong>44,805</strong> are on view.</p>
+      <p class="opening-caption" data-caption="storage"><strong>458,108</strong> are in storage.</p>
+    </div>
+  </div>
   <main class="story">
     <h2 id="what-makes-it-onto-the-walls-of-the-met">What makes it onto the walls of the Met?</h2>
     <figure class="hero-art">
@@ -57,7 +65,7 @@
         <p class="find-credit">Images: The Metropolitan Museum of Art, Open Access (public domain). Click an image to see the object.</p>
       </div>
     </div>
-    <p>Looking by department makes the reason unmistakable: Egyptian Art expands from 5.6% of the collection to 46.1% of everything on view, while Drawings and Prints collapses from 36.8% of the collection to 0.3% of the galleries. Although Egyptian Art is only the Met's 7th largest department, it has the most objects on view by far (20,689 objects, or a staggering 73.5% of the department).</p>
+    <p>Looking by department makes the reason unmistakable: Egyptian Art expands from 5.6% of the collection to 46.2% of everything on view, while Drawings and Prints collapses from 36.8% of the collection to 0.3% of the galleries. Although Egyptian Art is only the Met's 7th largest department, it has the most objects on view by far (20,689 objects, or a staggering 73.5% of the department).</p>
 
     <h2 id="the-met-s-egyptian-expeditions">The Met's Egyptian Expeditions</h2>
     <p>How did the Met assemble an Egyptian collection that fills nearly half of its galleries?</p>
@@ -181,7 +189,8 @@
   <footer><span class="footer-left">Buried Art</span><a class="footer-ai" href="pages/ai-usage.html">AI Usage</a></footer>
   <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
   <script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
-  <script src="src/chapters.js" defer></script>
+  <script type="module" src="src/chapters.js"></script>
+  <script type="module" src="src/opening.js"></script>
   <script type="module" src="src/chart_q1.js"></script>
   <script type="module" src="src/chart_q3.js"></script>
   <script type="module" src="src/chart_department_ribbon.js"></script>

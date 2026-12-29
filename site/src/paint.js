@@ -194,3 +194,20 @@ export function roughAxis(group, scale, orient, {ticks = 5, format = null, gridL
   }
   return group;
 }
+
+// Phone version of a label beside a column: the name wrapped onto up to two short lines, then its value
+export function stackedLabels(labels, name, value, {maxChars = 20} = {}) {
+  labels.attr("font-size", 10).each(function (d) {
+    const lines = [""];
+    for (const word of [...name(d).split(" "), value(d)]) {
+      const last = lines.length - 1;
+      if (lines[last] && (lines[last] + " " + word).length > maxChars) lines.push(word);
+      else lines[last] = (lines[last] + " " + word).trim();
+    }
+    const text = d3.select(this), x = text.attr("x");
+    text.selectAll("tspan").data(lines).join("tspan")
+      .attr("x", x)
+      .attr("dy", (_, i) => i ? 11 : -(lines.length - 1) * 5.5)
+      .text(line => line);
+  });
+}

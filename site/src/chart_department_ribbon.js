@@ -1,23 +1,24 @@
 // Department ribbon chart: each department's share of the whole collection (left) joined to its
 // share of what's on view (right). Egyptian Art is highlighted in verdigris, every other department
-// in warm gray, showing how Egyptian Art widens from ~5.6% of the collection to ~46.1% of what's
+// in warm gray, showing how Egyptian Art widens from ~5.6% of the collection to ~46.2% of what's
 // on view while Drawings & Prints shrinks from ~36.8% to ~0.3%.
 // Data: q10_departments.csv (department, objects, on_view)
 
-import {PIGMENTS, INK, INK_2, GRAPHITE} from "./paint.js";
+import {PIGMENTS, INK, INK_2, GRAPHITE, stackedLabels} from "./paint.js";
+import {isNarrow, pin, wipe, traceDown, phase} from "./scroll.js";
 
 const DATA_PATH = "/data/q10_departments.csv";
 const CHART_ID = "department-ribbon-chart";
 const TITLE = "Collection vs. On View by Department";
 const QUESTION = "Which departments make up the collection, and which fill the galleries?";
 
-const width = 1000;
+const width = isNarrow ? 340 : 1000;
 const height = 560;
 const top = 70;                    // room for the column titles
 const colH = height - 100;         // height of each column
-const colW = 36;
-const xLeft = 290;                 // left column (department names + shares sit to its left)
-const xRight = width - 310;        // right column (shares + names to its right)
+const colW = isNarrow ? 22 : 36;
+const xLeft = isNarrow ? 122 : 290;                 // left column (department names + shares sit to its left)
+const xRight = isNarrow ? 250 : width - 310;        // right column (shares + names to its right)
 const GAP = 2;                     // gap between stacked slices
 const OTHER_BELOW = 0.03;          // departments under 3% on both sides are grouped as "Other"
 
@@ -91,7 +92,7 @@ if (!container.empty()) {
     });
   }
 
-  const svg = container.append("svg").attr("viewBox", `0 0 ${width} ${height}`);
+  const svg = container.append("svg").attr("viewBox", `0 0 ${width} ${height + (isNarrow ? 20 : 0)}`).classed("fits", isNarrow);
 
   // Hatch for the left (whole collection) column, one pattern per color
   const defs = svg.append("defs");
@@ -114,7 +115,7 @@ if (!container.empty()) {
     svg.append("text").attr("x", x + colW / 2).attr("y", top - 18)
       .attr("text-anchor", "middle").attr("font-size", 11).attr("fill", INK_2).text(sub);
   }
-  columnTitle(xLeft, "Whole collection", `${fmtNum(totalObjects)} objects`);
+  columnTitle(xLeft, isNarrow ? "Collection" : "Whole collection", `${fmtNum(totalObjects)} objects`);
   columnTitle(xRight, "On view", `${fmtNum(totalOnView)} objects`);
 
   // Stack the slices
@@ -154,6 +155,7 @@ if (!container.empty()) {
 
   // Columns: hatched on the left (whole collection), solid on the right (on view)
   const columns = svg.append("g");
+  const landed = columns.append("g");   // the on-view column
   for (const d of rows) {
     const c = color(d);
     const hL = Math.max(d.l1 - d.l0, 1), hR = Math.max(d.r1 - d.r0, 1);
@@ -167,8 +169,8 @@ if (!container.empty()) {
       });
     bindHover(columns.append("rect").attr("x", xLeft).attr("y", d.l0).attr("width", colW).attr("height", hL)
       .attr("fill", hL > 2 ? hatch(c) : c).attr("stroke", hL > 2 ? c : "none").attr("stroke-width", 0.8));
-    bindHover(columns.append("rect").attr("x", xRight).attr("y", d.r0).attr("width", colW).attr("height", hR)
-      .attr("fill", c));
+    bindHover(landed.append("rect").attr("x", xRight).attr("y", d.r0).attr("width", colW).attr("height", hR)
+      .attr("fill", c).datum(d));
   }
 
   // Spread labels apart so small slices don't overlap
@@ -188,29 +190,45 @@ if (!container.empty()) {
   const fill = d => d.name === FOCUS ? FOCUS_COLOR : INK;
   const labels = svg.append("g");
 
-  const left = spread(rows.map(d => ({d, y: (d.l0 + d.l1) / 2})));
+  const left = spread(rows.map(d => ({d, y: (d.l0 + d.l1) / 2})), isNarrow ? 25 : 14);
   labels.selectAll("text.left").data(left).join("text")
-    .attr("x", xLeft - 22).attr("y", p => p.y + 4).attr("text-anchor", "end")
+    .attr("class", "left")
+    .attr("x", xLeft - (isNarrow ? 12 : 22)).attr("y", p => p.y + 4).attr("text-anchor", "end")
     .attr("font-size", 12).attr("font-weight", p => weight(p.d)).attr("fill", p => fill(p.d))
-    .text(p => `${name(p.d)}  ${fmtPct(p.d.collectionShare)}`);
+    .text(p => isNarrow ? null : `${name(p.d)}  ${fmtPct(p.d.collectionShare)}`);
+  if (isNarrow) stackedLabels(labels.selectAll("text.left"), p => name(p.d), p => fmtPct(p.d.collectionShare));
   labels.selectAll("line.left").data(left).join("line")
     .attr("x1", xLeft - 4).attr("y1", p => (p.d.l0 + p.d.l1) / 2)
-    .attr("x2", xLeft - 20).attr("y2", p => p.y).attr("stroke", GRAPHITE);
+    .attr("x2", xLeft - (isNarrow ? 10 : 20)).attr("y2", p => p.y).attr("stroke", GRAPHITE);
 
   const right = spread(rows.map(d => ({d, y: (d.r0 + d.r1) / 2})));
   labels.selectAll("text.right").data(right).join("text")
-    .attr("x", xRight + colW + 22).attr("y", p => p.y + 4)
+    .attr("class", "right")
+    .attr("x", xRight + colW + (isNarrow ? 12 : 22)).attr("y", p => p.y + 4)
     .attr("font-size", 12).attr("font-weight", p => weight(p.d)).attr("fill", p => fill(p.d))
-    .text(p => `${fmtPct(p.d.onViewShare)}  ${name(p.d)}`);
+    .text(p => isNarrow ? fmtPct(p.d.onViewShare) : `${fmtPct(p.d.onViewShare)}  ${name(p.d)}`);
   labels.selectAll("line.right").data(right).join("line")
+    .attr("class", "right")
     .attr("x1", xRight + colW + 4).attr("y1", p => (p.d.r0 + p.d.r1) / 2)
-    .attr("x2", xRight + colW + 20).attr("y2", p => p.y).attr("stroke", GRAPHITE);
+    .attr("x2", xRight + colW + (isNarrow ? 10 : 20)).attr("y2", p => p.y).attr("stroke", GRAPHITE);
+
+  // The chart holds still while scrolling carries each department across to the galleries: first
+  // every other department, thinning out as it goes, then Egyptian Art, which widens instead.
+  const travel = xRight - xLeft - colW;
+  const rest = ribbons.filter(d => d.name !== FOCUS), focus = ribbons.filter(d => d.name === FOCUS);
+  const restGroup = svg.insert("g", () => ribbons.node().parentNode);
+  rest.each(function () { restGroup.node().append(this); });
+  const sweepRest = wipe(restGroup, xLeft + colW, 0, travel, height);
+  const sweepFocus = wipe(d3.select(focus.node().parentNode), xLeft + colW, 0, travel, height);
+  const arrives = (sel, isFocus, on) => sel.filter(d => ((d.d ?? d).name === FOCUS) === isFocus).attr("opacity", on ? 1 : 0);
+
 
   // Optional right-angle leader lines connecting department photos to the left/right columns
   const deptFinds = container.node().querySelector(".find-row[data-dept-finds]");
   if (deptFinds) {
     container.node().append(deptFinds);
     const layer = container.append("svg").attr("class", "dept-leaders");
+    traceDown(layer);
     const LEADER_COLOR = "#9a9082";
     const drawLeaders = () => {
       layer.selectAll("*").remove();
@@ -272,4 +290,13 @@ if (!container.empty()) {
       if (!img.complete) img.addEventListener("load", drawLeaders);
     }
   }
+
+  pin(container.node(), t => {
+    const others = phase(t, 0.05, 0.45), egypt = phase(t, 0.5, 0.92);
+    sweepRest(others);
+    sweepFocus(egypt);
+    const marks = [landed.selectAll("rect"), labels.selectAll(".right")];
+    for (const m of marks) { arrives(m, false, others >= 1); arrives(m, true, egypt >= 1); }
+    container.select(".dept-leaders").style("opacity", egypt >= 1 ? 1 : 0);
+  }, {length: 1.1, focus: svg.node()});
 }

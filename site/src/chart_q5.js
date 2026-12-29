@@ -102,7 +102,7 @@ controls.selectAll("button.view")
 function setActive(view) {
   controls.selectAll("button.view")
       .style("font-weight", v => v === view ? 700 : 400)
-      .style("background", v => v === view ? "#ddd" : null);
+      .style("background", v => v === view ? "var(--pressed)" : null);
 }
 
 // Button for Other Artists
