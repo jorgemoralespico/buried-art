@@ -2,13 +2,14 @@
 // Data: collecting_eras.csv, collecting_eras_departments.csv (made by src/collecting_eras.py)
 
 import {PIGMENTS, INK, INK_2, GRAPHITE, roughSvg, roughRect, roughLine} from "./paint.js";
+import {isNarrow, onScrub, wipe} from "./scroll.js";
 
 const DATA_PATH = "/data/collecting_eras.csv";
 const DEPT_PATH = "/data/collecting_eras_departments.csv";
 
-const width = 960;
-const height = 540;
-const margin = {top: 78, right: 36, bottom: 76, left: 66};
+const width = isNarrow ? 340 : 960;
+const height = isNarrow ? 560 : 540;
+const margin = isNarrow ? {top: 112, right: 8, bottom: 76, left: 34} : {top: 78, right: 36, bottom: 76, left: 66};
 const w = width - margin.left - margin.right;
 const h = height - margin.top - margin.bottom;
 
@@ -114,13 +115,14 @@ function updateControls() {
     [deptBtn, mode === "department"],
   ]) {
     btn.style("font-weight", active ? 700 : 400)
-      .style("background", active ? "#ddd" : null);
+      .style("background", active ? "var(--pressed)" : null);
   }
 }
 
 // SVG
 const svg = container.append("svg")
-  .attr("viewBox", `0 0 ${width} ${height}`);
+  .attr("viewBox", `0 0 ${width} ${height}`)
+  .classed("fits", isNarrow);
 const rc = roughSvg(svg.node());
 
 const g = svg.append("g")
@@ -236,7 +238,7 @@ function draw() {
 
   roughLine(gridLayer, 0, 0, 0, h, {color: GRAPHITE, width: 0.9});
 
-  g.append("text")
+  if (!isNarrow) g.append("text")
     .attr("class", "axis-label")
     .attr("transform", "rotate(-90)")
     .attr("x", -h / 2)
@@ -260,12 +262,14 @@ function draw() {
       .attr("text-anchor", "middle")
       .attr("font-size", 10.5)
       .attr("fill", INK_2)
-      .text(d => d.decade === 2020 ? "2020–26" : d.label);
+      .text((d, i) => isNarrow && i % 3 ? "" : d.decade === 2020 ? isNarrow ? "2020s" : "2020–26" : d.label);
 
   const eraGroup = g.append("g").attr("class", "era-brackets");
+  const eraLabel = era => !isNarrow ? [era.label]
+    : {"Gallery-building": ["Gallery-", "building"], "Paper & Burdick": ["Paper &", "Burdick"]}[era.label] ?? [era.label];
   for (const era of ERAS) {
-    const x0 = x(era.start) - 10;
-    const x1 = x(era.end) + 10;
+    const x0 = x(era.start) - (isNarrow ? 6 : 10);
+    const x1 = x(era.end) + (isNarrow ? 6 : 10);
     const by = h + 32;
     eraGroup.append("path")
       .attr("d", `M${x0},${by - 4} V${by} H${x1} V${by - 4}`)
@@ -278,7 +282,9 @@ function draw() {
       .attr("text-anchor", "middle")
       .attr("font-size", 10)
       .attr("fill", INK_2)
-      .text(era.label);
+      .selectAll("tspan").data(eraLabel(era)).join("tspan")
+        .attr("x", (x0 + x1) / 2).attr("dy", (_, i) => i ? 11 : 0)
+        .text(line => line);
   }
 
   // Area layers
@@ -389,7 +395,7 @@ function draw() {
     .attr("stroke", INK)
     .attr("stroke-width", 1.5);
 
-  g.append("text")
+  if (!isNarrow) g.append("text")
     .attr("x", 10)
     .attr("y", floorY - 8)
     .attr("font-size", 10)
@@ -397,7 +403,7 @@ function draw() {
     .attr("fill", mode === "display" ? ON_VIEW_STROKE : INK)
     .text("▲ On view today");
 
-  g.append("text")
+  if (!isNarrow) g.append("text")
     .attr("x", 10)
     .attr("y", floorY + 14)
     .attr("font-size", 10)
@@ -415,15 +421,16 @@ function draw() {
     const edgeY = side === "above" ? y(d.onView) : y(-d.inStorage);
     const stemStart = side === "above" ? edgeY - 3 : edgeY + 3;
     const stemEnd = side === "above" ? targetY + 4 : targetY - 11;
-    pins.append("line")
+    const pin = pins.append("g").datum(decade);
+    pin.append("line")
       .attr("x1", cx).attr("y1", stemStart)
       .attr("x2", cx).attr("y2", stemEnd)
       .attr("stroke", CALLOUT_COLOR)
       .attr("stroke-width", 1.15);
-    pins.append("circle")
+    pin.append("circle")
       .attr("cx", cx).attr("cy", stemStart).attr("r", 2.3)
       .attr("fill", CALLOUT_COLOR);
-    pins.append("text")
+    pin.append("text")
       .attr("x", cx + dx)
       .attr("y", targetY)
       .attr("text-anchor", anchor)
@@ -434,10 +441,17 @@ function draw() {
   }
 
   addPin(1910, "above", -2, "1910s peak: 10.4k on view (26.7%)", "start", -12);
-  addPin(1960, "below", h - 10, "1963 Burdick (38.8k)", "middle", 0);
-  addPin(1990, "below", y(-24645) + 42, "1994 Walker Evans", "end", -6);
-  addPin(2000, "below", y(-29464) + 90, "2009 Brooklyn Costume", "middle", 0);
-  addPin(2010, "below", y(-38266) + 36, "2011 Bothmer", "start", -4);
+  if (isNarrow) {
+    addPin(1960, "below", h - 8, "1963 Burdick", "middle", 0);
+    addPin(1990, "below", h - 62, "1994 Evans", "middle", 0);
+    addPin(2000, "below", h - 34, "2009 Brooklyn", "middle", 4);
+    addPin(2010, "below", h - 8, "2011 Bothmer", "end", 26);
+  } else {
+    addPin(1960, "below", h - 10, "1963 Burdick (38.8k)", "middle", 0);
+    addPin(1990, "below", y(-24645) + 42, "1994 Walker Evans", "end", -6);
+    addPin(2000, "below", y(-29464) + 90, "2009 Brooklyn Costume", "middle", 0);
+    addPin(2010, "below", y(-38266) + 36, "2011 Bothmer", "start", -4);
+  }
 
   // Legend (top-left above plot area; wraps neatly to 2 rows for departments)
   const legend = g.append("g")
@@ -458,8 +472,8 @@ function draw() {
       {label: "Buried in storage (below gallery floor)", style: {hatch: true}},
     ];
     let lx = 0;
-    for (const item of items) {
-      const ig = legend.append("g").attr("transform", `translate(${lx}, 8)`);
+    for (const [i, item] of items.entries()) {
+      const ig = legend.append("g").attr("transform", isNarrow ? `translate(${-margin.left + 4}, ${8 + i * 18})` : `translate(${lx}, 8)`);
       roughRect(ig, 0, 0, 16, 10, item.style);
       ig.append("text")
         .attr("x", 22).attr("y", 5).attr("dy", "0.35em")
@@ -470,9 +484,9 @@ function draw() {
     }
   } else if (mode === "method") {
     let lx = 0;
-    for (const m of METHOD_ORDER) {
+    for (const [i, m] of METHOD_ORDER.entries()) {
       const ig = legend.append("g")
-        .attr("transform", `translate(${lx}, 8)`)
+        .attr("transform", isNarrow ? `translate(${-margin.left + 4 + (i % 2) * 165}, ${8 + Math.floor(i / 2) * 18})` : `translate(${lx}, 8)`)
         .style("cursor", "pointer")
         .on("mouseenter", () => highlightKey(m))
         .on("mouseleave", () => highlightKey(null));
@@ -493,7 +507,7 @@ function draw() {
       const lx = colWidths.slice(0, col).reduce((a, b) => a + b, 0);
       const ly = row * 20;
       const ig = legend.append("g")
-        .attr("transform", `translate(${lx}, ${ly})`)
+        .attr("transform", isNarrow ? `translate(${-margin.left + 4 + (idx % 2) * 165}, ${Math.floor(idx / 2) * 18})` : `translate(${lx}, ${ly})`)
         .style("cursor", "pointer")
         .on("mouseenter", () => highlightKey(dept))
         .on("mouseleave", () => highlightKey(null));
@@ -574,3 +588,10 @@ function draw() {
 
 updateControls();
 draw();
+
+// Scrolling runs the decades from left to right; each milestone appears as its decade is reached
+const sweepYears = wipe(g.select(".areas"), 0, -margin.top, w, height);
+onScrub(svg.node(), t => {
+  sweepYears(t);
+  g.selectAll(".callouts > g").attr("opacity", decade => t === 1 || (decade - 1870) / 150 < t - 0.02 ? 1 : 0);
+}, {to: 0.15});

@@ -4,14 +4,16 @@
 //
 
 import {diverging, textOn, INK, GRAPHITE, roughRect} from "./paint.js";
+import {isNarrow} from "./scroll.js";
 
 // Data
 const DATA_PATH = "../data/q2_region_period_vs_population.csv";
 
 // Chart size
-const width = 900;
-const height = 450;
-const margin = {top: 30, right: 20, bottom: 60, left: 180};
+// (phones: periods run down and regions across, so every cell stays wide enough to read)
+const width = isNarrow ? 340 : 900;
+const height = isNarrow ? 520 : 450;
+const margin = isNarrow ? {top: 138, right: 2, bottom: 62, left: 76} : {top: 30, right: 20, bottom: 60, left: 180};
 
 // Inner Dimensions
 const w = width - margin.left - margin.right;
@@ -33,7 +35,8 @@ container.append("p")
 // SVG
 const svg = container
   .append("svg")
-  .attr("viewBox", `0 0 ${width} ${height}`);
+  .attr("viewBox", `0 0 ${width} ${height}`)
+  .classed("fits", isNarrow);
 
 const g = svg.append("g")
   .attr("transform", `translate(${margin.left},${margin.top})`);
@@ -69,13 +72,15 @@ const period_list = [...new Set(data.map(d => d.period))];
 
 // Scales
 const x = d3.scaleBand()
-  .domain(period_list)
+  .domain(isNarrow ? region_list : period_list)
   .range([0, w])
   .padding(0.05);
 const y = d3.scaleBand()
-  .domain(region_list)
+  .domain(isNarrow ? period_list : region_list)
   .range([0, h])
   .padding(0.05);
+const column = d => isNarrow ? d.region : d.period;
+const row = d => isNarrow ? d.period : d.region;
 const max_ratio = d3.max(data, d => d.ratio);
 
 const color = d3.scaleDivergingLog(diverging)
@@ -84,7 +89,7 @@ const color = d3.scaleDivergingLog(diverging)
 
 // Axes
 g.append("g")
-  .call(d3.axisLeft(y).tickSize(0))
+  .call(d3.axisLeft(y).tickSize(0).tickFormat(p => p === "Before 1000 BCE" ? "< 1000 BCE" : p))
   .call(g => g.select(".domain").remove())
   .call(g => g.selectAll("text").attr("font-size", 10));
 
@@ -93,7 +98,11 @@ g.append("g")
     .tickSize(0)
     .tickFormat(p => p === "Before 1000 BCE" ? "< 1000 BCE" : p))
   .call(g => g.select(".domain").remove())
-  .call(g => g.selectAll("text").attr("font-size", 10));
+  .call(g => g.selectAll("text").attr("font-size", 10))
+  .call(g => {
+    if (isNarrow) g.selectAll("text").attr("transform", "rotate(-90)").attr("text-anchor", "start")
+      .attr("x", 4).attr("y", 0).attr("dy", "0.35em");
+  });
 
 
 // Marks
@@ -101,8 +110,8 @@ const cells = g.append("g").attr("class", "cells");
 for (const d of data) {
   roughRect(
     cells,
-    x(d.period),
-    y(d.region),
+    x(column(d)),
+    y(row(d)),
     x.bandwidth(),
     y.bandwidth(),
     d.ratio === 0 ? {hatch: true} : {fill: color(d.ratio) });
@@ -112,21 +121,21 @@ g.selectAll("text.cell-label")
 .data(data)
 .join("text")
   .attr("class", "cell-label")
-  .attr("x", d => x(d.period) + x.bandwidth() / 2)
-  .attr("y", d => y(d.region) + y.bandwidth() / 2) 
+  .attr("x", d => x(column(d)) + x.bandwidth() / 2)
+  .attr("y", d => y(row(d)) + y.bandwidth() / 2) 
   .attr("text-anchor", "middle")
   .attr("fill", d => d.ratio === 0 ? INK : textOn(color(d.ratio))) 
   .attr("dominant-baseline", "middle") 
-  .attr("font-size", 12)
+  .attr("font-size", isNarrow ? 8.5 : 12)
   .attr("pointer-events", "none")
-  .text(d => d.ratio === 0 ? "0 objects" : d.ratio < 0.01 ? "<0.01×" : d3.format(".2~f")(d.ratio) + "×")
+  .text(d => d.ratio === 0 ? (isNarrow ? "0" : "0 objects") : d.ratio < 0.01 ? "<0.01×" : d3.format(".2~f")(d.ratio) + "×")
 
 g.selectAll("rect.cell")
   .data(data)
   .join("rect")
     .attr("class", "cell")
-    .attr("x", d => x(d.period))
-    .attr("y", d => y(d.region))
+    .attr("x", d => x(column(d)))
+    .attr("y", d => y(row(d)))
     .attr("width", x.bandwidth())
     .attr("height", y.bandwidth())
     .attr("fill", "transparent")
@@ -142,7 +151,7 @@ g.selectAll("rect.cell")
 // Legend
 const legend_w = 200;
 const legend = svg.append("g")
-    .attr("transform", `translate(${margin.left + w / 2 - legend_w / 2}, ${margin.top + h + 25})`)
+    .attr("transform", `translate(${isNarrow ? 46 : margin.left + w / 2 - legend_w / 2}, ${margin.top + h + 25})`)
 
 const gradient = svg.append("defs")
   .append("linearGradient")

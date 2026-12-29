@@ -3,11 +3,12 @@
 // first credited name on each object, publishers included
 
 import {CATEGORY_COLORS, GRAPHITE, INK, textOn, roughRect} from "./paint.js";
+import {isNarrow, traceDown} from "./scroll.js";
 const DATA_PATH = "/data/q5_artists_credited.csv";
 
 // Specify the chart's dimensions.
-const width = 1000;
-const height = 560;
+const width = isNarrow ? 340 : 1000;
+const height = isNarrow ? 620 : 560;
 
 // Number of artists with their own tile
 const TOP_N = 20;
@@ -93,6 +94,7 @@ container.append("p")
 // SVG
 const svg = container.append("svg")
     .attr("viewBox", [0, 0, width, height])
+    .classed("fits", isNarrow)
     .attr("style", "max-width: 100%; height: auto; font: 11px sans-serif;");
 
 // Legend
@@ -244,7 +246,7 @@ function drawTiles() {
   highlightButton
       .text(highlight ? "Show whole collection" : "Highlight on view")
       .style("font-weight", highlight ? 700 : 400)
-      .style("background", highlight ? "#ddd" : null);
+      .style("background", highlight ? "var(--pressed)" : null);
   keyRow.style("display", highlight ? "flex" : "none");
 
   tileLayer.selectAll("*").remove();
@@ -271,6 +273,7 @@ const artistFinds = container.node().querySelector(".find-row[data-artist-finds]
 if (artistFinds) {
   container.node().append(artistFinds);
   const layer = container.append("svg").attr("class", "artist-leaders");
+  traceDown(layer);
   const LEADER_COLOR = "#9a9082";
   const targetArtist = artistFinds.dataset.artist ?? "Walker Evans";
   const tile = root.leaves().find(d => d.data.artist === targetArtist);

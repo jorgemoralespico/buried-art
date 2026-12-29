@@ -2,12 +2,13 @@
 // Data: rotation_departments.csv (made by src/rotation.py)
 
 import {PIGMENTS, INK, INK_2, GRAPHITE, roughRect, roughAxis} from "./paint.js";
+import {isNarrow} from "./scroll.js";
 
 const DATA_PATH = "/data/rotation_departments.csv";
 
-const width = 980;
-const rowHeight = 29;
-const margin = {top: 52, right: 175, bottom: 54, left: 265};
+const width = isNarrow ? 340 : 980;
+const rowHeight = isNarrow ? 46 : 29;     // phones: name and value sit above the bar
+const margin = isNarrow ? {top: 52, right: 8, bottom: 46, left: 10} : {top: 52, right: 175, bottom: 54, left: 265};
 const w = width - margin.left - margin.right;
 
 const CHART_ID = "rotation-chart";
@@ -60,11 +61,11 @@ const multBtn = controls.append("button")
 function updateControls() {
   for (const [btn, active] of [[shareBtn, mode === "share"], [multBtn, mode === "turnover"]]) {
     btn.style("font-weight", active ? 700 : 400)
-      .style("background", active ? "#ddd" : null);
+      .style("background", active ? "var(--pressed)" : null);
   }
 }
 
-const svg = container.append("svg");
+const svg = container.append("svg").classed("fits", isNarrow);
 const g = svg.append("g")
   .attr("transform", `translate(${margin.left},${margin.top})`);
 
@@ -112,7 +113,8 @@ function draw() {
   const y = d3.scaleBand()
     .domain(rows.map(d => d.department))
     .range([0, h])
-    .padding(0.28);
+    .paddingInner(isNarrow ? 0.7 : 0.28)
+    .paddingOuter(isNarrow ? 0.55 : 0.28);
 
   const x = mode === "share"
     ? d3.scaleLinear().domain([0, 0.90]).range([0, w])
@@ -135,6 +137,7 @@ function draw() {
     .attr("fill", INK_2)
     .text(mode === "share"
       ? "Share of department's collection on view"
+      : isNarrow ? "Unique objects seen ÷ single snapshot (capped at 8.5×)"
       : "Unique objects seen across 5 snapshots ÷ single snapshot (capped at 8.5×)");
 
   // Department labels
@@ -142,12 +145,12 @@ function draw() {
     .selectAll("text")
     .data(rows)
     .join("text")
-      .attr("x", -10)
-      .attr("y", d => y(d.department) + y.bandwidth() / 2)
-      .attr("dy", "0.35em")
-      .attr("text-anchor", "end")
+      .attr("x", isNarrow ? 0 : -10)
+      .attr("y", d => y(d.department) + (isNarrow ? -17 : y.bandwidth() / 2))
+      .attr("dy", isNarrow ? null : "0.35em")
+      .attr("text-anchor", isNarrow ? "start" : "end")
       .attr("font-size", 11)
-      .attr("font-weight", d => ["Drawings and Prints", "Photographs", "Egyptian Art"].includes(d.department) ? 700 : 400)
+      .attr("font-weight", d => ["Drawings and Prints", "Photographs", "Egyptian Art"].includes(d.department) ? 700 : isNarrow ? 600 : 400)
       .attr("fill", INK)
       .text(d => d.department);
 
@@ -169,9 +172,9 @@ function draw() {
         roughRect(bars, 0, top, wEver, bh, {fill: EVER_COLOR, stroke: EVER_COLOR});
       }
       g.append("text")
-        .attr("x", Math.max(wEver, 2) + 8)
-        .attr("y", top + bh / 2)
-        .attr("dy", "0.35em")
+        .attr("x", isNarrow ? 0 : Math.max(wEver, 2) + 8)
+        .attr("y", isNarrow ? top - 5 : top + bh / 2)
+        .attr("dy", isNarrow ? null : "0.35em")
         .attr("font-size", 10.5)
         .attr("fill", INK_2)
         .text(`${fmtPct(d.singlePct)} → ${fmtPct(d.everPct)} (${fmtNum(d.ever_on_view)} ever)`);
@@ -184,9 +187,9 @@ function draw() {
       }
       const note = RENOVATION_NOTES[d.department] ? ` (${RENOVATION_NOTES[d.department]})` : "";
       g.append("text")
-        .attr("x", bw + 8)
-        .attr("y", top + bh / 2)
-        .attr("dy", "0.35em")
+        .attr("x", isNarrow ? 0 : bw + 8)
+        .attr("y", isNarrow ? top - 5 : top + bh / 2)
+        .attr("dy", isNarrow ? null : "0.35em")
         .attr("font-size", 10.5)
         .attr("fill", INK_2)
         .text(`${d.mult.toFixed(1)}×${capped ? " ↗" : ""}${note}`);
@@ -232,8 +235,8 @@ function draw() {
       ];
 
   let lx = 0;
-  for (const item of items) {
-    const ig = legend.append("g").attr("transform", `translate(${lx}, 0)`);
+  for (const [i, item] of items.entries()) {
+    const ig = legend.append("g").attr("transform", isNarrow ? `translate(0, ${i * 17 - 8})` : `translate(${lx}, 0)`);
     roughRect(ig, 0, 0, 15, 10, item.style);
     ig.append("text")
       .attr("x", 21).attr("y", 5).attr("dy", "0.35em")

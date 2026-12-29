@@ -23,6 +23,23 @@ function buildStamp() {
   return `${sha} · ${time}`;
 }
 
+// Description and link preview (title, text and picture shown when the site is shared).
+// Previews need absolute addresses; Netlify provides the site's own address as URL at build time.
+const DESCRIPTION = "The Met's open data lists 502,913 objects. Only 8.9% are on view. A data story about what reaches the galleries and what stays in storage.";
+function shareTags(filename, isHome) {
+  if (/(export|poster|one-page)\.html$/.test(filename)) return [];
+  const site = process.env.URL?.replace(/\/$/, "");
+  const meta = (key, name, content) => ({tag: "meta", attrs: {[key]: name, content}, injectTo: "head"});
+  const tags = [meta("property", "og:type", "website"), meta("property", "og:site_name", "Buried Art"),
+    meta("name", "twitter:card", site ? "summary_large_image" : "summary")];
+  if (isHome) tags.push(meta("name", "description", DESCRIPTION), meta("property", "og:description", DESCRIPTION),
+    meta("property", "og:title", "Buried Art: What does the Met choose to display?"));
+  if (site) tags.push(meta("property", "og:image", `${site}/images/share.jpg`),
+    meta("property", "og:image:alt", "90 small framed works on a gallery wall, above 916 more buried in storage"));
+  if (site && isHome) tags.push(meta("property", "og:url", `${site}/`));
+  return tags;
+}
+
 const injectSharedChrome = {
   name: "inject-shared-chrome",
   transformIndexHtml(html, ctx) {
@@ -46,7 +63,7 @@ const injectSharedChrome = {
       "</span><a class=\"footer-ai\"",
       ` <span class="build-stamp" title="Latest build">· ${stamp}</span></span><a class="footer-ai"`
     );
-    return out;
+    return {html: out, tags: shareTags(ctx.filename || "", isHome)};
   },
 };
 

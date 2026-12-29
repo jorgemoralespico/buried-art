@@ -1,4 +1,5 @@
 import {ramp, textOn, roughRect} from "./paint.js";
+import {isNarrow} from "./scroll.js";
 
 const DATA_PATH = "../data/q7.csv";
 const CHART_ID = "q7-chart";
@@ -34,7 +35,7 @@ function setActive(btn) {
     .style("font-weight", 400)
     .style("background", null);
   btn.style("font-weight", 700)
-    .style("background", "#ddd");
+    .style("background", "var(--pressed)");
 }
 
 container.append("div").attr("id", "q7-compare");
@@ -65,9 +66,9 @@ const sizes = ["<5 cm", "5-10", "10-25", "25-50", "50-100", "100+ cm", "No size"
 // Draw a simple heatmap so size and material can be considered together.
 function drawHeatmap(selector, rows, maxPercent) {
   const materials = [...new Set(rows.map((row) => row.material))];
-  const width = 950;
-  const height = 560;
-  const margin = { top: 25, right: 25, bottom: 70, left: 145 };
+  const width = isNarrow ? 340 : 950;
+  const height = isNarrow ? 420 : 560;
+  const margin = isNarrow ? { top: 6, right: 2, bottom: 30, left: 90 } : { top: 25, right: 25, bottom: 70, left: 145 };
 
   const x = d3.scaleBand().domain(sizes).range([margin.left, width - margin.right]).padding(0.04);
   const y = d3.scaleBand().domain(materials).range([margin.top, height - margin.bottom]).padding(0.04);
@@ -79,12 +80,14 @@ function drawHeatmap(selector, rows, maxPercent) {
   const svg = d3.select(selector)
     .append("svg")
     .attr("viewBox", `0 0 ${width} ${height}`)
-    .attr("width", width);
+    .attr("width", width)
+    .classed("fits", isNarrow);
 
   svg.append("g")
     .attr("transform", `translate(0, ${height - margin.bottom})`)
     .call(d3.axisBottom(x).tickSize(0).tickPadding(6))
-    .call((a) => a.select(".domain").remove());
+    .call((a) => a.select(".domain").remove())
+    .call((a) => { if (isNarrow) a.selectAll("text").attr("font-size", 8.5); });
 
   svg.append("g")
     .attr("transform", `translate(${margin.left}, 0)`)
@@ -109,7 +112,7 @@ function drawHeatmap(selector, rows, maxPercent) {
     .attr("x", (d) => x(d.size) + x.bandwidth() / 2)
     .attr("y", (d) => y(d.material) + y.bandwidth() / 2 + 4)
     .attr("text-anchor", "middle")
-    .attr("font-size", 10)
+    .attr("font-size", isNarrow ? 9 : 10)
     .attr("fill", (d) => empty(d) ? "#5d554c" : textOn(color(d.percent)))
     .text((d) => empty(d) ? "none" : `${d.percent.toFixed(1)}%`);
 
