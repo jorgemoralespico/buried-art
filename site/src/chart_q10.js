@@ -3,16 +3,15 @@
 //
 
 import {PIGMENTS, INK, roughRect, roughAxis} from "./paint.js";
-import {isNarrow} from "./scroll.js";
 
 // Data
 const DEPARTMENTS_PATH = "/data/q10_departments.csv";
 const ORIGIN_PATH = "/data/q10_egypt_origin.csv";
 
 // Chart size (the height depends on how many rows a view has)
-const width = isNarrow ? 340 : 1000;
-const rowHeight = isNarrow ? 46 : 26;     // phones: name and count sit above the bar
-const margin = isNarrow ? {top: 30, right: 8, bottom: 46, left: 4} : {top: 40, right: 210, bottom: 60, left: 250};
+const width = 1000;
+const rowHeight = 26;
+const margin = {top: 40, right: 210, bottom: 60, left: 250};
 
 // Inner Dimensions
 const w = width - margin.left - margin.right;
@@ -59,13 +58,12 @@ function setActive(btn) {
     .style("font-weight", 400)
     .style("background", null);
   btn.style("font-weight", 700)
-    .style("background", "var(--pressed)");
+    .style("background", "#ddd");
 }
 
 // SVG
 const svg = container
-  .append("svg")
-  .classed("fits", isNarrow);
+  .append("svg");
 
 const g = svg.append("g")
   .attr("transform", `translate(${margin.left},${margin.top})`);
@@ -133,8 +131,7 @@ function draw(rows, kind) {
   const y = d3.scaleBand()
     .domain(rows.map(d => d[kind]))
     .range([0, h])
-    .paddingInner(isNarrow ? 0.7 : 0.25)
-    .paddingOuter(isNarrow ? 0.55 : 0.25);
+    .padding(0.25);
 
   // x axis
   roughAxis(
@@ -158,12 +155,12 @@ function draw(rows, kind) {
     .selectAll("text")
     .data(rows)
     .join("text")
-      .attr("x", isNarrow ? 0 : -10)
-      .attr("y", d => y(d[kind]) + (isNarrow ? -17 : y.bandwidth() / 2))
-      .attr("dy", isNarrow ? null : "0.35em")
-      .attr("text-anchor", isNarrow ? "start" : "end")
+      .attr("x", -10)
+      .attr("y", d => y(d[kind]) + y.bandwidth() / 2)
+      .attr("dy", "0.35em")
+      .attr("text-anchor", "end")
       .attr("font-size", 11)
-      .attr("font-weight", d => kind === "origin" || d[kind] === HIGHLIGHT ? 700 : isNarrow ? 600 : 400)
+      .attr("font-weight", d => kind === "origin" || d[kind] === HIGHLIGHT ? 700 : 400)
       .text(d => d[kind]);
 
   // Bars: painted on view, hatched in storage
@@ -184,9 +181,9 @@ function draw(rows, kind) {
 
     // Value label at the end of the bar
     g.append("text")
-      .attr("x", isNarrow ? 0 : totalWidth + 8)
-      .attr("y", isNarrow ? top - 5 : top + barHeight / 2)
-      .attr("dy", isNarrow ? null : "0.35em")
+      .attr("x", totalWidth + 8)
+      .attr("y", top + barHeight / 2)
+      .attr("dy", "0.35em")
       .attr("font-size", 11)
       .attr("font-weight", kind === "department" && d[kind] === HIGHLIGHT ? 700 : 400)
       .text(`${format(d.on_view)} of ${format(d.objects)} on view (${share(d)})`);

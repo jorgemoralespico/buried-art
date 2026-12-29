@@ -3,17 +3,16 @@
 //
 
 import {PIGMENTS, INK, INK_2, GRAPHITE, roughRect, roughLine, roughAxis, roughArc} from "./paint.js";
-import {isNarrow, onScrub, traceDown, phase, easeInOut} from "./scroll.js";
 
 // Data
 const GROUPS_PATH = "/data/q11_acquisition.csv";
 const SEASONS_PATH = "/data/q11_mma_seasons.csv";
 
 // Chart size
-const width = isNarrow ? 340 : 900;
-const pieHeight = isNarrow ? 380 : 460;
-const seasonHeight = isNarrow ? 300 : 380;
-const margin = isNarrow ? {top: 34, right: 4, bottom: 44, left: 38} : {top: 50, right: 20, bottom: 50, left: 60};
+const width = 900;
+const pieHeight = 460;
+const seasonHeight = 380;
+const margin = {top: 50, right: 20, bottom: 50, left: 60};
 
 // Inner Dimensions
 const w = width - margin.left - margin.right;
@@ -74,12 +73,11 @@ container.append("h3").text(`The ${fmt(totalOnView)} Egyptian Art objects on vie
 
 const pieSvg = container
   .append("svg")
-  .attr("viewBox", `0 0 ${width} ${pieHeight}`)
-  .classed("fits", isNarrow);
+  .attr("viewBox", `0 0 ${width} ${pieHeight}`);
 
-const radius = isNarrow ? 118 : 150;
+const radius = 150;
 const pieG = pieSvg.append("g")
-  .attr("transform", `translate(${width / 2},${isNarrow ? radius + 6 : pieHeight / 2})`);
+  .attr("transform", `translate(${width / 2},${pieHeight / 2})`);
 
 const pie = d3.pie()
   .value(d => d.onView)
@@ -120,19 +118,18 @@ wedges
   .on("mouseleave", hideTooltip);
 
 // Leader lines and labels
-if (!isNarrow) wedges.each(function (d) {
+wedges.each(function (d) {
   const [x1, y1] = arcEdge.centroid(d);
   const [x2, y2] = arcLabel.centroid(d);
   roughLine(d3.select(this), x1, y1, x2, y2);
 });
 
 const labels = wedges.append("text")
-  .attr("transform", (d, i) => {
-    if (isNarrow) return `translate(${-width / 2 + 4},${radius + 34 + i * 20})`;   // a list under the pie
+  .attr("transform", d => {
     const [lx, ly] = arcLabel.centroid(d);
     return `translate(${lx + (lx < 0 ? -6 : 6)},${ly - 10})`;
   })
-  .attr("text-anchor", d => isNarrow ? "start" : (arcLabel.centroid(d)[0] < 0 ? "end" : "start"));
+  .attr("text-anchor", d => (arcLabel.centroid(d)[0] < 0 ? "end" : "start"));
 
 labels.append("tspan")
   .attr("x", 0)
@@ -142,20 +139,18 @@ labels.append("tspan")
   .text(d => `${d.data.group} ${pct(d.data.onView / totalOnView)}`);
 
 labels.append("tspan")
-  .attr("x", isNarrow ? null : 0)
-  .attr("dx", isNarrow ? 8 : null)
-  .attr("dy", isNarrow ? 0 : 16)
+  .attr("x", 0)
+  .attr("dy", 16)
   .attr("font-size", 11)
   .attr("fill", INK_2)
-  .text(d => `${fmt(d.data.onView)} objects${isNarrow ? "" : " on view"}`);
+  .text(d => `${fmt(d.data.onView)} objects on view`);
 
 // Part 2: Met excavation finds by field season
 container.append("h3").text("Objects from the Met's own excavations, by field season");
 
 const seasonSvg = container
   .append("svg")
-  .attr("viewBox", `0 0 ${width} ${seasonHeight}`)
-  .classed("fits", isNarrow);
+  .attr("viewBox", `0 0 ${width} ${seasonHeight}`);
 
 const sg = seasonSvg.append("g")
   .attr("transform", `translate(${margin.left},${margin.top})`);
@@ -181,7 +176,7 @@ sg.append("g")
   .call(d3.axisBottom(xYear)
     .tickSize(0)
     .tickPadding(8)
-    .tickValues(xYear.domain().filter(year => year % (isNarrow ? 10 : 5) === 0)))
+    .tickValues(xYear.domain().filter(year => year % 5 === 0)))
   .call(a => a.select(".domain").remove());
 
 roughLine(sg, 0, sh, w, sh, {color: INK});
@@ -225,21 +220,6 @@ seasonBars.each(function (d) {
   }
 });
 
-// Scrolling digs the finds up season by season, 1906 to 1936
-const digs = seasonBars.nodes().map(node => {
-  const dig = d3.select(node).append("g");
-  dig.selectAll(function () { return [...node.children].filter(c => c !== dig.node()); })
-    .each(function () { dig.node().append(this); });
-  return dig;
-});
-onScrub(seasonSvg.node(), t => {
-  digs.forEach((dig, i) => {
-    const start = i / digs.length * 0.75;
-    const up = easeInOut(phase(t, start, start + 0.25));
-    dig.attr("transform", up < 1 ? `translate(0,${sh * (1 - up)}) scale(1,${up})` : null);
-  });
-}, {from: 0.8, to: 0.2});
-
 seasonBars.append("rect")
   .attr("x", d => xYear(d.year))
   .attr("y", 0)
@@ -274,7 +254,6 @@ const finds = container.node().querySelector(".find-row[data-season-finds]");
 if (finds) {
   container.node().append(finds);
   const layer = container.append("svg").attr("class", "season-leaders");
-  traceDown(layer);
   const LEADER_COLOR = "#9a9082";
   const drawLeaders = () => {
     layer.selectAll("*").remove();

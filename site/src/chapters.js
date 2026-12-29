@@ -6,7 +6,7 @@ const headings = [...document.querySelectorAll("main.story > h2")];
 
 if (headings.length) {
   const nav = document.createElement("nav");
-  nav.className = "chapters away";
+  nav.className = "chapters";
   nav.setAttribute("aria-label", "Chapters");
   nav.innerHTML = `<ol></ol>`;
   const list = nav.querySelector("ol");
@@ -24,18 +24,12 @@ if (headings.length) {
   document.body.append(nav);
 
   // The current chapter is the last heading that has scrolled past the top third of the screen
-  const story = document.querySelector("main.story");
   function update() {
-    // out of the way during the opening; after that the line beside the list reaches down to the chapter you are in
-    const box = story.getBoundingClientRect();
-    nav.classList.toggle("away", box.top > window.innerHeight * 0.45);
     const line = window.innerHeight / 3;
     let current = 0;
     headings.forEach((h, i) => { if (h.getBoundingClientRect().top <= line) current = i; });
     // at the very bottom of the page, the last chapter is the current one even if its heading is low
     if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) current = headings.length - 1;
-    const reached = links[current];
-    nav.style.setProperty("--read", (reached.offsetTop + reached.offsetHeight) / list.offsetHeight);
     links.forEach((a, i) => {
       a.classList.toggle("active", i === current);
       if (i === current) a.setAttribute("aria-current", "true");
@@ -51,6 +45,5 @@ if (headings.length) {
   };
   window.addEventListener("scroll", schedule, {passive: true});
   window.addEventListener("resize", schedule);
-  new ResizeObserver(schedule).observe(document.body);   // the opening and the charts change the page height as they load
   update();
 }

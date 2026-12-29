@@ -3,16 +3,15 @@
 //
 
 import {PIGMENTS, INK, INK_2, roughRect, roughAxis} from "./paint.js";
-import {isNarrow, onScrub, traceDown, phase, easeInOut} from "./scroll.js";
 
 // Data
 const DONORS_PATH = "/data/q9_donors.csv";
 const METHODS_PATH = "/data/q9_methods.csv";
 
 // Chart size
-const width = isNarrow ? 340 : 1000;
-const rowHeight = isNarrow ? 46 : 30;     // phones: name and count sit above the bar
-const margin = isNarrow ? {top: 30, right: 8, bottom: 46, left: 4} : {top: 40, right: 210, bottom: 60, left: 230};
+const width = 1000;
+const rowHeight = 30;
+const margin = {top: 40, right: 210, bottom: 60, left: 230};
 
 // Inner Dimensions
 const w = width - margin.left - margin.right;
@@ -59,13 +58,12 @@ function setActive(btn) {
     .style("font-weight", 400)
     .style("background", null);
   btn.style("font-weight", 700)
-    .style("background", "var(--pressed)");
+    .style("background", "#ddd");
 }
 
 // SVG
 const svg = container
-  .append("svg")
-  .classed("fits", isNarrow);
+  .append("svg");
 
 const g = svg.append("g")
   .attr("transform", `translate(${margin.left},${margin.top})`);
@@ -123,8 +121,7 @@ function draw(rows, kind) {
   const y = d3.scaleBand()
     .domain(rows.map(d => d[kind]))
     .range([0, h])
-    .paddingInner(isNarrow ? 0.7 : 0.25)
-    .paddingOuter(isNarrow ? 0.55 : 0.25);
+    .padding(0.25);
 
   // x axis
   roughAxis(
@@ -148,17 +145,17 @@ function draw(rows, kind) {
     .selectAll("text")
     .data(rows)
     .join("text")
-      .attr("x", isNarrow ? 0 : -10)
-      .attr("y", d => y(d[kind]) + (isNarrow ? -17 : y.bandwidth() / 2))
-      .attr("text-anchor", isNarrow ? "start" : "end")
+      .attr("x", -10)
+      .attr("y", d => y(d[kind]) + y.bandwidth() / 2)
+      .attr("text-anchor", "end")
       .attr("font-size", 11);
 
   labels.append("tspan")
-    .attr("dy", isNarrow ? 0 : kind === "donor" ? "-0.15em" : "0.35em")
+    .attr("dy", kind === "donor" ? "-0.15em" : "0.35em")
     .attr("font-weight", 600)
     .text(d => d[kind]);
 
-  if (kind === "donor" && !isNarrow) {
+  if (kind === "donor") {
     labels.append("tspan")
       .attr("x", -10)
       .attr("dy", "1.1em")
@@ -171,25 +168,23 @@ function draw(rows, kind) {
   const bars = g.append("g").attr("class", "bars");
 
   for (const d of rows) {
-    const bar = bars.append("g").attr("class", "bar");
     const top = y(d[kind]);
     const barHeight = y.bandwidth();
     const onViewWidth = x(d.on_view);
     const totalWidth = x(d.objects);
 
     if (totalWidth - onViewWidth >= 1) {
-      roughRect(bar, onViewWidth, top, totalWidth - onViewWidth, barHeight, {hatch: true});
+      roughRect(bars, onViewWidth, top, totalWidth - onViewWidth, barHeight, {hatch: true});
     }
     if (onViewWidth >= 1) {
-      roughRect(bar, 0, top, onViewWidth, barHeight, {fill: ON_VIEW_COLOR});
+      roughRect(bars, 0, top, onViewWidth, barHeight, {fill: ON_VIEW_COLOR});
     }
 
     // Value label at the end of the bar
     g.append("text")
-      .attr("class", "value")
-      .attr("x", isNarrow ? 0 : totalWidth + 8)
-      .attr("y", isNarrow ? top - 5 : top + barHeight / 2)
-      .attr("dy", isNarrow ? null : "0.35em")
+      .attr("x", totalWidth + 8)
+      .attr("y", top + barHeight / 2)
+      .attr("dy", "0.35em")
       .attr("font-size", 11)
       .text(`${format(d.on_view)} of ${format(d.objects)} on view (${share(d)})`);
 
@@ -252,7 +247,6 @@ const LEADER_COLOR = "#9a9082";
 if (donorFinds) {
   container.node().append(donorFinds);
   const layer = container.append("svg").attr("class", "donor-leaders");
-  traceDown(layer);
   drawLeaders = (kind, x, y) => {
     if (kind !== undefined) lastState = {kind, x, y};
     if (!lastState) return;
@@ -378,10 +372,3 @@ if (cards.length > 0) {
     .attr("class", "card-meta")
     .text(d => [d.maker, d.date].filter(Boolean).join(", "));
 }
-
-// Bars run out from the axis as you scroll, largest donor first; each count lands with its bar
-onScrub(svg.node(), t => {
-  const run = i => easeInOut(phase(t, i * 0.04, i * 0.04 + 0.4));
-  g.selectAll("g.bar").attr("transform", (d, i) => run(i) < 1 ? `scale(${run(i)},1)` : null);
-  g.selectAll("text.value").attr("opacity", (d, i) => isNarrow || run(i) === 1 ? null : 0);
-});

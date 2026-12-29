@@ -1,11 +1,10 @@
 import {PIGMENTS, roughRect, roughAxis} from "./paint.js";
-import {isNarrow} from "./scroll.js";
 
 const DATA_PATH = "../data/q6_gender_by_period.csv";
 
-const width = isNarrow ? 340 : 1000;
-const height = isNarrow ? 440 : 450;
-const margin = isNarrow ? {top: 12, right: 6, bottom: 150, left: 50} : {top: 20, right: 170, bottom: 60, left: 60};
+const width = 1000;
+const height = 450;
+const margin = {top: 20, right: 170, bottom: 60, left: 60};
 const w = width - margin.left - margin.right;
 const h = height - margin.top - margin.bottom;
 
@@ -25,8 +24,7 @@ container.append("p")
 // SVG
 const svg = container
   .append("svg")
-  .attr("viewBox", `0 0 ${width} ${height}`)
-  .classed("fits", isNarrow);
+  .attr("viewBox", `0 0 ${width} ${height}`);
 
 const g = svg.append("g")
   .attr("transform", `translate(${margin.left},${margin.top})`);
@@ -127,14 +125,10 @@ roughAxis(
     .attr("transform", `translate(0,${h})`),
   x, "bottom"
 );
-if (isNarrow) g.selectAll(".x-axis text")
-  .attr("transform", "translate(-4,4) rotate(-45)")
-  .attr("text-anchor", "end");
-
 g.append("text")
   .attr("class", "axis-label")
   .attr("x", w / 2)
-  .attr("y", h + (isNarrow ? 86 : 40))
+  .attr("y", h + 40)
   .attr("text-anchor", "middle")
   .attr("font-size", 12)
   .text("Period");
@@ -173,7 +167,7 @@ const legend_row = 18;
 
 const legend = g.append("g")
   .attr("class", "legend")
-  .attr("transform", isNarrow ? `translate(${-margin.left + 4}, ${h + 112})` : `translate(${w + 16}, 0)`);
+  .attr("transform", `translate(${w + 16}, 0)`);
 
 legend.append("text")
   .attr("y", 0)
@@ -185,7 +179,7 @@ const legendItem = legend.selectAll("g.legend-item")
   .data(GENDER_VALUES.slice().reverse())
   .join("g")
     .attr("class", "legend-item")
-    .attr("transform", (d, i) => isNarrow ? `translate(${[0, 130, 220][i]}, 12)` : `translate(0, ${12 + i * legend_row})`);
+    .attr("transform", (d, i) => `translate(0, ${12 + i * legend_row})`);
 
 legendItem.each(function (key) {
   roughRect(d3.select(this), 

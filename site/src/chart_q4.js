@@ -2,15 +2,14 @@
 // Data: q4_paintings_color.csv
 
 import {INK, INK_2, roughLine, roughAxis} from "./paint.js";
-import {isNarrow} from "./scroll.js";
 
 // Data
 const DATA_PATH = "../data/q4_paintings_color.csv";
 
 // Chart size
-const width = isNarrow ? 340 : 900;
-const height = isNarrow ? 700 : 450;     // phones: one plot above the other
-const margin = isNarrow ? {top: 30, right: 8, bottom: 44, left: 40} : {top: 30, right: 20, bottom: 60, left: 180};
+const width = 900;
+const height = 450;
+const margin = {top: 30, right: 20, bottom: 60, left: 180};
 
 // Inner Dimensions
 const w = width - margin.left - margin.right;
@@ -32,15 +31,14 @@ container.append("p")
 // SVG
 const svg = container
   .append("svg")
-  .attr("viewBox", `0 0 ${width} ${height}`)
-  .classed("fits", isNarrow);
+  .attr("viewBox", `0 0 ${width} ${height}`);
 
 const g = svg.append("g")
   .attr("transform", `translate(${margin.left},${margin.top})`);
 
-const gap = isNarrow ? 80 : 50;
-const panelW = isNarrow ? w : (w - gap) / 2;
-const panelH = isNarrow ? (h - gap) / 2 : h;
+const gap = 50;
+const panelW = (w - gap) / 2;
+const panelH = h;
 
 // Tooltip
 const tooltip = container
@@ -87,7 +85,7 @@ const y = d3.scaleLinear()
 // Plot Drawings side by side
 ViewStatus.forEach((group, i) => {
   const panel = g.append("g")
-    .attr("transform", isNarrow ? `translate(0, ${i * (panelH + gap)})` : `translate(${i * (panelW + gap)}, 0)`);
+    .attr("transform", `translate(${i * (panelW + gap)}, 0)`);
 
   // Titles
   panel.append("text")

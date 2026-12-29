@@ -2,12 +2,11 @@
 // Data: q5_artists.csv
 
 import {CATEGORY_COLORS, GRAPHITE, INK, textOn, roughRect} from "./paint.js";
-import {isNarrow} from "./scroll.js";
 const DATA_PATH = "../data/q5_artists.csv";
 
 // Specify the chart's dimensions.
-const width = isNarrow ? 340 : 1000;
-const height = isNarrow ? 900 : 560;
+const width = 1000;
+const height = 560;
 
 // Number of artists with their own tile
 const TOP_N = 50;
@@ -89,7 +88,6 @@ const textColor = d => d.other ? INK : textOn(color(d.department));
 // Button for On view vs In Collection
 const controls = container.append("div")
     .style("display", "flex")
-    .style("flex-wrap", "wrap")
     .style("justify-content", "center")
     .style("gap", "10px")
     .style("margin-bottom", "8px");
@@ -104,7 +102,7 @@ controls.selectAll("button.view")
 function setActive(view) {
   controls.selectAll("button.view")
       .style("font-weight", v => v === view ? 700 : 400)
-      .style("background", v => v === view ? "var(--pressed)" : null);
+      .style("background", v => v === view ? "#ddd" : null);
 }
 
 // Button for Other Artists
@@ -112,7 +110,7 @@ let showOther = false;
 let currentView = VIEWS[0];
 
 const otherButton = controls.append("button")
-    .style("margin-left", isNarrow ? null : "20px")
+    .style("margin-left", "20px")
     .on("click", () => {
       showOther = !showOther;
       draw(currentView);
@@ -127,8 +125,7 @@ const summary = container.append("p")
 // SVG
 const svg = container.append("svg")
     .attr("viewBox", [0, 0, width, height])
-    .classed("fits", isNarrow)
-    .attr("style", `max-width: 100%; height: auto; font: ${isNarrow ? 9.5 : 11}px sans-serif;`);
+    .attr("style", "max-width: 100%; height: auto; font: 11px sans-serif;");
 
 // Legend
 const legend = container.append("div")
