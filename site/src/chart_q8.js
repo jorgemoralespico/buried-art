@@ -1,4 +1,5 @@
 import {textOn, PIGMENTS, roughRect, roughAxis} from "./paint.js";
+import {isNarrow} from "./scroll.js";
 
 const MEDIUM_DATA_PATH = "../data/q8_medium.csv";
 const THEME_DATA_PATH = "../data/q8_theme.csv";
@@ -50,10 +51,10 @@ const periods = ["BCE", "1-999", "1000-1499", "1500-1699", "1700-1799", "1800-18
 // Use heatmap to treat the unequal historical periods as categories 
 function drawHeatmap(selector, rows) {
   const groups = [...new Set(rows.map((row) => row.group))];
-  const width = 950;
+  const width = isNarrow ? 340 : 950;
   const rowHeight = 38;
   const height = 90 + groups.length * rowHeight;
-  const margin = { top: 20, right: 25, bottom: 65, left: 145 };
+  const margin = isNarrow ? { top: 6, right: 2, bottom: 65, left: 90 } : { top: 20, right: 25, bottom: 65, left: 145 };
 
   const x = d3.scaleBand().domain(periods).range([margin.left, width - margin.right]).padding(0.04);
   const y = d3.scaleBand().domain(groups).range([margin.top, height - margin.bottom]).padding(0.04);
@@ -63,7 +64,8 @@ function drawHeatmap(selector, rows) {
   const svg = d3.select(selector)
     .append("svg")
     .attr("viewBox", `0 0 ${width} ${height}`)
-    .attr("width", width);
+    .attr("width", width)
+    .classed("fits", isNarrow);
 
   svg.append("g")
     .attr("transform", `translate(0, ${height - margin.bottom})`)
@@ -96,7 +98,7 @@ function drawHeatmap(selector, rows) {
     .attr("x", (d) => x(d.period) + x.bandwidth() / 2)
     .attr("y", (d) => y(d.group) + y.bandwidth() / 2 + 4)
     .attr("text-anchor", "middle")
-    .attr("font-size", 11)
+    .attr("font-size", isNarrow ? 9 : 11)
     .attr("fill", (d) => textOn(color(d.percent)))
     .text((d) => `${d.percent.toFixed(1)}%`);
 
@@ -117,16 +119,17 @@ function drawCoverageChart(rows) {
     };
   });
 
-  const width = 900;
-  const height = 390;
-  const margin = { top: 25, right: 25, bottom: 75, left: 65 };
+  const width = isNarrow ? 340 : 900;
+  const height = isNarrow ? 300 : 390;
+  const margin = isNarrow ? { top: 25, right: 4, bottom: 60, left: 42 } : { top: 25, right: 25, bottom: 75, left: 65 };
   const x = d3.scaleBand().domain(periods).range([margin.left, width - margin.right]).padding(0.25);
   const y = d3.scaleLinear().domain([0, 100]).range([height - margin.bottom, margin.top]);
 
   const svg = d3.select("#q8-coverage")
     .append("svg")
     .attr("viewBox", `0 0 ${width} ${height}`)
-    .attr("width", width);
+    .attr("width", width)
+    .classed("fits", isNarrow);
 
   roughAxis(
     svg.append("g")
@@ -143,7 +146,11 @@ function drawCoverageChart(rows) {
     {ticks: 5, format: (value) => `${value}%`, gridLength: width - margin.left - margin.right}
   );
 
-    for (const d of coverage) {
+  if (isNarrow) svg.select(".axis").selectAll("text")
+    .attr("transform", "rotate(-30)")
+    .attr("text-anchor", "end");
+
+  for (const d of coverage) {
     const barHeight = y(0) - y(d.percent);
     if (barHeight < 1) continue;
     roughRect(svg, 
@@ -159,7 +166,7 @@ function drawCoverageChart(rows) {
     .attr("x", (d) => x(d.period) + x.bandwidth() / 2)
     .attr("y", (d) => y(d.percent) - 6)
     .attr("text-anchor", "middle")
-    .attr("font-size", 11)
+    .attr("font-size", isNarrow ? 9.5 : 11)
     .text((d) => `${d.percent.toFixed(1)}%`);
 }
 

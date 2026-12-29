@@ -2,14 +2,15 @@
 // Data: q12_top_donors.csv, q12_donor_stats.json (scripts/prepare-q12.js)
 
 import {PIGMENTS, INK, INK_2, GRAPHITE, roughRect, roughLine} from "./paint.js";
+import {isNarrow} from "./scroll.js";
 
 // Data
 const DONORS_PATH = "../data/q12_top_donors.csv";
 const DONOR_STATS_PATH = "../data/q12_donor_stats.json";
 
 // Chart size
-const width = 900;
-const ROW = 32;   // two-line labels: donor name and department
+const width = isNarrow ? 340 : 900;
+const ROW = isNarrow ? 46 : 32;   // two-line labels: donor name and department
 
 // Page text
 const CHART_ID = "q14-chart";
@@ -62,13 +63,15 @@ const ON_VIEW_COLOR = PIGMENTS.ultramarine;
 const burdick = donors.find(d => d.donor === BURDICK);
 
 
-const donorMargin = {top: 40, right: 110, bottom: 40, left: 240};
+// phones: name and department sit above the bar
+const donorMargin = isNarrow ? {top: 40, right: 46, bottom: 40, left: 10} : {top: 40, right: 110, bottom: 40, left: 240};
 const plotWidth = width - donorMargin.left - donorMargin.right;
 const donorHeight = donorMargin.top + donorMargin.bottom + donors.length * ROW;
 
 const donorSvg = container
   .append("svg")
-  .attr("viewBox", `0 0 ${width} ${donorHeight}`);
+  .attr("viewBox", `0 0 ${width} ${donorHeight}`)
+  .classed("fits", isNarrow);
 
 const dg = donorSvg.append("g")
   .attr("transform", `translate(${donorMargin.left},${donorMargin.top})`);
@@ -81,16 +84,17 @@ const dx = d3.scaleLinear()
 const dy = d3.scaleBand()
   .domain(donors.map(d => d.donor))
   .range([0, donors.length * ROW])
-  .padding(0.25);
+  .paddingInner(isNarrow ? 0.7 : 0.25)
+  .paddingOuter(isNarrow ? 0.55 : 0.25);
 
 // Gridlines and x axis
-for (const tick of dx.ticks(5)) {
+for (const tick of dx.ticks(isNarrow ? 4 : 5)) {
   roughLine(dg, dx(tick), 0, dx(tick), donors.length * ROW, {color: "#c4bdb3", width: 0.6});
 }
 dg.append("g")
   .attr("class", "axis")
   .attr("transform", `translate(0,${donors.length * ROW})`)
-  .call(d3.axisBottom(dx).ticks(5).tickSize(0).tickPadding(8).tickFormat(d3.format(".0%")))
+  .call(d3.axisBottom(dx).ticks(isNarrow ? 4 : 5).tickSize(0).tickPadding(8).tickFormat(d3.format(".0%")))
   .call(a => a.select(".domain").remove())
   .call(a => a.selectAll("text").attr("fill", INK_2));
 
@@ -104,7 +108,8 @@ dg.append("text")
 
 // Column header for the on-view counts
 dg.append("text")
-  .attr("x", plotWidth + 12)
+  .attr("x", isNarrow ? plotWidth + donorMargin.right : plotWidth + 12)
+  .attr("text-anchor", isNarrow ? "end" : null)
   .attr("y", -4)
   .attr("font-size", 11)
   .attr("font-weight", 600)
@@ -155,20 +160,20 @@ donorRows.each(function (d) {
 
 // Row labels: the donor's name, and the department holding most of their gift
 const donorLabels = donorRows.append("text")
-  .attr("x", -8)
-  .attr("y", dy.bandwidth() / 2)
-  .attr("text-anchor", "end")
+  .attr("x", isNarrow ? 0 : -8)
+  .attr("y", isNarrow ? -17 : dy.bandwidth() / 2)
+  .attr("text-anchor", isNarrow ? "start" : "end")
   .attr("font-size", 11)
   .attr("fill", INK);
 
 donorLabels.append("tspan")
-  .attr("dy", "-0.15em")
+  .attr("dy", isNarrow ? 0 : "-0.15em")
   .attr("font-weight", d => d.donor === BURDICK ? 700 : 600)
   .text(d => d.donor);
 
 donorLabels.append("tspan")
-  .attr("x", -8)
-  .attr("dy", "1.1em")
+  .attr("x", isNarrow ? 0 : -8)
+  .attr("dy", isNarrow ? 12 : "1.1em")
   .attr("font-size", 9)
   .attr("fill", INK_2)
   .text(d => d.department);

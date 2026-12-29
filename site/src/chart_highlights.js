@@ -3,14 +3,15 @@
 //
 
 import {PIGMENTS, INK, roughRect, roughAxis} from "./paint.js";
+import {isNarrow} from "./scroll.js";
 
 // Data
 const DATA_PATH = "../data/highlights.csv";
 
 // Chart size
-const width = 1000;
-const rowHeight = 26;
-const margin = {top: 40, right: 230, bottom: 60, left: 250};
+const width = isNarrow ? 340 : 1000;
+const rowHeight = isNarrow ? 46 : 26;     // phones: name and count sit above the bar
+const margin = isNarrow ? {top: 30, right: 14, bottom: 46, left: 10} : {top: 40, right: 230, bottom: 60, left: 250};
 
 // Inner Dimensions
 const w = width - margin.left - margin.right;
@@ -34,7 +35,8 @@ container.append("p")
 
 // SVG
 const svg = container
-  .append("svg");
+  .append("svg")
+  .classed("fits", isNarrow);
 
 const g = svg.append("g")
   .attr("transform", `translate(${margin.left},${margin.top})`);
@@ -83,7 +85,8 @@ const x = d3.scaleLinear()
 const y = d3.scaleBand()
   .domain(rows.map(d => d.department))
   .range([0, h])
-  .padding(0.25);
+  .paddingInner(isNarrow ? 0.7 : 0.25)
+  .paddingOuter(isNarrow ? 0.55 : 0.25);
 
 // x axis
 roughAxis(
@@ -107,11 +110,12 @@ g.append("g")
   .selectAll("text")
   .data(rows)
   .join("text")
-    .attr("x", -10)
-    .attr("y", d => y(d.department) + y.bandwidth() / 2)
-    .attr("dy", "0.35em")
-    .attr("text-anchor", "end")
+    .attr("x", isNarrow ? 0 : -10)
+    .attr("y", d => y(d.department) + (isNarrow ? -17 : y.bandwidth() / 2))
+    .attr("dy", isNarrow ? null : "0.35em")
+    .attr("text-anchor", isNarrow ? "start" : "end")
     .attr("font-size", 11)
+    .attr("font-weight", isNarrow ? 600 : null)
     .text(d => d.department);
 
 // Bars: painted on view, hatched in storage
@@ -131,9 +135,9 @@ for (const d of rows) {
 
   // Value label after the bar
   g.append("text")
-    .attr("x", w + 8)
-    .attr("y", top + barHeight / 2)
-    .attr("dy", "0.35em")
+    .attr("x", isNarrow ? 0 : w + 8)
+    .attr("y", isNarrow ? top - 5 : top + barHeight / 2)
+    .attr("dy", isNarrow ? null : "0.35em")
     .attr("font-size", 11)
     .text(`${format(d.on_view)} of ${format(d.objects)} on view (${d3.format(".1%")(share(d))})`);
 
